@@ -127,6 +127,8 @@ func _pick_next_state():
 			self.current_state = STATE.IDLE
 	elif Input.is_action_just_pressed("ui_select") and jumps < max_jumps:
 		self.current_state = STATE.DOUBLE_JUMP	
+	elif not Input.is_action_pressed("ui_down"):
+		self.current_state = STATE.IDLE
 
 
 # Sets velocity to the jump speed and increment the number of jumps
