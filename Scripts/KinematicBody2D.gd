@@ -22,6 +22,14 @@ export(float) var terminal_velocity: float = 1000
 # Target X coordinate (for the position control system)
 export(int) var target_x: int = 100
 
+
+export(float) var kp: float = 1
+export(float) var ki: float = 0
+export(float) var kd: float = 0
+
+var previous_error = 0
+var integral_term = 0
+
 enum STATE {
 	IDLE = 0,
 	JUMP = 1,
@@ -43,7 +51,7 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	pass
+	$PositionLabel.text = "(%.2f, %.2f)" % [position.x, position.y]
 
 
 func _physics_process(delta):
@@ -51,28 +59,41 @@ func _physics_process(delta):
 	# -> set X velocity to the negative of the velocity of the platforms.
 	#	but then you have to set velocity.x to 0 when jumping or when falling
 	#	but it may be more accurate
-	var current_x = position.x
+	#var current_x = position.x
 	
 	velocity = move_and_slide(velocity, Vector2.UP)
 	
-	position.x = current_x
+	#position.x = current_x
 	
 	# Update
 	match(current_state):
 		STATE.IDLE, STATE.JUMP, STATE.DOUBLE_JUMP:
 			_apply_gravity(delta)
+			_control_x_position(delta)
 			
 			_pick_next_state()
 		STATE.SLIDE:
 			continue
 
 
+func _get_controller_output(error: float, delta: float) -> float:
+	integral_term += error * delta
+	var derivative = (error - previous_error) / delta
+	
+	previous_error = error
+	
+	return kp * error + ki * integral_term + kd * derivative
+
+
+func _control_x_position(delta: float) -> void:
+	var error = target_x - position.x
+	#velocity.x = min(_get_controller_output(error, delta), 50)
+	velocity.x = clamp(_get_controller_output(error, delta), -50, 50)
+
+
 # Applies gravity to the velocity.
-func _apply_gravity(delta: float):
+func _apply_gravity(delta: float) -> void:
 	velocity.y += min(gravity * delta, terminal_velocity)
-		
-	var error = position.x - target_x
-	velocity.x += -error * 1
 
 
 # Chooses the next state depending on player input and the state of the kinematic body.
