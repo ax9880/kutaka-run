@@ -19,6 +19,7 @@ export(int) var max_jumps: int = 2
 # Terminal velocity (Y direction)
 export(float) var terminal_velocity: float = 1000
 
+# Target X coordinate (for the position control system)
 export(int) var target_x: int = 100
 
 enum STATE {
@@ -50,9 +51,11 @@ func _physics_process(delta):
 	# -> set X velocity to the negative of the velocity of the platforms.
 	#	but then you have to set velocity.x to 0 when jumping or when falling
 	#	but it may be more accurate
-	#var current_x = position.x
+	var current_x = position.x
 	
 	velocity = move_and_slide(velocity, Vector2.UP)
+	
+	position.x = current_x
 	
 	# Update
 	match(current_state):
@@ -62,8 +65,6 @@ func _physics_process(delta):
 			_pick_next_state()
 		STATE.SLIDE:
 			continue
-	
-	print(position)
 
 
 # Applies gravity to the velocity.
