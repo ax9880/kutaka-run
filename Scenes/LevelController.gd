@@ -1,6 +1,7 @@
 extends Node2D
 
-export(int) var velocity: int = 40
+# 3.5 tiles per second
+export(int) var velocity: int = 112
 
 var loaded_nodes : Array = []
 
