@@ -4,9 +4,19 @@ extends KinematicBody2D
 # https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/static_typing.html
 # https://godotengine.org/qa/25897/2d-platformer-how-to-control-jump-height-mario-like-jumps
 
+## Constants
 # Up direction so that the move_and_slide() method can set is_on_floor()
 const UP_DIRECTION : Vector2 = Vector2(0, -1)
 
+# Player movement states
+enum STATE {
+	IDLE = 0, # Idle
+	JUMP = 1, # Jumping
+	DOUBLE_JUMP = 2, # Double jump
+	SLIDE = 3 # Sliding
+}
+
+## Exported parameters
 # Jump speed
 export(float) var jump_speed: float = -400
 
@@ -22,48 +32,53 @@ export(float) var terminal_velocity: float = 1000
 # Target X coordinate (for the position control system)
 export(int) var target_x: int = 100
 
-
+# Controller proportional gain
 export(float) var kp: float = 1
+
+# Integral gain
 export(float) var ki: float = 0
+
+# Derivative gain
 export(float) var kd: float = 0
 
-var previous_error = 0
-var integral_term = 0
+## Private members
 
-enum STATE {
-	IDLE = 0,
-	JUMP = 1,
-	DOUBLE_JUMP = 2,
-	SLIDE = 3
-}
-
+# Player velocity
 var velocity : Vector2 = Vector2(0, 0)
-var jumping = false
 
+# Current movement state
 var current_state = STATE.IDLE setget set_current_state
+
+# Current number of jumps
 var jumps = 0
 
+# Previous error for the PID controller
+var previous_error = 0
+
+# Cumulative integral term for the PID controller
+var integral_term = 0
+
+## Signals
+
+signal item_picked_up(item_score)
+
+## Functions
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	pass # Replace with function body.
+	show_running_sprite()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
+func _process(_delta):
 	$PositionLabel.text = "(%.2f, %.2f)" % [position.x, position.y]
 
 
 func _physics_process(delta):
-	# Alternative to make the player NOT move along with the platform:
-	# -> set X velocity to the negative of the velocity of the platforms.
-	#	but then you have to set velocity.x to 0 when jumping or when falling
-	#	but it may be more accurate
-	#var current_x = position.x
-	
 	velocity = move_and_slide(velocity, Vector2.UP)
 	
-	#position.x = current_x
+	#for i in range(get_slide_count()):
+	#	var collision : KinematicCollision2D = get_slide_collision(i)
 	
 	# Update
 	match(current_state):
@@ -73,7 +88,10 @@ func _physics_process(delta):
 			
 			_pick_next_state()
 		STATE.SLIDE:
-			continue
+			_apply_gravity(delta)
+			_control_x_position(delta)
+			
+			_pick_next_state()
 
 
 func _get_controller_output(error: float, delta: float) -> float:
@@ -103,10 +121,12 @@ func _pick_next_state():
 		
 		if Input.is_action_just_pressed("ui_select"):
 			self.current_state = STATE.JUMP
+		elif Input.is_action_pressed("ui_down"):
+			self.current_state = STATE.SLIDE
 		else:
 			self.current_state = STATE.IDLE
 	elif Input.is_action_just_pressed("ui_select") and jumps < max_jumps:
-		self.current_state = STATE.DOUBLE_JUMP
+		self.current_state = STATE.DOUBLE_JUMP	
 
 
 # Sets velocity to the jump speed and increment the number of jumps
@@ -115,12 +135,37 @@ func _jump():
 	jumps += 1
 
 
+func pick_up_item(score: int) -> void:
+	emit_signal("item_picked_up", score)
+	
+
+func show_running_sprite() -> void:
+	# Note: when falling, keep the same running or sliding animation
+	$Sprite.region_rect = Rect2(0, 0, 32, 48)
+	
+	$CollisionShape2D.set_deferred("disabled", false)
+	$SlidingCollisionShape2D.set_deferred("disabled", true)
+
+
+func show_sliding_sprite() -> void:
+	$Sprite.region_rect = Rect2(32, 0, 32, 48)
+	
+	$CollisionShape2D.set_deferred("disabled", true)
+	$SlidingCollisionShape2D.set_deferred("disabled", false)
+
+
 # Setter function for current_state
 func set_current_state(new_state):
 	match(new_state):
-		STATE.JUMP:
+		STATE.IDLE:
+			show_running_sprite()
+		STATE.JUMP, STATE.DOUBLE_JUMP:
+			# TODO: On jump, play jump animation
+			# On double jump, play double jump animation
+			show_running_sprite()
+			
 			_jump()
-		STATE.DOUBLE_JUMP:
-			_jump()
+		STATE.SLIDE:
+			show_sliding_sprite()
 	
 	current_state = new_state
