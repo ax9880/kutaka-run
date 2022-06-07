@@ -28,6 +28,7 @@ collision_mask = 15
 script = ExtResource( 3 )
 jump_speed = -300.0
 gravity = 1000.0
+target_x = 75
 kp = 25.0
 
 [node name="Sprite" type="Sprite" parent="Player"]
