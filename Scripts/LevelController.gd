@@ -15,6 +15,41 @@ var loaded_segments : Array = []
 # Index of the last node to be loaded from the segments array
 var current_index: int = 0
 
+# Width of the front segment, to avoid getting its width every frame
+var front_segment_width: float = 0
+
+## Functions
+func _ready() -> void:
+	for i in range(segments_to_load):
+		current_index = i % segments.size() # Wrap around if it goes beyond the array
+		_load_next_segment(_get_segment_path(current_index))
+	
+	front_segment_width = (loaded_segments.front() as LevelSegment).get_scene_width()
+
+
+func _process(delta: float) -> void:
+	for segment in loaded_segments:
+		segment.position.x += -velocity * delta
+	
+	var front_segment = loaded_segments.front() as Node2D
+	
+	# If node is beyond the screen
+	if (front_segment.position.x + front_segment_width) < 0:
+		# Remove and delete old scene
+		loaded_segments.pop_front()
+		
+		remove_child(front_segment)
+		front_segment.queue_free()
+		
+		# Load the next scene
+		current_index = (current_index + 1) % segments.size()
+		_load_next_segment(_get_segment_path(current_index))
+		
+		front_segment_width = (loaded_segments.front() as LevelSegment).get_scene_width()
+
+
+## Private methods
+
 func _load_next_segment(scene_name: String) -> void:
 	# Load and instance the scene
 	var scene = load(scene_name) as PackedScene
@@ -36,35 +71,6 @@ func _load_next_segment(scene_name: String) -> void:
 	loaded_segments.append(level_segment)
 
 
-func _ready() -> void:
-	var segments_to_load = segments.size()
-	
-	for i in range(segments_to_load):
-		current_index = i % segments.size()
-		_load_next_segment(_get_segment_path(current_index))
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	for segment in loaded_segments:
-		segment.position.x += -velocity * delta
-	
-	var front_segment = loaded_segments.front() as Node2D
-	var segment_width = 320 # TODO: Load width from node
-	
-	# If node is beyond the screen
-	if (front_segment.position.x + segment_width) < 0:
-		# Remove and delete old scene
-		loaded_segments.pop_front()
-		
-		remove_child(front_segment)
-		front_segment.queue_free()
-		
-		# Load the next scene
-		current_index = (current_index + 1) % segments.size()
-		_load_next_segment(_get_segment_path(current_index))
-
-
 # Gets the path to the scene file given by the segment name
 func _get_segment_path(index: int) -> String:
-	return "res://Scenes/" + segments[current_index] + ".tscn"
+	return "res://Scenes/" + segments[index] + ".tscn"
