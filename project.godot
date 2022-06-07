@@ -8,6 +8,16 @@
 
 config_version=4
 
+_global_script_classes=[ {
+"base": "Node2D",
+"class": "LevelSegment",
+"language": "GDScript",
+"path": "res://Scripts/LevelSegment.gd"
+} ]
+_global_script_class_icons={
+"LevelSegment": ""
+}
+
 [application]
 
 config/name="Touhou Pride Game Jam 4"
