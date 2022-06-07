@@ -4,64 +4,65 @@ extends Node2D
 export(int) var velocity: int = 112
 
 # Amount of scenes to load when the level is instantiated
-export(int) var scenes_to_load: int = 5
+export(int) var segments_to_load: int = 5
 
 # Level segments
 export(Array, String) var segments = []
 
-# Currently loaded nodes or scenes
-var loaded_nodes : Array = []
+# Currently loaded segments or scenes
+var loaded_segments : Array = []
 
 # Index of the last node to be loaded from the segments array
 var current_index: int = 0
 
-func _load_next(node_name: String) -> void:
+func _load_next_segment(scene_name: String) -> void:
 	# Load and instance the scene
-	var scene = load(node_name) as PackedScene
-	var node = scene.instance() as Node2D
+	var scene = load(scene_name) as PackedScene
+	var level_segment = scene.instance() as LevelSegment
 	
 	# Position the scene
-	node.position.y = 148
+	level_segment.position.y = 148
 	
-	if loaded_nodes.size() > 0:
+	if loaded_segments.size() > 0:
 		# Position of last node + width of that node
-		node.position.x = (loaded_nodes.back() as Node2D).position.x + 320
+		var last_segment = loaded_segments.back() as LevelSegment
+		level_segment.position.x = last_segment.position.x + last_segment.get_scene_width()
 	else:
-		node.position.x = 0
+		level_segment.position.x = 0
 	
 	# Add it as a child and append it to the list of nodes
-	add_child(node)
+	add_child(level_segment)
 	
-	loaded_nodes.append(node)
+	loaded_segments.append(level_segment)
 
 
 func _ready() -> void:
-	var scenes_to_load = segments.size()
+	var segments_to_load = segments.size()
 	
-	for i in range(scenes_to_load):
+	for i in range(segments_to_load):
 		current_index = i % segments.size()
-		_load_next(_get_segment_path(current_index))
+		_load_next_segment(_get_segment_path(current_index))
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	for node in loaded_nodes:
-		node.position.x += -velocity * delta
+	for segment in loaded_segments:
+		segment.position.x += -velocity * delta
 	
-	var first_node = loaded_nodes.front() as Node2D
-	var node_width = 320 # TODO: Load width from node
+	var front_segment = loaded_segments.front() as Node2D
+	var segment_width = 320 # TODO: Load width from node
 	
 	# If node is beyond the screen
-	if (first_node.position.x + node_width) < 0:
+	if (front_segment.position.x + segment_width) < 0:
 		# Remove and delete old scene
-		var old_node = loaded_nodes.pop_front() as Node2D
+		loaded_segments.pop_front()
 		
-		remove_child(old_node)
-		old_node.queue_free()
+		remove_child(front_segment)
+		front_segment.queue_free()
 		
 		# Load the next scene
 		current_index = (current_index + 1) % segments.size()
-		_load_next(_get_segment_path(current_index))
+		_load_next_segment(_get_segment_path(current_index))
 
 
 # Gets the path to the scene file given by the segment name
