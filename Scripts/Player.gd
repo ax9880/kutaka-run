@@ -18,10 +18,16 @@ enum STATE {
 
 ## Exported parameters
 # Jump speed
-export(float) var jump_speed: float = -400
+# See https://www.youtube.com/watch?v=hG9SzQxaCm8 for how to define jump speed and gravity,
+# given a desired jump height and jump time
+# vo = 2 * h / t_h
+export(float) var jump_speed: float = -268
 
 # Gravity
-export(float) var gravity: float = 40
+# g = -2 * h / t_h^2
+# h -> jump height
+# t_h -> time to jump peak
+export(float) var gravity: float = 813
 
 # Max number of jumps
 export(int) var max_jumps: int = 2

@@ -4,7 +4,6 @@ var score = 0
 
 
 func _ready() -> void:
-	#print($Floor/TileMap.get_used_rect().size.x * $Floor/TileMap.cell_size.x)
 	pass
 
 
