@@ -12,11 +12,24 @@ const UP_DIRECTION : Vector2 = Vector2(0, -1)
 
 # Player movement states
 enum STATE {
-	IDLE = 0, # Idle
-	JUMP = 1, # Jumping
-	DOUBLE_JUMP = 2, # Double jump
-	SLIDE = 3 # Sliding
-	RECOVERY = 4, # Recovery after falling
+	# Idle
+	IDLE = 0,
+	
+	# Jumping
+	JUMP = 1,
+	
+	# Double jump
+	DOUBLE_JUMP = 2,
+	
+	# Sliding
+	SLIDE = 3,
+	
+	# Recovery after falling
+	RECOVERY = 4,
+	
+	# Checking if the player is not colliding with anything before letting them
+	# go after a recovery
+	CHECK_FOR_SAFE_DROP = 5,
 }
 
 ## Exported parameters
@@ -91,16 +104,8 @@ func _process(_delta):
 
 
 func _physics_process(delta):
-	# Update
 	match(current_state):
-		STATE.IDLE, STATE.JUMP, STATE.DOUBLE_JUMP:
-			_move_player()
-			
-			_apply_gravity(delta)
-			_control_x_position(delta)
-			
-			_pick_next_state()
-		STATE.SLIDE:
+		STATE.IDLE, STATE.JUMP, STATE.DOUBLE_JUMP, STATE.SLIDE:
 			_move_player()
 			
 			_apply_gravity(delta)
@@ -108,9 +113,38 @@ func _physics_process(delta):
 			
 			_pick_next_state()
 		STATE.RECOVERY:
-			# State is handled by tween
+			# State is handled by tween. Simply wait until the tween is over
 			# Don't apply gravity or any state changes here
 			pass
+		STATE.CHECK_FOR_SAFE_DROP:
+			# Note: Colliders must remain disabled while in this state
+			if not _is_colliding_with_any_shape():
+				self.current_state = STATE.IDLE
+			else:
+				#_move_player()
+				#_apply_gravity(delta)
+				#_control_x_position(delta)
+				
+				# if select:
+				#	_jump()
+				
+				pass
+
+
+func _is_colliding_with_any_shape() -> bool:
+	# https://docs.godotengine.org/en/stable/tutorials/physics/ray-casting.html
+	# https://www.reddit.com/r/godot/comments/lu0flt/how_do_i_use_intersect_shape/gp8u6fi/
+	var space_state := get_world_2d().direct_space_state
+	
+	var query_parameters := Physics2DShapeQueryParameters.new()
+	query_parameters.exclude = [$SlidingCollisionShape2D.shape.get_rid()]
+	query_parameters.shape_rid = $CollisionShape2D.shape.get_rid()
+	query_parameters.transform = global_transform
+	
+	# Detect if the area 2D is overlapping with a physics body
+	var intersections: Array = space_state.intersect_shape(query_parameters)
+	
+	return intersections.size() > 0
 
 
 func _get_controller_output(error: float, delta: float) -> float:
@@ -122,43 +156,28 @@ func _get_controller_output(error: float, delta: float) -> float:
 	return kp * error + ki * integral_term + kd * derivative
 
 
-func _move_player():
-	velocity = move_and_slide(velocity, Vector2.UP)
-
-
 func _control_x_position(delta: float) -> void:
 	var error = target_x - position.x
 	velocity.x = clamp(_get_controller_output(error, delta), -50, 50)
 
 
-# Applies gravity to the vertical velocitym
+# Move and slide player.
+func _move_player():
+	velocity = move_and_slide(velocity, Vector2.UP)
+
+
+# Applies gravity to the vertical velocity
 func _apply_gravity(delta: float) -> void:
 	velocity.y += min(gravity * delta, terminal_velocity)
 
 
-# Chooses the next state depending on player input and the state of the kinematic body.
-func _pick_next_state():
-	if is_on_floor():
-		jumps = 0
-		
-		if Input.is_action_just_pressed("ui_select"):
-			self.current_state = STATE.JUMP
-		elif Input.is_action_pressed("ui_down"):
-			self.current_state = STATE.SLIDE
-		else:
-			self.current_state = STATE.IDLE
-	elif Input.is_action_just_pressed("ui_select") and jumps < max_jumps:
-		self.current_state = STATE.DOUBLE_JUMP	
-	elif not Input.is_action_pressed("ui_down"):
-		# If falling and sliding, keep sliding, unless the player lets go of the slide button
-		self.current_state = STATE.IDLE
-
-
-# Sets velocity to the jump speed and increment the number of jumps
+# Sets velocity to the jump speed and increments the number of jumps
 func _jump():
 	velocity.y = jump_speed
 	jumps += 1
 
+
+## Items and effects
 
 func pick_up_item(score: int) -> void:
 	emit_signal("item_picked_up", score)
@@ -197,10 +216,37 @@ func _disable_collisions() -> void:
 	$SlidingCollisionShape2D.set_deferred("disabled", true)
 
 
+## State management
+# Chooses the next state depending on player input and the state of the kinematic body.
+func _pick_next_state():
+	if is_on_floor():
+		jumps = 0
+		
+		if Input.is_action_just_pressed("ui_select"):
+			self.current_state = STATE.JUMP
+		elif Input.is_action_pressed("ui_down"):
+			self.current_state = STATE.SLIDE
+		else:
+			self.current_state = STATE.IDLE
+	elif Input.is_action_just_pressed("ui_select") and jumps < max_jumps:
+		self.current_state = STATE.DOUBLE_JUMP
+	elif not Input.is_action_pressed("ui_down"):
+		# If falling and sliding, keep sliding, unless the player lets go of the slide button
+		self.current_state = STATE.IDLE
+	else:
+		# Not on floor, down is pressed
+		pass
+
+
 # Setter function for current_state
-func set_current_state(new_state):
+func set_current_state(new_state) -> void:
+	if current_state == new_state:
+		return
+	
 	match(new_state):
 		STATE.IDLE:
+			# TODO: Might have to move animation changes to other places
+			# because state changes to IDLE after every jump. Or add more state variables
 			show_running_sprite()
 		STATE.JUMP, STATE.DOUBLE_JUMP:
 			# TODO: On jump, play jump animation
@@ -212,11 +258,18 @@ func set_current_state(new_state):
 			show_sliding_sprite()
 		STATE.RECOVERY:
 			# TODO: show recovery sprite
+			show_running_sprite()
+			
 			_disable_collisions()
+		STATE.CHECK_FOR_SAFE_DROP:
+			# TODO: Show another sprite?
+			pass
 	
 	current_state = new_state
 
 
-func _on_Tween_tween_completed(object: Object, key: NodePath):
+## Signals
+
+func _on_Tween_tween_completed(_object: Object, key: NodePath):
 	if key == ":position":
-		self.current_state = STATE.IDLE
+		self.current_state = STATE.CHECK_FOR_SAFE_DROP
