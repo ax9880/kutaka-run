@@ -119,10 +119,14 @@ func _physics_process(delta):
 		STATE.CHECK_FOR_SAFE_DROP:
 			# Note: Colliders must remain disabled while in this state
 			if not _is_colliding_with_any_shape():
+				jumps = 0
+				
 				self.current_state = STATE.IDLE
 			else:
 				# Allow the player to jump while recovering
 				# FIXME: Feels hacky, will have to revise later
+				
+				# TODO: Flash player sprite
 				_move_player()
 				_apply_gravity(delta)
 				_control_x_position(delta)
