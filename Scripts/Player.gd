@@ -121,14 +121,14 @@ func _physics_process(delta):
 			if not _is_colliding_with_any_shape():
 				self.current_state = STATE.IDLE
 			else:
-				#_move_player()
-				#_apply_gravity(delta)
-				#_control_x_position(delta)
+				# Allow the player to jump while recovering
+				# FIXME: Feels hacky, will have to revise later
+				_move_player()
+				_apply_gravity(delta)
+				_control_x_position(delta)
 				
-				# if select:
-				#	_jump()
-				
-				pass
+				if Input.is_action_just_pressed("ui_select"):
+					_jump()
 
 
 func _is_colliding_with_any_shape() -> bool:
