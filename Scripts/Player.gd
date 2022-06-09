@@ -244,8 +244,8 @@ func _pick_next_state():
 
 # Setter function for current_state
 func set_current_state(new_state) -> void:
-	if current_state == new_state:
-		return
+	#if current_state == new_state:
+	#	return
 	
 	match(new_state):
 		STATE.IDLE:
