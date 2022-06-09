@@ -13,9 +13,15 @@ _global_script_classes=[ {
 "class": "LevelSegment",
 "language": "GDScript",
 "path": "res://Scripts/LevelSegment.gd"
+}, {
+"base": "KinematicBody2D",
+"class": "Player",
+"language": "GDScript",
+"path": "res://Scripts/Player.gd"
 } ]
 _global_script_class_icons={
-"LevelSegment": ""
+"LevelSegment": "",
+"Player": ""
 }
 
 [application]

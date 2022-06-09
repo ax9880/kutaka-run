@@ -26,4 +26,5 @@ func _on_LeftBound_body_entered(body: Node) -> void:
 func _on_body_touched_bounds(body: Node) -> void:
 	if body.is_in_group("player"):
 		print("Game over!")
-		$Player.position = Vector2(40, 96)
+		(body as Player).on_exit_level_bounds()
+		#$Area2D/CollisionShape2D.set_deferred("disabled", false)

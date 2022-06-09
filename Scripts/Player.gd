@@ -1,5 +1,7 @@
 extends KinematicBody2D
 
+class_name Player
+
 # https://github.com/ChrisTutorials/ChrisTutorials-2D-Godot-Platformer/blob/main/Characters/Player.gd
 # https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/static_typing.html
 # https://godotengine.org/qa/25897/2d-platformer-how-to-control-jump-height-mario-like-jumps
@@ -14,6 +16,7 @@ enum STATE {
 	JUMP = 1, # Jumping
 	DOUBLE_JUMP = 2, # Double jump
 	SLIDE = 3 # Sliding
+	RECOVERY = 4, # Recovery after falling
 }
 
 ## Exported parameters
@@ -50,7 +53,7 @@ export(float) var kd: float = 0
 ## Private members
 
 # Player velocity
-var velocity : Vector2 = Vector2(0, 0)
+var velocity := Vector2(0, 0)
 
 # Current movement state
 var current_state = STATE.IDLE setget set_current_state
@@ -63,6 +66,13 @@ var previous_error = 0
 
 # Cumulative integral term for the PID controller
 var integral_term = 0
+
+# Default position to take the player to when they fall
+var default_position: Vector2 = position
+
+## Onready
+
+onready var tween := $Tween
 
 ## Signals
 
@@ -81,23 +91,26 @@ func _process(_delta):
 
 
 func _physics_process(delta):
-	velocity = move_and_slide(velocity, Vector2.UP)
-	
-	#for i in range(get_slide_count()):
-	#	var collision : KinematicCollision2D = get_slide_collision(i)
-	
 	# Update
 	match(current_state):
 		STATE.IDLE, STATE.JUMP, STATE.DOUBLE_JUMP:
+			_move_player()
+			
 			_apply_gravity(delta)
 			_control_x_position(delta)
 			
 			_pick_next_state()
 		STATE.SLIDE:
+			_move_player()
+			
 			_apply_gravity(delta)
 			_control_x_position(delta)
 			
 			_pick_next_state()
+		STATE.RECOVERY:
+			# State is handled by tween
+			# Don't apply gravity or any state changes here
+			pass
 
 
 func _get_controller_output(error: float, delta: float) -> float:
@@ -109,13 +122,16 @@ func _get_controller_output(error: float, delta: float) -> float:
 	return kp * error + ki * integral_term + kd * derivative
 
 
+func _move_player():
+	velocity = move_and_slide(velocity, Vector2.UP)
+
+
 func _control_x_position(delta: float) -> void:
 	var error = target_x - position.x
-	#velocity.x = min(_get_controller_output(error, delta), 50)
 	velocity.x = clamp(_get_controller_output(error, delta), -50, 50)
 
 
-# Applies gravity to the velocity.
+# Applies gravity to the vertical velocitym
 func _apply_gravity(delta: float) -> void:
 	velocity.y += min(gravity * delta, terminal_velocity)
 
@@ -134,6 +150,7 @@ func _pick_next_state():
 	elif Input.is_action_just_pressed("ui_select") and jumps < max_jumps:
 		self.current_state = STATE.DOUBLE_JUMP	
 	elif not Input.is_action_pressed("ui_down"):
+		# If falling and sliding, keep sliding, unless the player lets go of the slide button
 		self.current_state = STATE.IDLE
 
 
@@ -145,7 +162,20 @@ func _jump():
 
 func pick_up_item(score: int) -> void:
 	emit_signal("item_picked_up", score)
+
+
+func on_exit_level_bounds():
+	velocity = Vector2.ZERO
 	
+	self.current_state = STATE.RECOVERY
+	
+	tween.interpolate_property(self, "position",
+		position, default_position,
+		1,
+		Tween.TRANS_LINEAR, Tween.EASE_IN_OUT)
+	
+	tween.start()
+
 
 func show_running_sprite() -> void:
 	# Note: when falling, keep the same running or sliding animation
@@ -162,6 +192,11 @@ func show_sliding_sprite() -> void:
 	$SlidingCollisionShape2D.set_deferred("disabled", false)
 
 
+func _disable_collisions() -> void:
+	$CollisionShape2D.set_deferred("disabled", true)
+	$SlidingCollisionShape2D.set_deferred("disabled", true)
+
+
 # Setter function for current_state
 func set_current_state(new_state):
 	match(new_state):
@@ -175,5 +210,13 @@ func set_current_state(new_state):
 			_jump()
 		STATE.SLIDE:
 			show_sliding_sprite()
+		STATE.RECOVERY:
+			# TODO: show recovery sprite
+			_disable_collisions()
 	
 	current_state = new_state
+
+
+func _on_Tween_tween_completed(object: Object, key: NodePath):
+	if key == ":position":
+		self.current_state = STATE.IDLE
