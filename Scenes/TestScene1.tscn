@@ -73,6 +73,8 @@ segments = [ "Floor2" ]
 [node name="AnimationPlayer" type="AnimationPlayer" parent="LevelController"]
 "anims/Decrease then increase level speed" = SubResource( 6 )
 
+[node name="Tween" type="Tween" parent="LevelController"]
+
 [node name="Player" type="KinematicBody2D" parent="." groups=[
 "player",
 ]]

@@ -226,6 +226,7 @@ func on_obstacle_hit(damage: int) -> void:
 		# Only flicker if player has energy left
 		$AnimationPlayer.play("Flicker")
 	
+	# hit, is_dead=true
 	emit_signal("hit")
 
 

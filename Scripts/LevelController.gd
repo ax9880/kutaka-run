@@ -1,5 +1,7 @@
 extends Node2D
 
+## Exported members
+
 # 3.5 tiles per second
 export(int) var velocity: int = 112
 
@@ -9,6 +11,14 @@ export(int) var segments_to_load: int = 5
 # Level segments
 export(Array, String) var segments = []
 
+export(float) var velocity_multiplier: float = 1
+
+## Onready
+
+onready var tween = $Tween
+
+## Private members
+
 # Currently loaded segments or scenes
 var loaded_segments : Array = []
 
@@ -17,8 +27,6 @@ var current_index: int = 0
 
 # Width of the front segment, to avoid getting its width every frame
 var front_segment_width: float = 0
-
-export(float) var velocity_multiplier: float = 1
 
 ## Functions
 func _ready() -> void:
@@ -51,7 +59,12 @@ func _physics_process(delta):
 
 
 func stop() -> void:
-	velocity = 0
+	tween.interpolate_property(self, "velocity",
+			velocity, 0,
+			0.5,
+			Tween.TRANS_SINE, Tween.EASE_IN_OUT)
+		
+	tween.start()
 
 
 ## Private methods
@@ -84,4 +97,5 @@ func _get_segment_path(index: int) -> String:
 
 # Decreases the velocity of the level and then increases it again to its original value
 func lower_speed():
+	# if is_dead -> stop()
 	$AnimationPlayer.play("Decrease then increase level speed")
