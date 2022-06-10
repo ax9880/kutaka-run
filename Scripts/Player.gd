@@ -207,6 +207,9 @@ func pick_up_item(score: int) -> void:
 
 func on_obstacle_hit(damage: int) -> void:
 	current_hp -= damage
+	
+	if current_hp < 0:
+		jumps = 99 # Don't allow more jumps
 
 
 func on_exit_level_bounds():
