@@ -9,6 +9,9 @@ func _ready() -> void:
 
 func _process(_delta) -> void:
 	$UI/ScoreLabel.text = "Score: %d" % [score]
+	
+	if Input.is_action_just_pressed("ui_home"):
+		get_tree().reload_current_scene()
 
 
 func game_over() -> void:
