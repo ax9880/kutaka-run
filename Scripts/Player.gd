@@ -70,6 +70,9 @@ export(int) var max_hp: int = 100
 
 export(int) var fall_damage: int = 5
 
+# Number of times that the flicker animation will play
+export(int) var max_flicker_count: int = 5
+
 ## Private members
 
 # Player velocity
@@ -91,6 +94,8 @@ var integral_term = 0
 var default_position: Vector2 = position
 
 var current_hp = 0
+
+var flicker_count = 0
 
 ## Onready
 
@@ -215,9 +220,11 @@ func on_obstacle_hit(damage: int) -> void:
 	
 	if current_hp < 0:
 		jumps = 99 # Don't allow more jumps
-	
-	# Use timer ?
-	$AnimationPlayer.play("Flicker")
+	else:
+		# TODO: Disable collisions
+		
+		# Only flicker if player has energy left
+		$AnimationPlayer.play("Flicker")
 	
 	emit_signal("hit")
 
@@ -307,6 +314,11 @@ func set_current_state(new_state) -> void:
 			# TODO: show recovery sprite
 			show_running_sprite()
 			
+			# Reset flicker count so that sprite keeps flickering even if the player
+			# had already hit an obstacle before falling
+			flicker_count = 0
+			$AnimationPlayer.play("Flicker")
+			
 			_disable_collisions()
 		STATE.CHECK_FOR_SAFE_DROP:
 			# TODO: Show another sprite?
@@ -324,6 +336,16 @@ func set_current_state(new_state) -> void:
 
 ## Signals
 
-func _on_Tween_tween_completed(_object: Object, key: NodePath):
+func _on_Tween_tween_completed(_object: Object, key: NodePath) -> void:
 	if key == ":position":
 		self.current_state = STATE.CHECK_FOR_SAFE_DROP
+
+
+func _on_Flicker_animation_completed() -> void:
+	flicker_count += 1
+	
+	if flicker_count >= max_flicker_count:
+		$AnimationPlayer.stop()
+		flicker_count = 0
+		
+		# TODO: Re-enable collisions
