@@ -16,4 +16,4 @@ position = Vector2( 40, -16 )
 position = Vector2( 16, -16 )
 
 [node name="Obstacle" parent="." index="3" instance=ExtResource( 3 )]
-position = Vector2( 48, 16 )
+position = Vector2( 144, -16 )
