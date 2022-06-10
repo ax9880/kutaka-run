@@ -22,16 +22,17 @@ script = ExtResource( 5 )
 
 [node name="LevelController" type="Node2D" parent="."]
 script = ExtResource( 6 )
-segments = [ "Floor1", "Floor1", "Floor1", "Floor2" ]
+segments = [ "Floor2" ]
 
 [node name="Player" type="KinematicBody2D" parent="." groups=[
 "player",
 ]]
-position = Vector2( 40, 96 )
+position = Vector2( 56, 56 )
 collision_mask = 15
 script = ExtResource( 3 )
 target_x = 75
 kp = 25.0
+max_hp = 5
 
 [node name="Sprite" type="Sprite" parent="Player"]
 texture = ExtResource( 1 )
@@ -110,6 +111,7 @@ position = Vector2( 368, 120 )
 shape = SubResource( 4 )
 
 [connection signal="item_picked_up" from="Player" to="." method="_on_Player_item_picked_up"]
+[connection signal="lost_all_energy" from="Player" to="." method="_on_Player_lost_all_energy"]
 [connection signal="tween_completed" from="Player/Tween" to="Player" method="_on_Tween_tween_completed"]
 [connection signal="body_entered" from="Bounds/LowerBound" to="." method="_on_LowerBound_body_entered"]
 [connection signal="body_entered" from="Bounds/LeftBound" to="." method="_on_LeftBound_body_entered"]

@@ -30,6 +30,9 @@ enum STATE {
 	# Checking if the player is not colliding with anything before letting them
 	# go after a recovery
 	CHECK_FOR_SAFE_DROP = 5,
+	
+	# Player is dead (ran out of energy/HP)
+	DEAD = 6
 }
 
 ## Exported parameters
@@ -63,6 +66,10 @@ export(float) var ki: float = 0
 # Derivative gain
 export(float) var kd: float = 0
 
+export(int) var max_hp: int = 100
+
+export(int) var fall_damage: int = 5
+
 ## Private members
 
 # Player velocity
@@ -83,6 +90,8 @@ var integral_term = 0
 # Default position to take the player to when they fall
 var default_position: Vector2 = position
 
+var current_hp = 0
+
 ## Onready
 
 onready var tween := $Tween
@@ -91,10 +100,14 @@ onready var tween := $Tween
 
 signal item_picked_up(item_score)
 
+signal lost_all_energy
+
 ## Functions
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	current_hp = max_hp
+	
 	show_running_sprite()
 
 
@@ -133,6 +146,10 @@ func _physics_process(delta):
 				
 				if Input.is_action_just_pressed("ui_select"):
 					_jump()
+		STATE.DEAD:
+			_move_player()
+			
+			_apply_gravity(delta)
 
 
 func _is_colliding_with_any_shape() -> bool:
@@ -183,21 +200,31 @@ func _jump():
 
 ## Items and effects
 
+
 func pick_up_item(score: int) -> void:
 	emit_signal("item_picked_up", score)
+
+
+func on_obstacle_hit(damage: int) -> void:
+	current_hp -= damage
 
 
 func on_exit_level_bounds():
 	velocity = Vector2.ZERO
 	
-	self.current_state = STATE.RECOVERY
+	current_hp -= fall_damage
 	
-	tween.interpolate_property(self, "position",
-		position, default_position,
-		1,
-		Tween.TRANS_LINEAR, Tween.EASE_IN_OUT)
-	
-	tween.start()
+	if current_hp <= 0:
+		self.current_state = STATE.DEAD
+	else:
+		self.current_state = STATE.RECOVERY
+		
+		tween.interpolate_property(self, "position",
+			position, default_position,
+			1,
+			Tween.TRANS_SINE, Tween.EASE_IN_OUT)
+		
+		tween.start()
 
 
 func show_running_sprite() -> void:
@@ -224,14 +251,17 @@ func _disable_collisions() -> void:
 # Chooses the next state depending on player input and the state of the kinematic body.
 func _pick_next_state():
 	if is_on_floor():
-		jumps = 0
-		
-		if Input.is_action_just_pressed("ui_select"):
-			self.current_state = STATE.JUMP
-		elif Input.is_action_pressed("ui_down"):
-			self.current_state = STATE.SLIDE
+		if current_hp < 0:
+			self.current_state = STATE.DEAD
 		else:
-			self.current_state = STATE.IDLE
+			jumps = 0
+			
+			if Input.is_action_just_pressed("ui_select"):
+				self.current_state = STATE.JUMP
+			elif Input.is_action_pressed("ui_down"):
+				self.current_state = STATE.SLIDE
+			else:
+				self.current_state = STATE.IDLE
 	elif Input.is_action_just_pressed("ui_select") and jumps < max_jumps:
 		self.current_state = STATE.DOUBLE_JUMP
 	elif not Input.is_action_pressed("ui_down"):
@@ -267,6 +297,13 @@ func set_current_state(new_state) -> void:
 			_disable_collisions()
 		STATE.CHECK_FOR_SAFE_DROP:
 			# TODO: Show another sprite?
+			pass
+		STATE.DEAD:
+			# show dead sprite
+			velocity.x = 0
+			
+			emit_signal("lost_all_energy")
+			
 			pass
 	
 	current_state = new_state

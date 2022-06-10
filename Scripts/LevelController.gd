@@ -48,6 +48,10 @@ func _process(delta: float) -> void:
 		front_segment_width = (loaded_segments.front() as LevelSegment).get_scene_width()
 
 
+func stop() -> void:
+	velocity = 0
+
+
 ## Private methods
 
 func _load_next_segment(scene_name: String) -> void:

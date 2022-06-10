@@ -11,6 +11,10 @@ func _process(_delta) -> void:
 	$UI/ScoreLabel.text = "Score: %d" % [score]
 
 
+func game_over() -> void:
+	$LevelController.stop()
+
+
 func _on_Player_item_picked_up(item_score: int) -> void:
 	score += item_score
 
@@ -27,4 +31,7 @@ func _on_body_touched_bounds(body: Node) -> void:
 	if body.is_in_group("player"):
 		print("Game over!")
 		(body as Player).on_exit_level_bounds()
-		#$Area2D/CollisionShape2D.set_deferred("disabled", false)
+
+
+func _on_Player_lost_all_energy():
+	game_over()
