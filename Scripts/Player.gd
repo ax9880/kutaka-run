@@ -110,7 +110,8 @@ signal item_picked_up(item_score)
 signal lost_all_energy
 
 # Signal emitted when the player hits an obstacle
-signal hit
+# is_dead: is player dead because of this hit
+signal hit(is_dead)
 
 ## Functions
 
@@ -210,6 +211,9 @@ func _jump():
 
 ## Items and effects
 
+func is_dead() -> bool:
+	return current_hp <= 0
+
 
 func pick_up_item(score: int) -> void:
 	emit_signal("item_picked_up", score)
@@ -218,7 +222,9 @@ func pick_up_item(score: int) -> void:
 func on_obstacle_hit(damage: int) -> void:
 	current_hp -= damage
 	
-	if current_hp < 0:
+	var is_dead = current_hp < 0
+	
+	if is_dead:
 		jumps = 99 # Don't allow more jumps
 	else:
 		# TODO: Disable collisions
@@ -226,8 +232,7 @@ func on_obstacle_hit(damage: int) -> void:
 		# Only flicker if player has energy left
 		$AnimationPlayer.play("Flicker")
 	
-	# hit, is_dead=true
-	emit_signal("hit")
+	emit_signal("hit", is_dead)
 
 
 func on_exit_level_bounds():
@@ -329,8 +334,6 @@ func set_current_state(new_state) -> void:
 			velocity.x = 0
 			
 			emit_signal("lost_all_energy")
-			
-			pass
 	
 	current_state = new_state
 

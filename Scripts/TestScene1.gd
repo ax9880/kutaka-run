@@ -32,14 +32,18 @@ func _on_LeftBound_body_entered(body: Node) -> void:
 
 func _on_body_touched_bounds(body: Node) -> void:
 	if body.is_in_group("player"):
-		print("Game over!")
-		(body as Player).on_exit_level_bounds()
-		$LevelController.lower_speed()
+		var player = body as Player
+		player.on_exit_level_bounds()
+		
+		# If player is dead then the level will stop
+		# when _on_Player_lost_all_energy() is called
+		if not player.is_dead():
+			$LevelController.lower_speed(false)
 
 
 func _on_Player_lost_all_energy():
 	game_over()
 
 
-func _on_Player_hit():
-	$LevelController.lower_speed()
+func _on_Player_hit(is_dead: bool) -> void:
+	$LevelController.lower_speed(is_dead)

@@ -96,6 +96,9 @@ func _get_segment_path(index: int) -> String:
 
 
 # Decreases the velocity of the level and then increases it again to its original value
-func lower_speed():
-	# if is_dead -> stop()
-	$AnimationPlayer.play("Decrease then increase level speed")
+func lower_speed(is_dead: bool) -> void:
+	if is_dead:
+		# Stop right away
+		stop()
+	else:
+		$AnimationPlayer.play("Decrease then increase level speed")
