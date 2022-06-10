@@ -18,6 +18,8 @@ var current_index: int = 0
 # Width of the front segment, to avoid getting its width every frame
 var front_segment_width: float = 0
 
+export(float) var velocity_multiplier: float = 1
+
 ## Functions
 func _ready() -> void:
 	for i in range(segments_to_load):
@@ -27,9 +29,9 @@ func _ready() -> void:
 	front_segment_width = (loaded_segments.front() as LevelSegment).get_scene_width()
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta):
 	for segment in loaded_segments:
-		segment.position.x += -velocity * delta
+		segment.position.x += -velocity * velocity_multiplier * delta
 	
 	var front_segment = loaded_segments.front() as Node2D
 	
@@ -78,3 +80,8 @@ func _load_next_segment(scene_name: String) -> void:
 # Gets the path to the scene file given by the segment name
 func _get_segment_path(index: int) -> String:
 	return "res://Scenes/" + segments[index] + ".tscn"
+
+
+# Decreases the velocity of the level and then increases it again to its original value
+func lower_speed():
+	$AnimationPlayer.play("Decrease then increase level speed")

@@ -98,9 +98,14 @@ onready var tween := $Tween
 
 ## Signals
 
+# Signal emitted when the player picks up an item with a given score
 signal item_picked_up(item_score)
 
+# Signal emitted when the player loses all energy
 signal lost_all_energy
+
+# Signal emitted when the player hits an obstacle
+signal hit
 
 ## Functions
 
@@ -210,6 +215,11 @@ func on_obstacle_hit(damage: int) -> void:
 	
 	if current_hp < 0:
 		jumps = 99 # Don't allow more jumps
+	
+	# Use timer ?
+	$AnimationPlayer.play("Flicker")
+	
+	emit_signal("hit")
 
 
 func on_exit_level_bounds():

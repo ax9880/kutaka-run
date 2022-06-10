@@ -1,15 +1,47 @@
-[gd_scene load_steps=9 format=2]
+[gd_scene load_steps=11 format=2]
 
 [ext_resource path="res://Assets/character1.png" type="Texture" id=1]
 [ext_resource path="res://Scripts/Player.gd" type="Script" id=3]
 [ext_resource path="res://Scripts/TestScene1.gd" type="Script" id=5]
 [ext_resource path="res://Scripts/LevelController.gd" type="Script" id=6]
 
+[sub_resource type="Animation" id=6]
+resource_name = "Decrease then increase level speed"
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:velocity_multiplier")
+tracks/0/interp = 2
+tracks/0/loop_wrap = false
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2, 1 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ 1.0, 0.8, 1.0 ]
+}
+
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 8, 16 )
 
 [sub_resource type="RectangleShape2D" id=2]
 extents = Vector2( 8, 8 )
+
+[sub_resource type="Animation" id=5]
+resource_name = "Flicker"
+length = 0.4
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ Color( 1, 1, 1, 1 ), Color( 1, 1, 1, 0.501961 ) ]
+}
 
 [sub_resource type="RectangleShape2D" id=3]
 extents = Vector2( 200, 8 )
@@ -23,6 +55,9 @@ script = ExtResource( 5 )
 [node name="LevelController" type="Node2D" parent="."]
 script = ExtResource( 6 )
 segments = [ "Floor2" ]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="LevelController"]
+"anims/Decrease then increase level speed" = SubResource( 6 )
 
 [node name="Player" type="KinematicBody2D" parent="." groups=[
 "player",
@@ -41,6 +76,7 @@ region_enabled = true
 region_rect = Rect2( 0, 0, 32, 48 )
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+visible = false
 shape = SubResource( 1 )
 
 [node name="SlidingCollisionShape2D" type="CollisionShape2D" parent="Player"]
@@ -60,6 +96,9 @@ __meta__ = {
 }
 
 [node name="Tween" type="Tween" parent="Player"]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player"]
+anims/Flicker = SubResource( 5 )
 
 [node name="UI" type="Control" parent="."]
 margin_right = 320.0
@@ -110,6 +149,7 @@ position = Vector2( 368, 120 )
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/RightBound"]
 shape = SubResource( 4 )
 
+[connection signal="hit" from="Player" to="." method="_on_Player_hit"]
 [connection signal="item_picked_up" from="Player" to="." method="_on_Player_item_picked_up"]
 [connection signal="lost_all_energy" from="Player" to="." method="_on_Player_lost_all_energy"]
 [connection signal="tween_completed" from="Player/Tween" to="Player" method="_on_Tween_tween_completed"]
