@@ -68,11 +68,14 @@ export(float) var ki: float = 0
 # Derivative gain
 export(float) var kd: float = 0
 
+# Max HP/energy
 export(int) var max_hp: int = 100
 
+# Damage when falling or being left behind
 export(int) var fall_damage: int = 5
 
-# Number of times that the flicker animation will play
+# Number of times that the flicker animation will play. The player is invulnerable
+# to obstacles while this animation is playing
 export(int) var max_flicker_count: int = 5
 
 ## Private members
@@ -98,8 +101,11 @@ var integral_term = 0
 # Default position to take the player to when they fall
 var default_position: Vector2 = position
 
+# Current HP
 var current_hp = 0
 
+# Amount of times that the flicker animation has played. Reset after reaching
+# max_flicker_count
 var flicker_count = 0
 
 ## Onready
@@ -115,8 +121,8 @@ signal item_picked_up(item_score)
 signal lost_all_energy
 
 # Signal emitted when the player hits an obstacle
-# is_dead: is player dead because of this hit
-signal hit(is_dead)
+# is_player_dead: true if player ran out of HP because of this hit
+signal hit(is_player_dead)
 
 ## Functions
 
@@ -159,9 +165,9 @@ func _physics_process(delta):
 				self.current_state = STATE.IDLE
 			else:
 				# Allow the player to jump while recovering
-				# FIXME: Feels hacky, will have to revise later
+				# FIXME: Feels hacky because it duplicates the code from above,
+				# will have to revise later
 				
-				# TODO: Flash player sprite
 				_move_player()
 				_apply_gravity(delta)
 				_control_x_position(delta)
@@ -169,6 +175,8 @@ func _physics_process(delta):
 				if Input.is_action_just_pressed("ui_select") and jumps < current_max_jumps:
 					_jump()
 		STATE.DEAD:
+			# Move the player but don't allow any input. Let them fall to the
+			# ground like normal
 			_move_player()
 			
 			_apply_gravity(delta)
@@ -184,7 +192,6 @@ func _is_colliding_with_any_shape() -> bool:
 	query_parameters.shape_rid = $CollisionShape2D.shape.get_rid()
 	query_parameters.transform = global_transform
 	
-	# Detect if the area 2D is overlapping with a physics body
 	var intersections: Array = space_state.intersect_shape(query_parameters)
 	
 	return intersections.size() > 0
@@ -214,7 +221,7 @@ func _apply_gravity(delta: float) -> void:
 	velocity.y += min(gravity * delta, terminal_velocity)
 
 
-# Sets velocity to the jump speed and increments the number of jumps
+# Sets velocity to the jump speed and increments the number of jumps.
 func _jump():
 	velocity.y = jump_speed
 	jumps += 1
@@ -231,19 +238,17 @@ func pick_up_item(score: int) -> void:
 
 
 func on_obstacle_hit(damage: int) -> void:
-	print("hit!")
-	
 	current_hp -= damage
 	
-	var is_dead = current_hp < 0
+	var is_dead = is_dead()
 	
 	if is_dead:
-		jumps = current_max_jumps # Don't allow more jumps
+		# Don't allow more jumps
+		jumps = current_max_jumps
 	else:
-		# Disable collisions with objects
+		# Only if player has energy left:
 		_disable_obstacle_collisions()
 		
-		# Only flicker if player has energy left
 		$AnimationPlayer.play("Flicker")
 	
 	emit_signal("hit", is_dead)
@@ -254,7 +259,7 @@ func on_exit_level_bounds():
 	
 	current_hp -= fall_damage
 	
-	if current_hp <= 0:
+	if is_dead():
 		self.current_state = STATE.DEAD
 	else:
 		self.current_state = STATE.RECOVERY
@@ -266,6 +271,8 @@ func on_exit_level_bounds():
 		
 		tween.start()
 
+
+## Sprites, collision shapes and animations
 
 func show_running_sprite() -> void:
 	# Note: when falling, keep the same running or sliding animation
@@ -301,10 +308,11 @@ func _enable_obstacle_collisions() -> void:
 
 
 ## State management
+
 # Chooses the next state depending on player input and the state of the kinematic body.
 func _pick_next_state():
 	if is_on_floor():
-		if current_hp < 0:
+		if is_dead():
 			self.current_state = STATE.DEAD
 		else:
 			jumps = 0
@@ -325,7 +333,7 @@ func _pick_next_state():
 		pass
 
 
-# Setter function for current_state
+# Setter function for current_state.
 func set_current_state(new_state) -> void:
 	#if current_state == new_state:
 	#	return
@@ -360,9 +368,8 @@ func set_current_state(new_state) -> void:
 			current_max_jumps = max_jumps_when_checking_for_safe_drop
 			
 			# TODO: Show another sprite?
-			pass
 		STATE.DEAD:
-			# show dead sprite
+			# TODO: show dead sprite
 			velocity.x = 0
 			
 			emit_signal("lost_all_energy")

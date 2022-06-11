@@ -35,8 +35,8 @@ func _on_body_touched_bounds(body: Node) -> void:
 		var player = body as Player
 		player.on_exit_level_bounds()
 		
-		# If player is dead then the level will stop
-		# when _on_Player_lost_all_energy() is called
+		# If player is dead then the level will stop when they emit the signal,
+		# and _on_Player_lost_all_energy() is called
 		if not player.is_dead():
 			$LevelController.lower_speed(false)
 
@@ -45,5 +45,5 @@ func _on_Player_lost_all_energy():
 	game_over()
 
 
-func _on_Player_hit(is_dead: bool) -> void:
-	$LevelController.lower_speed(is_dead)
+func _on_Player_hit(is_player_dead: bool) -> void:
+	$LevelController.lower_speed(is_player_dead)

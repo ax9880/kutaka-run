@@ -6,7 +6,7 @@
 [node name="Base" instance=ExtResource( 1 )]
 
 [node name="TileMap" parent="." index="0"]
-tile_data = PoolIntArray( -196602, 0, 0, -196601, 0, 0, -196600, 0, 0, -196599, 0, 0, -196598, 0, 0, -131067, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0, 3, 0, 0, 4, 0, 0, 5, 0, 0, 6, 0, 0, 7, 0, 0, 8, 0, 0, 9, 0, 0, 10, 0, 0 )
+tile_data = PoolIntArray( -196600, 0, 0, -196599, 0, 0, -196598, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0, 3, 0, 0, 4, 0, 0, 5, 0, 0, 6, 0, 0, 7, 0, 0, 8, 0, 0, 9, 0, 0, 10, 0, 0 )
 
 [node name="Coin" parent="." index="1" instance=ExtResource( 2 )]
 position = Vector2( 16, -16 )

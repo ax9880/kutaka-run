@@ -2,16 +2,16 @@ extends Node2D
 
 ## Exported members
 
-# 3.5 tiles per second
+# Level horizontal velocity. 3.5 tiles per second
 export(int) var velocity: int = 112
+
+export(float) var velocity_multiplier: float = 1
 
 # Amount of scenes to load when the level is instantiated
 export(int) var segments_to_load: int = 5
 
 # Level segments
 export(Array, String) var segments = []
-
-export(float) var velocity_multiplier: float = 1
 
 ## Onready
 
@@ -78,26 +78,26 @@ func _load_next_segment(scene_name: String) -> void:
 	level_segment.position.y = 148
 	
 	if loaded_segments.size() > 0:
-		# Position of last node + width of that node
 		var last_segment = loaded_segments.back() as LevelSegment
+		
 		level_segment.position.x = last_segment.position.x + last_segment.get_scene_width()
 	else:
 		level_segment.position.x = 0
 	
-	# Add it as a child and append it to the list of nodes
+	# Add it as a child and append it to the list of scenes
 	add_child(level_segment)
 	
 	loaded_segments.append(level_segment)
 
 
-# Gets the path to the scene file given by the segment name
+# Gets the path to the scene file given by the segment name.
 func _get_segment_path(index: int) -> String:
 	return "res://Scenes/" + segments[index] + ".tscn"
 
 
-# Decreases the velocity of the level and then increases it again to its original value
-func lower_speed(is_dead: bool) -> void:
-	if is_dead:
+# Decreases the velocity of the level and then increases it again to its original value.
+func lower_speed(is_player_dead: bool) -> void:
+	if is_player_dead:
 		# Stop right away
 		stop()
 	else:
