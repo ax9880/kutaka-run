@@ -7,8 +7,7 @@ class_name Player
 # https://godotengine.org/qa/25897/2d-platformer-how-to-control-jump-height-mario-like-jumps
 
 ## Constants
-# Up direction so that the move_and_slide() method can set is_on_floor()
-const UP_DIRECTION: Vector2 = Vector2(0, -1)
+# const MY_CONSTANT = 0
 
 # Player movement states
 enum STATE {
@@ -51,6 +50,9 @@ export(float) var gravity: float = 813
 # Max number of jumps
 export(int) var max_jumps: int = 2
 
+# Max number of jumps when checking if it's safe to drop the player
+export(int) var max_jumps_when_checking_for_safe_drop: int = 5
+
 # Terminal velocity (Y direction)
 export(float) var terminal_velocity: float = 1000
 
@@ -83,6 +85,9 @@ var current_state = STATE.IDLE setget set_current_state
 
 # Current number of jumps
 var jumps = 0
+
+# Current number of max jumps. May change depending on the state or item effects
+var current_max_jumps = 0
 
 # Previous error for the PID controller
 var previous_error = 0
@@ -118,6 +123,7 @@ signal hit(is_dead)
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	current_hp = max_hp
+	current_max_jumps = max_jumps
 	
 	show_running_sprite()
 
@@ -143,8 +149,12 @@ func _physics_process(delta):
 		STATE.CHECK_FOR_SAFE_DROP:
 			# Note: Colliders must remain disabled while in this state
 			if not _is_colliding_with_any_shape():
+				# Set 1 jump because starting from zero it feels like the player
+				# gets a triple jump instead
 				jumps = 1
-				max_jumps = 2
+				
+				# Reset the number of max jumps
+				current_max_jumps = max_jumps
 				
 				self.current_state = STATE.IDLE
 			else:
@@ -156,7 +166,7 @@ func _physics_process(delta):
 				_apply_gravity(delta)
 				_control_x_position(delta)
 				
-				if Input.is_action_just_pressed("ui_select") and jumps < max_jumps:
+				if Input.is_action_just_pressed("ui_select") and jumps < current_max_jumps:
 					_jump()
 		STATE.DEAD:
 			_move_player()
@@ -228,7 +238,7 @@ func on_obstacle_hit(damage: int) -> void:
 	var is_dead = current_hp < 0
 	
 	if is_dead:
-		jumps = max_jumps # Don't allow more jumps
+		jumps = current_max_jumps # Don't allow more jumps
 	else:
 		# Disable collisions with objects
 		_disable_obstacle_collisions()
@@ -305,7 +315,7 @@ func _pick_next_state():
 				self.current_state = STATE.SLIDE
 			else:
 				self.current_state = STATE.IDLE
-	elif Input.is_action_just_pressed("ui_select") and jumps < max_jumps:
+	elif Input.is_action_just_pressed("ui_select") and jumps < current_max_jumps:
 		self.current_state = STATE.DOUBLE_JUMP
 	elif not Input.is_action_pressed("ui_down"):
 		# If falling and sliding, keep sliding, unless the player lets go of the slide button
@@ -347,7 +357,7 @@ func set_current_state(new_state) -> void:
 		STATE.CHECK_FOR_SAFE_DROP:
 			# Reset jumps and change the max
 			jumps = 0
-			max_jumps = 5
+			current_max_jumps = max_jumps_when_checking_for_safe_drop
 			
 			# TODO: Show another sprite?
 			pass
