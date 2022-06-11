@@ -3,7 +3,7 @@ extends Node2D
 ## Exported members
 
 # Level horizontal velocity. 3.5 tiles per second
-export(int) var velocity: int = 112
+export(float) var velocity: float = 112
 
 export(float) var velocity_multiplier: float = 1
 
