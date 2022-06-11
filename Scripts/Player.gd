@@ -220,14 +220,17 @@ func pick_up_item(score: int) -> void:
 
 
 func on_obstacle_hit(damage: int) -> void:
+	print("hit!")
+	
 	current_hp -= damage
 	
 	var is_dead = current_hp < 0
 	
 	if is_dead:
-		jumps = 99 # Don't allow more jumps
+		jumps = max_jumps # Don't allow more jumps
 	else:
-		# TODO: Disable collisions
+		# Disable collisions with objects
+		_disable_obstacle_collisions()
 		
 		# Only flicker if player has energy left
 		$AnimationPlayer.play("Flicker")
@@ -268,9 +271,22 @@ func show_sliding_sprite() -> void:
 	$SlidingCollisionShape2D.set_deferred("disabled", false)
 
 
-func _disable_collisions() -> void:
+func _disable_physics_collisions() -> void:
 	$CollisionShape2D.set_deferred("disabled", true)
 	$SlidingCollisionShape2D.set_deferred("disabled", true)
+
+
+func _disable_obstacle_collisions() -> void:
+	# TODO: Move layer bits to constants
+	# TODO: Use a hitbox area 2D instead of using collision layers?
+	# TODO: Move collision logic to the player instead of the obstacles or items?
+	set_collision_layer_bit(0, false)
+	set_collision_mask_bit(3, false)
+
+
+func _enable_obstacle_collisions() -> void:
+	set_collision_layer_bit(0, true)
+	set_collision_mask_bit(3, true)
 
 
 ## State management
@@ -325,7 +341,8 @@ func set_current_state(new_state) -> void:
 			flicker_count = 0
 			$AnimationPlayer.play("Flicker")
 			
-			_disable_collisions()
+			_disable_physics_collisions()
+			_disable_obstacle_collisions()
 		STATE.CHECK_FOR_SAFE_DROP:
 			# TODO: Show another sprite?
 			pass
@@ -346,10 +363,14 @@ func _on_Tween_tween_completed(_object: Object, key: NodePath) -> void:
 
 
 func _on_Flicker_animation_completed() -> void:
+	if current_state == STATE.RECOVERY:
+		# Keep flickering indefinitely
+		return
+	
 	flicker_count += 1
 	
 	if flicker_count >= max_flicker_count:
 		$AnimationPlayer.stop()
 		flicker_count = 0
 		
-		# TODO: Re-enable collisions
+		_enable_obstacle_collisions()
