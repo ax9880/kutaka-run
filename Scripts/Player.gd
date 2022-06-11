@@ -8,7 +8,7 @@ class_name Player
 
 ## Constants
 # Up direction so that the move_and_slide() method can set is_on_floor()
-const UP_DIRECTION : Vector2 = Vector2(0, -1)
+const UP_DIRECTION: Vector2 = Vector2(0, -1)
 
 # Player movement states
 enum STATE {
@@ -143,7 +143,8 @@ func _physics_process(delta):
 		STATE.CHECK_FOR_SAFE_DROP:
 			# Note: Colliders must remain disabled while in this state
 			if not _is_colliding_with_any_shape():
-				jumps = 0
+				jumps = 1
+				max_jumps = 2
 				
 				self.current_state = STATE.IDLE
 			else:
@@ -155,7 +156,7 @@ func _physics_process(delta):
 				_apply_gravity(delta)
 				_control_x_position(delta)
 				
-				if Input.is_action_just_pressed("ui_select"):
+				if Input.is_action_just_pressed("ui_select") and jumps < max_jumps:
 					_jump()
 		STATE.DEAD:
 			_move_player()
@@ -344,6 +345,10 @@ func set_current_state(new_state) -> void:
 			_disable_physics_collisions()
 			_disable_obstacle_collisions()
 		STATE.CHECK_FOR_SAFE_DROP:
+			# Reset jumps and change the max
+			jumps = 0
+			max_jumps = 5
+			
 			# TODO: Show another sprite?
 			pass
 		STATE.DEAD:
