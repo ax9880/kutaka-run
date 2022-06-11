@@ -382,7 +382,8 @@ func set_current_state(new_state) -> void:
 
 func _on_Tween_tween_completed(_object: Object, key: NodePath) -> void:
 	if key == ":position":
-		self.current_state = STATE.CHECK_FOR_SAFE_DROP
+		tween.interpolate_callback(self, 0.5, "set_current_state", STATE.CHECK_FOR_SAFE_DROP)
+		tween.start()
 
 
 func _on_Flicker_animation_completed() -> void:
