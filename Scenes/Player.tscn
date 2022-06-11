@@ -3,13 +3,13 @@
 [ext_resource path="res://Assets/character1.png" type="Texture" id=1]
 [ext_resource path="res://Scripts/Player.gd" type="Script" id=2]
 
-[sub_resource type="RectangleShape2D" id=2]
+[sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 8, 16 )
 
-[sub_resource type="RectangleShape2D" id=3]
+[sub_resource type="RectangleShape2D" id=2]
 extents = Vector2( 8, 8 )
 
-[sub_resource type="Animation" id=4]
+[sub_resource type="Animation" id=3]
 resource_name = "Flicker"
 length = 0.4
 loop = true
@@ -58,12 +58,12 @@ region_rect = Rect2( 0, 0, 32, 48 )
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 visible = false
-shape = SubResource( 2 )
+shape = SubResource( 1 )
 
 [node name="SlidingCollisionShape2D" type="CollisionShape2D" parent="."]
 visible = false
 position = Vector2( 0, 8 )
-shape = SubResource( 3 )
+shape = SubResource( 2 )
 
 [node name="PositionLabel" type="RichTextLabel" parent="."]
 margin_left = -53.707
@@ -79,6 +79,6 @@ __meta__ = {
 [node name="Tween" type="Tween" parent="."]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-anims/Flicker = SubResource( 4 )
+anims/Flicker = SubResource( 3 )
 
 [connection signal="tween_completed" from="Tween" to="." method="_on_Tween_tween_completed"]

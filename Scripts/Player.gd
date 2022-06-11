@@ -155,9 +155,10 @@ func _physics_process(delta):
 		STATE.CHECK_FOR_SAFE_DROP:
 			# Note: Colliders must remain disabled while in this state
 			if not _is_colliding_with_any_shape():
-				# Set 1 jump because starting from zero it feels like the player
-				# gets a triple jump instead
-				jumps = 1
+				# TODO: Set 1 jump because starting from zero it feels like the player
+				# gets a triple jump instead, but only if the player hasn't collided with
+				# anything while in this state
+				jumps = 0
 				
 				# Reset the number of max jumps
 				current_max_jumps = max_jumps
