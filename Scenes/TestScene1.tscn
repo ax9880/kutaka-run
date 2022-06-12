@@ -16,7 +16,7 @@ tracks/0/keys = {
 "times": PoolRealArray( 0, 0.2, 1 ),
 "transitions": PoolRealArray( 1, 1, 1 ),
 "update": 0,
-"values": [ 1.0, 0.7, 1.0 ]
+"values": [ 1.0, 0.75, 1.0 ]
 }
 
 [sub_resource type="RectangleShape2D" id=2]
@@ -38,6 +38,7 @@ segments = [ "Floor2" ]
 [node name="Tween" type="Tween" parent="LevelController"]
 
 [node name="Player" parent="." instance=ExtResource( 1 )]
+position = Vector2( 75, 96 )
 
 [node name="UI" type="Control" parent="."]
 margin_right = 320.0
@@ -89,6 +90,7 @@ position = Vector2( 368, 120 )
 shape = SubResource( 3 )
 
 [connection signal="hit" from="Player" to="." method="_on_Player_hit"]
+[connection signal="item_picked_up" from="Player" to="." method="_on_Player_item_picked_up"]
 [connection signal="body_entered" from="Bounds/LowerBound" to="." method="_on_LowerBound_body_entered"]
 [connection signal="body_entered" from="Bounds/LeftBound" to="." method="_on_LeftBound_body_entered"]
 [connection signal="body_entered" from="Bounds/RightBound" to="." method="_on_LeftBound_body_entered"]
