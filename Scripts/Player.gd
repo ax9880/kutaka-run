@@ -99,7 +99,7 @@ var previous_error = 0
 var integral_term = 0
 
 # Default position to take the player to when they fall
-var default_position: Vector2 = position
+var default_position: Vector2
 
 # Current HP
 var current_hp = 0
@@ -128,6 +128,8 @@ signal hit(is_player_dead)
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	default_position = position
+	
 	current_hp = max_hp
 	current_max_jumps = max_jumps
 	
