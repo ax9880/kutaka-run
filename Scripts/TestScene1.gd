@@ -2,16 +2,23 @@ extends Node2D
 
 var score = 0
 
+var parallax_offset :=  Vector2(0, 0)
+
 
 func _ready() -> void:
 	pass
 
 
-func _process(_delta) -> void:
+func _process(delta) -> void:
 	$UI/ScoreLabel.text = "Score: %d" % [score]
 	
 	if Input.is_action_just_pressed("ui_home"):
 		get_tree().reload_current_scene()
+	
+	parallax_offset.x += -32 * delta
+	
+	# TODO: Limit parallax offset
+	$ParallaxBackground.scroll_offset = parallax_offset
 
 
 func game_over() -> void:
