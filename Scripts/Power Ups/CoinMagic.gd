@@ -1,7 +1,7 @@
 extends PowerUp
 
 
-func activate_effect(body: Node2D) -> void: 
+func activate_effect(_body: Node2D) -> void: 
 	var children = get_children()
 	
 	for child in children:

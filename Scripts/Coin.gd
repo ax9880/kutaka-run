@@ -42,7 +42,7 @@ func _on_Area2D_body_entered(body: Node) -> void:
 
 
 # Free the object after the fade out is complete
-func _on_Tween_tween_completed(object, key):
+func _on_Tween_tween_completed(_object, key):
 	if key == ":modulate":
 		queue_free()
 

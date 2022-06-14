@@ -7,5 +7,5 @@ func _on_Area2D_body_entered(body):
 	activate_effect(body)
 
 
-func activate_effect(body: Node2D) -> void: 
+func activate_effect(_body: Node2D) -> void: 
 	pass

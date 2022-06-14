@@ -11,16 +11,16 @@ extents = Vector2( 8, 13 )
 script = ExtResource( 2 )
 damage = 10
 
-[node name="Object" type="Node2D" parent="."]
+[node name="Obstacle" type="Node2D" parent="."]
 
-[node name="Sprite" type="Sprite" parent="Object"]
+[node name="Sprite" type="Sprite" parent="Obstacle"]
 texture = ExtResource( 1 )
 
-[node name="Area2D" type="Area2D" parent="Object"]
+[node name="Area2D" type="Area2D" parent="Obstacle"]
 monitorable = false
 collision_layer = 8
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Object/Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacle/Area2D"]
 position = Vector2( 0, 3 )
 shape = SubResource( 1 )
 
@@ -45,4 +45,5 @@ position = Vector2( -4, 8 )
 [node name="Coin6" parent="Coins" instance=ExtResource( 3 )]
 position = Vector2( 4, 8 )
 
-[connection signal="body_entered" from="Object/Area2D" to="." method="_on_Area2D_body_entered"]
+[connection signal="tree_exiting" from="." to="." method="_on_Obstacle_tree_exiting"]
+[connection signal="body_entered" from="Obstacle/Area2D" to="." method="_on_Area2D_body_entered"]
