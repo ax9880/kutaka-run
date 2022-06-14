@@ -17,6 +17,10 @@ export(int) var score: int = 10
 onready var tween := $Tween
 
 
+func _ready():
+	play_appear_animation()
+
+
 func play_appear_animation():
 	$AnimatedSprite.play("appear")
 
