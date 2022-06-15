@@ -1,8 +1,8 @@
 [gd_scene load_steps=4 format=2]
 
-[ext_resource path="res://Scenes/Levels/LevelSegment.tscn" type="PackedScene" id=1]
-[ext_resource path="res://Scenes/Items/Coin.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Scenes/Power Ups/CornMagic.tscn" type="PackedScene" id=5]
+[ext_resource path="res://scenes/levels/LevelSegment.tscn" type="PackedScene" id=1]
+[ext_resource path="res://scenes/items/Coin.tscn" type="PackedScene" id=2]
+[ext_resource path="res://scenes/power_ups/CornMagic.tscn" type="PackedScene" id=5]
 
 [node name="Base" instance=ExtResource( 1 )]
 

@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://scenes/power_ups/PowerUp.tscn" type="PackedScene" id=1]
+[ext_resource path="res://scenes/power_ups/CoinMagic.gd" type="Script" id=2]
+
+[node name="CoinMagic" instance=ExtResource( 1 )]
+script = ExtResource( 2 )

@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=2]
 
-[ext_resource path="res://Assets/obstacles.png" type="Texture" id=1]
-[ext_resource path="res://Scripts/Obstacles/Obstacle.gd" type="Script" id=2]
-[ext_resource path="res://Scenes/Items/Coin.tscn" type="PackedScene" id=3]
+[ext_resource path="res://scenes/obstacles/obstacles.png" type="Texture" id=1]
+[ext_resource path="res://scenes/obstacles/Obstacle.gd" type="Script" id=2]
+[ext_resource path="res://scenes/items/Coin.tscn" type="PackedScene" id=3]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 8, 13 )

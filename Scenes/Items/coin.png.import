@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/power_ups.png-71028578dd086dd191c061cd8d803b5d.stex"
+path="res://.import/coin.png-57847b007dbe072bd53c0b589ed57ea1.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/power_ups.png"
-dest_files=[ "res://.import/power_ups.png-71028578dd086dd191c061cd8d803b5d.stex" ]
+source_file="res://scenes/items/coin.png"
+dest_files=[ "res://.import/coin.png-57847b007dbe072bd53c0b589ed57ea1.stex" ]
 
 [params]
 

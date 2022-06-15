@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=2]
 
-[ext_resource path="res://Scenes/Items/Coin.tscn" type="PackedScene" id=1]
-[ext_resource path="res://Assets/corn.png" type="Texture" id=2]
+[ext_resource path="res://scenes/items/Coin.tscn" type="PackedScene" id=1]
+[ext_resource path="res://scenes/items/corn.png" type="Texture" id=2]
 
 [sub_resource type="AtlasTexture" id=1]
 atlas = ExtResource( 2 )

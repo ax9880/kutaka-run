@@ -12,27 +12,27 @@ _global_script_classes=[ {
 "base": "Node2D",
 "class": "Coin",
 "language": "GDScript",
-"path": "res://Scripts/Items/Coin.gd"
+"path": "res://scenes/Coin.gd"
 }, {
 "base": "Area2D",
 "class": "ItemPickUpArea",
 "language": "GDScript",
-"path": "res://Scripts/Player/ItemPickUpArea.gd"
+"path": "res://scenes/player/ItemPickUpArea.gd"
 }, {
 "base": "Node2D",
 "class": "LevelSegment",
 "language": "GDScript",
-"path": "res://Scripts/Levels/LevelSegment.gd"
+"path": "res://scenes/levels/LevelSegment.gd"
 }, {
 "base": "KinematicBody2D",
 "class": "Player",
 "language": "GDScript",
-"path": "res://Scripts/Player/Player.gd"
+"path": "res://scenes/player/Player.gd"
 }, {
 "base": "Node2D",
 "class": "PowerUp",
 "language": "GDScript",
-"path": "res://Scripts/Power Ups/PowerUp.gd"
+"path": "res://scenes/power_ups/PowerUp.gd"
 } ]
 _global_script_class_icons={
 "Coin": "",
@@ -45,8 +45,8 @@ _global_script_class_icons={
 [application]
 
 config/name="Touhou Pride Game Jam 4"
-run/main_scene="res://Scenes/TestScene1.tscn"
-config/icon="res://Assets/icon.png"
+run/main_scene="res://scenes/TestScene1.tscn"
+config/icon="res://scenes/icon.png"
 
 [display]
 

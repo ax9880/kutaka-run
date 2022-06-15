@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/character1.png-b41e65fc97c4fb9cae06d09fe7cb933e.stex"
+path="res://.import/bg_layer2.png-c7051d2c1cc63ec3885a27a0635161a7.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/character1.png"
-dest_files=[ "res://.import/character1.png-b41e65fc97c4fb9cae06d09fe7cb933e.stex" ]
+source_file="res://scenes/bg_layer2.png"
+dest_files=[ "res://.import/bg_layer2.png-c7051d2c1cc63ec3885a27a0635161a7.stex" ]
 
 [params]
 
