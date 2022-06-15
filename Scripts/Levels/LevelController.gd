@@ -11,7 +11,7 @@ export(float) var velocity_multiplier: float = 1
 export(int) var segments_to_load: int = 5
 
 # Level segments
-export(Array, String) var segments = []
+export(Array, String, FILE) var segments := []
 
 ## Onready
 
@@ -32,7 +32,7 @@ var front_segment_width: float = 0
 func _ready() -> void:
 	for i in range(segments_to_load):
 		current_index = i % segments.size() # Wrap around if it goes beyond the array
-		_load_next_segment(_get_segment_path(current_index))
+		_load_next_segment(segments[current_index])
 	
 	front_segment_width = (loaded_segments.front() as LevelSegment).get_scene_width()
 
@@ -53,7 +53,7 @@ func _physics_process(delta):
 		
 		# Load the next scene
 		current_index = (current_index + 1) % segments.size()
-		_load_next_segment(_get_segment_path(current_index))
+		_load_next_segment(segments[current_index])
 		
 		front_segment_width = (loaded_segments.front() as LevelSegment).get_scene_width()
 
@@ -88,11 +88,6 @@ func _load_next_segment(scene_name: String) -> void:
 	add_child(level_segment)
 	
 	loaded_segments.append(level_segment)
-
-
-# Gets the path to the scene file given by the segment name.
-func _get_segment_path(index: int) -> String:
-	return "res://Scenes/" + segments[index] + ".tscn"
 
 
 # Decreases the velocity of the level and then increases it again to its original value.

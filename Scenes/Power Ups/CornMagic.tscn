@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=2]
 
 [ext_resource path="res://Scenes/Power Ups/PowerUp.tscn" type="PackedScene" id=1]
-[ext_resource path="res://Scripts/CornMagic.gd" type="Script" id=2]
-[ext_resource path="res://Scenes/Corn.tscn" type="PackedScene" id=3]
+[ext_resource path="res://Scripts/Items/CornMagic.gd" type="Script" id=2]
+[ext_resource path="res://Scenes/Items/Corn.tscn" type="PackedScene" id=3]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 96, 80 )
