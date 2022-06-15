@@ -13,16 +13,30 @@ const TRANSPARENT_MODULATE_COLOR := Color(1, 1, 1, 0)
 # Amoun of points that this item grants when picked up.
 export(int) var score: int = 10
 
-## Private members
+# If this item can transform into other items
+export(bool) var can_transform := true
+
+## Onready
 onready var tween := $Tween
 
+## Private members
 
-func _ready():
+# Item to transform when transform() is called
+var item_to_transform_to: PackedScene
+
+
+func _ready() -> void:
 	play_appear_animation()
 
 
-func play_appear_animation():
+func play_appear_animation() -> void:
 	$AnimatedSprite.play("appear")
+
+
+func transform(scene: PackedScene) -> void:
+	if can_transform:
+		$AnimatedSprite.play("transform")
+		item_to_transform_to = scene
 
 
 # Free the object after the fade out is complete
@@ -34,6 +48,16 @@ func _on_Tween_tween_completed(_object, key):
 func _on_AnimatedSprite_animation_finished():
 	if $AnimatedSprite.animation == "appear":
 		$AnimatedSprite.play("default")
+	elif $AnimatedSprite.animation == "transform":
+		hide()
+		$CollisionShape2D.set_deferred("disabled", true)
+		
+		# Add the new scene to the parent
+		var scene = item_to_transform_to.instance() as Node2D
+		get_parent().add_child(scene)
+		
+		scene.position = position
+		
 
 
 func _on_Coin_area_entered(area: Area2D):

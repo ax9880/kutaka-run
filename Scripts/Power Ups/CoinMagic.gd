@@ -1,7 +1,7 @@
 extends PowerUp
 
 
-func activate_effect(_body: Node2D) -> void: 
+func activate_effect(_area: Node2D) -> void: 
 	var children = get_children()
 	
 	for child in children:
@@ -11,7 +11,4 @@ func activate_effect(_body: Node2D) -> void:
 			node.call("transform_into_coins")
 			
 		# TODO: Play pick up animation with effect text/name
-		# Can't queue_free() nodes with children -- reparent children
-		# Or add a variable in the parent to know if the effect has been activated,
-		# and only activate effects once (although in theory it shouldn't happen)
-		$Sprite.hide()
+		# Can't queue_free() nodes with children -- reparent children?
