@@ -193,7 +193,7 @@ func _is_colliding_with_any_shape() -> bool:
 	query_parameters.shape_rid = $CollisionShape2D.shape.get_rid()
 	query_parameters.transform = global_transform
 	
-	var intersections: Array = space_state.intersect_shape(query_parameters)
+	var intersections: Array = space_state.intersect_shape(query_parameters, 8)
 	
 	return intersections.size() > 0
 
