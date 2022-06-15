@@ -17,7 +17,7 @@ _global_script_classes=[ {
 "base": "Area2D",
 "class": "ItemPickUpArea",
 "language": "GDScript",
-"path": "res://Scenes/ItemPickUpArea.gd"
+"path": "res://Scripts/ItemPickUpArea.gd"
 }, {
 "base": "Node2D",
 "class": "LevelSegment",
