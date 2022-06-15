@@ -98,9 +98,6 @@ var previous_error = 0
 # Cumulative integral term for the PID controller
 var integral_term = 0
 
-# Default position to take the player to when they fall
-var default_position: Vector2
-
 # Current HP
 var current_hp = 0
 
@@ -109,6 +106,9 @@ var current_hp = 0
 var flicker_count = 0
 
 ## Onready
+
+# Default position to take the player to when they fall
+onready var default_position := position
 
 onready var tween := $Tween
 
@@ -128,8 +128,6 @@ signal hit(is_player_dead)
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	default_position = position
-	
 	current_hp = max_hp
 	current_max_jumps = max_jumps
 	
@@ -280,21 +278,38 @@ func on_exit_level_bounds():
 func show_running_sprite() -> void:
 	# Note: when falling, keep the same running or sliding animation
 	$Sprite.region_rect = Rect2(0, 0, 32, 48)
+
+	enable_object($CollisionShape2D)
+	enable_object($ItemPickUpArea/StandingShape2D)
 	
-	$CollisionShape2D.set_deferred("disabled", false)
-	$SlidingCollisionShape2D.set_deferred("disabled", true)
+	disable_object($SlidingCollisionShape2D)
+	disable_object($ItemPickUpArea/SlidingShape2D)
 
 
 func show_sliding_sprite() -> void:
 	$Sprite.region_rect = Rect2(32, 0, 32, 48)
 	
-	$CollisionShape2D.set_deferred("disabled", true)
-	$SlidingCollisionShape2D.set_deferred("disabled", false)
+	disable_object($CollisionShape2D)
+	disable_object($ItemPickUpArea/StandingShape2D)
+	
+	enable_object($SlidingCollisionShape2D)
+	enable_object($ItemPickUpArea/SlidingShape2D)
 
 
 func _disable_physics_collisions() -> void:
-	$CollisionShape2D.set_deferred("disabled", true)
-	$SlidingCollisionShape2D.set_deferred("disabled", true)
+	disable_object($CollisionShape2D)
+	disable_object($SlidingCollisionShape2D)
+	
+	disable_object($ItemPickUpArea)
+
+
+
+func disable_object(node: Object) -> void:
+		node.set_deferred("disabled", true)
+
+
+func enable_object(node: Object) -> void:
+	node.set_deferred("disabled", false)
 
 
 func _disable_obstacle_collisions() -> void:
@@ -400,3 +415,7 @@ func _on_Flicker_animation_completed() -> void:
 		flicker_count = 0
 		
 		_enable_obstacle_collisions()
+
+
+func _on_ItemPickUpArea_item_picked_up(item_score: int):
+	pick_up_item(item_score)

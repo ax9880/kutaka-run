@@ -25,10 +25,21 @@ func play_appear_animation():
 	$AnimatedSprite.play("appear")
 
 
-func _on_Area2D_body_entered(body: Node) -> void:
-	if body.is_in_group("player"):
-		if body.has_method(PICK_UP_ITEM_METHOD_NAME):
-			body.call(PICK_UP_ITEM_METHOD_NAME, score)
+# Free the object after the fade out is complete
+func _on_Tween_tween_completed(_object, key):
+	if key == ":modulate":
+		queue_free()
+
+
+func _on_AnimatedSprite_animation_finished():
+	if $AnimatedSprite.animation == "appear":
+		$AnimatedSprite.play("default")
+
+
+func _on_Hitbox_area_entered(area: Area2D):
+	if area.is_in_group("player"):
+		if area.has_method(PICK_UP_ITEM_METHOD_NAME):
+			area.call(PICK_UP_ITEM_METHOD_NAME, score)
 			
 			$AnimatedSprite.play("pick up")
 			
@@ -39,14 +50,3 @@ func _on_Area2D_body_entered(body: Node) -> void:
 				Tween.TRANS_LINEAR, Tween.EASE_IN_OUT)
 			
 			tween.start()
-
-
-# Free the object after the fade out is complete
-func _on_Tween_tween_completed(_object, key):
-	if key == ":modulate":
-		queue_free()
-
-
-func _on_AnimatedSprite_animation_finished():
-	if $AnimatedSprite.animation == "appear":
-		$AnimatedSprite.play("default")

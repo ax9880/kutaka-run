@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene load_steps=9 format=2]
 
 [ext_resource path="res://Assets/character1.png" type="Texture" id=1]
 [ext_resource path="res://Scripts/Player.gd" type="Script" id=2]
+[ext_resource path="res://Scenes/ItemPickUpArea.gd" type="Script" id=3]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 8, 16 )
@@ -40,6 +41,12 @@ tracks/1/keys = {
 } ]
 }
 
+[sub_resource type="RectangleShape2D" id=4]
+extents = Vector2( 7, 7 )
+
+[sub_resource type="RectangleShape2D" id=5]
+extents = Vector2( 7, 7 )
+
 [node name="Player" type="KinematicBody2D" groups=[
 "player",
 ]]
@@ -49,12 +56,6 @@ target_x = 75
 kp = 25.0
 max_hp = 200
 
-[node name="Sprite" type="Sprite" parent="."]
-texture = ExtResource( 1 )
-offset = Vector2( 0, -8 )
-region_enabled = true
-region_rect = Rect2( 0, 0, 32, 48 )
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 visible = false
 shape = SubResource( 1 )
@@ -63,6 +64,13 @@ shape = SubResource( 1 )
 visible = false
 position = Vector2( 0, 8 )
 shape = SubResource( 2 )
+disabled = true
+
+[node name="Sprite" type="Sprite" parent="."]
+texture = ExtResource( 1 )
+offset = Vector2( 0, -8 )
+region_enabled = true
+region_rect = Rect2( 0, 0, 32, 48 )
 
 [node name="PositionLabel" type="RichTextLabel" parent="."]
 margin_left = -53.707
@@ -80,4 +88,26 @@ __meta__ = {
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 anims/Flicker = SubResource( 3 )
 
+[node name="ItemPickUpArea" type="Area2D" parent="." groups=[
+"player",
+]]
+monitoring = false
+collision_mask = 15
+script = ExtResource( 3 )
+
+[node name="StandingShape2D" type="CollisionShape2D" parent="ItemPickUpArea" groups=[
+"player",
+]]
+position = Vector2( 0, -8 )
+shape = SubResource( 4 )
+
+[node name="SlidingShape2D" type="CollisionShape2D" parent="ItemPickUpArea" groups=[
+"player",
+]]
+visible = false
+position = Vector2( 0, 8 )
+shape = SubResource( 5 )
+disabled = true
+
 [connection signal="tween_completed" from="Tween" to="." method="_on_Tween_tween_completed"]
+[connection signal="item_picked_up" from="ItemPickUpArea" to="." method="_on_ItemPickUpArea_item_picked_up"]
