@@ -36,7 +36,7 @@ func _on_AnimatedSprite_animation_finished():
 		$AnimatedSprite.play("default")
 
 
-func _on_Hitbox_area_entered(area: Area2D):
+func _on_Coin_area_entered(area: Area2D):
 	if area.is_in_group("player"):
 		if area.has_method(PICK_UP_ITEM_METHOD_NAME):
 			area.call(PICK_UP_ITEM_METHOD_NAME, score)
