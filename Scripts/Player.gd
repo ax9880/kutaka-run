@@ -234,10 +234,6 @@ func is_dead() -> bool:
 	return current_hp <= 0
 
 
-func pick_up_item(score: int) -> void:
-	emit_signal("item_picked_up", score)
-
-
 func on_obstacle_hit(damage: int) -> void:
 	current_hp -= damage
 	
@@ -280,28 +276,23 @@ func show_running_sprite() -> void:
 	$Sprite.region_rect = Rect2(0, 0, 32, 48)
 
 	enable_object($CollisionShape2D)
-	enable_object($ItemPickUpArea/StandingShape2D)
-	
 	disable_object($SlidingCollisionShape2D)
-	disable_object($ItemPickUpArea/SlidingShape2D)
+	
+	$ItemPickUpArea.set_standing()
 
 
 func show_sliding_sprite() -> void:
 	$Sprite.region_rect = Rect2(32, 0, 32, 48)
 	
 	disable_object($CollisionShape2D)
-	disable_object($ItemPickUpArea/StandingShape2D)
-	
 	enable_object($SlidingCollisionShape2D)
-	enable_object($ItemPickUpArea/SlidingShape2D)
+	
+	$ItemPickUpArea.set_sliding()
 
 
 func _disable_physics_collisions() -> void:
 	disable_object($CollisionShape2D)
 	disable_object($SlidingCollisionShape2D)
-	
-	disable_object($ItemPickUpArea)
-
 
 
 func disable_object(node: Object) -> void:
@@ -314,8 +305,6 @@ func enable_object(node: Object) -> void:
 
 func _disable_obstacle_collisions() -> void:
 	# TODO: Move layer bits to constants
-	# TODO: Use a hitbox area 2D instead of using collision layers?
-	# TODO: Move collision logic to the player instead of the obstacles or items?
 	set_collision_layer_bit(0, false)
 	set_collision_mask_bit(3, false)
 
@@ -418,4 +407,4 @@ func _on_Flicker_animation_completed() -> void:
 
 
 func _on_ItemPickUpArea_item_picked_up(item_score: int):
-	pick_up_item(item_score)
+	emit_signal("item_picked_up", item_score)
