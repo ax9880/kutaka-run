@@ -12,15 +12,20 @@ class PositionSorter:
 		else:
 			return a.global_position.x < b.global_position.x
 
+## Constants
+
+const AREA_OFFSET: int = 1
 
 ## Exported members
 export(PackedScene) var item_to_transform_to: PackedScene
 
-# True if it transforms items one by one. False if it transforms all items
-# within the search area at once.
+# True if it should transform items one by one. False if it should transform
+# all items within the search area at once.
+# FIXME: With the new search area, transforming all items at once would only
+# transform a few items
 export(bool) var is_chained := false
 
-# Max distance the chained effect will work on
+# Max distance the chained effect will work on.
 export(int) var max_chainings: int = 30
 
 # Time between chaining effects.
@@ -31,8 +36,12 @@ onready var search_area: Area2D = $SearchArea
 
 onready var tween: Tween = $Tween
 
+# Current number of chainings.
 var current_chainings: int = 0
 
+
+# Inherited from PowerUp. Activates the transform effect on all the items
+# found within the search area.
 func activate_effect(_area: Node2D) -> void:
 	if is_chained:
 		_apply_chain_transform()
@@ -48,7 +57,7 @@ func _transform_all_items_in_search_area() -> void:
 	for found_area in found_areas:
 		var node = found_area as Area2D
 		
-		if node.has_method("transform_item"):
+		if node is Coin:
 			node.transform_item(item_to_transform_to)
 
 
@@ -73,6 +82,7 @@ func _apply_chain_transform() -> void:
 	
 	var items_to_transform := [first_item_to_transform]
 	
+	# Transform all items with a similar X position at once
 	for found_area in found_areas:
 		if is_equal_approx(first_item_to_transform.position.x, found_area.position.x):
 			items_to_transform.append(found_area)
@@ -82,9 +92,13 @@ func _apply_chain_transform() -> void:
 	# shape will be disabled after this call, so it doesn't matter if they overlap
 	search_area.position = Vector2.ZERO
 	
+	# TODO: Find and use extents of the largest found item
 	var extents: Vector2 = first_item_to_transform.get_extents()
 	
-	global_position.x = first_item_to_transform.global_position.x + extents.x + 1
+	# Use the global position, because if the search finds an item from the next level
+	# segment, the latter's 'position' (relative to its parent) would actually place the search area
+	# behind the player
+	global_position.x = first_item_to_transform.global_position.x + extents.x + AREA_OFFSET
 	global_position.y = first_item_to_transform.global_position.y
 	
 	for item_to_transform in items_to_transform:
@@ -93,7 +107,7 @@ func _apply_chain_transform() -> void:
 	current_chainings += 1
 	
 	if not tween.interpolate_callback(self, time_between_chainings, "_apply_chain_transform"):
-		print("Failed to interpolate callback")
+		print("Failed to interpolate callback to chain transformations")
 	
 	if not tween.start():
 		print("Failed to start tween to chain transformations")
