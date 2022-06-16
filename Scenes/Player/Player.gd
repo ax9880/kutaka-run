@@ -408,3 +408,8 @@ func _on_Flicker_animation_completed() -> void:
 
 func _on_ItemPickUpArea_item_picked_up(item_score: int):
 	emit_signal("item_picked_up", item_score)
+
+
+func _on_ItemPickUpArea_potion_picked_up(hp: int) -> void:
+	# TODO: add value gradually
+	current_hp = min(current_hp + hp, max_hp)
