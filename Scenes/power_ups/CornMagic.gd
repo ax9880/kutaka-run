@@ -25,9 +25,6 @@ export(PackedScene) var item_to_transform_to: PackedScene
 # transform a few items
 export(bool) var is_chained := false
 
-# Max distance the chained effect will work on.
-export(int) var max_chainings: int = 30
-
 # Time between chaining effects.
 export(float, 1) var time_between_chainings: float = 0.13
 
@@ -36,15 +33,17 @@ onready var search_area: Area2D = $SearchArea
 
 onready var tween: Tween = $Tween
 
-# Current number of chainings.
-var current_chainings: int = 0
+onready var timer: Timer = $Timer
 
+var timeout: bool = false
 
 # Inherited from PowerUp. Activates the transform effect on all the items
 # found within the search area.
 func activate_effect(_area: Node2D) -> void:
 	if is_chained:
 		_apply_chain_transform()
+		
+		timer.start()
 	else:
 		_transform_all_items_in_search_area()
 
@@ -62,7 +61,7 @@ func _transform_all_items_in_search_area() -> void:
 
 
 func _apply_chain_transform() -> void:
-	if current_chainings >= max_chainings:
+	if timeout:
 		return
 	
 	var found_areas: Array = search_area.get_overlapping_areas()
@@ -104,10 +103,12 @@ func _apply_chain_transform() -> void:
 	for item_to_transform in items_to_transform:
 		item_to_transform.transform_item(item_to_transform_to)
 	
-	current_chainings += 1
-	
 	if not tween.interpolate_callback(self, time_between_chainings, "_apply_chain_transform"):
 		print("Failed to interpolate callback to chain transformations")
 	
 	if not tween.start():
 		print("Failed to start tween to chain transformations")
+
+
+func _on_Timer_timeout():
+	timeout = true
