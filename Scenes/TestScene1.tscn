@@ -117,6 +117,9 @@ position = Vector2( 368, 120 )
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/RightBound"]
 shape = SubResource( 3 )
 
+[connection signal="hit" from="Player" to="." method="_on_Player_hit"]
+[connection signal="item_picked_up" from="Player" to="." method="_on_Player_item_picked_up"]
+[connection signal="lost_all_energy" from="Player" to="." method="_on_Player_lost_all_energy"]
 [connection signal="body_entered" from="Bounds/LowerBound" to="." method="_on_LowerBound_body_entered"]
 [connection signal="body_entered" from="Bounds/LeftBound" to="." method="_on_LeftBound_body_entered"]
 [connection signal="body_entered" from="Bounds/RightBound" to="." method="_on_LeftBound_body_entered"]
