@@ -33,7 +33,14 @@ func play_appear_animation() -> void:
 	$AnimatedSprite.play("appear")
 
 
-func transform(scene: PackedScene) -> void:
+# Get the extents of the collision shape
+func get_extents() -> Vector2:
+	var shape = ($CollisionShape2D.shape as RectangleShape2D)
+	
+	return shape.extents
+
+
+func transform_item(scene: PackedScene) -> void:
 	if can_transform:
 		$AnimatedSprite.play("transform")
 		item_to_transform_to = scene

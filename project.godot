@@ -12,7 +12,7 @@ _global_script_classes=[ {
 "base": "Node2D",
 "class": "Coin",
 "language": "GDScript",
-"path": "res://scenes/Coin.gd"
+"path": "res://scenes/items/Coin.gd"
 }, {
 "base": "Area2D",
 "class": "ItemPickUpArea",

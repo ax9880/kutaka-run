@@ -22,3 +22,4 @@ func _on_Area2D_area_entered(area: Area2D):
 		# TODO: Change sprite to sparkles or an sparkles animation
 		# Can't queue_free() nodes with children -- reparent children?
 		$Sprite.hide()
+		$CollisionShape2D.set_deferred("disabled", true)
