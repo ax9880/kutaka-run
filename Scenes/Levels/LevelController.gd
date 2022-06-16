@@ -1,9 +1,12 @@
 extends Node2D
 
+# Tile size in pixels
+const TILE_SIZE_PIXELS: int = 32
+
 ## Exported members
 
 # Level horizontal velocity. 3.5 tiles per second
-export(float) var velocity: float = 112
+export(float, 0, 10, 0.5) var velocity_tiles_per_second: float = 3.5
 
 export(float) var velocity_multiplier: float = 1
 
@@ -16,6 +19,9 @@ export(Array, String, FILE) var segments := []
 ## Onready
 
 onready var tween = $Tween
+
+# Velocity in pixels per second
+onready var velocity = velocity_tiles_per_second * TILE_SIZE_PIXELS
 
 ## Private members
 
