@@ -9,6 +9,9 @@ extents = Vector2( 8, 120 )
 [node name="Magnet" instance=ExtResource( 1 )]
 script = ExtResource( 2 )
 
+[node name="Sprite" parent="." index="1"]
+frame = 3
+
 [node name="DetectionArea" type="Area2D" parent="." index="2"]
 position = Vector2( 24, 0 )
 monitorable = false
