@@ -54,6 +54,10 @@ config/name="Touhou Pride Game Jam 4"
 run/main_scene="res://scenes/TestScene1.tscn"
 config/icon="res://scenes/icon.png"
 
+[autoload]
+
+Utils="*res://scenes/Utils.gd"
+
 [display]
 
 window/size/width=320
