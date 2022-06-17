@@ -1,4 +1,4 @@
-extends Node2D
+extends Area2D
 
 class_name PowerUp
 
@@ -8,7 +8,7 @@ var has_activated := false
 
 # Activate the power up's effect. This method must be implemented in
 # inheriting classes.
-func activate_effect(_area: Node2D) -> void: 
+func activate_effect(_area: Area2D) -> void: 
 	pass
 
 

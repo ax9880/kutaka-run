@@ -9,7 +9,7 @@
 config_version=4
 
 _global_script_classes=[ {
-"base": "Node2D",
+"base": "Area2D",
 "class": "Coin",
 "language": "GDScript",
 "path": "res://scenes/items/Coin.gd"
@@ -29,7 +29,7 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://scenes/player/Player.gd"
 }, {
-"base": "Node2D",
+"base": "Area2D",
 "class": "PowerUp",
 "language": "GDScript",
 "path": "res://scenes/power_ups/PowerUp.gd"

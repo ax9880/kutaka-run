@@ -1,4 +1,4 @@
-extends Node2D
+extends Area2D
 
 class_name Coin
 
@@ -16,6 +16,8 @@ export(int) var score: int = 10
 # If this item can transform into other items
 export(bool) var can_transform := true
 
+export(float) var fade_out_time_seconds: float = 1
+
 ## Onready
 onready var tween := $Tween
 
@@ -23,6 +25,8 @@ onready var tween := $Tween
 
 # Item to transform when transform() is called
 var item_to_transform_to: PackedScene
+
+var is_picked_up := false
 
 
 func _ready() -> void:
@@ -46,6 +50,10 @@ func transform_item(scene: PackedScene) -> void:
 		item_to_transform_to = scene
 
 
+func is_item_picked_up() -> bool:
+	return is_picked_up
+
+
 # Free the object after the fade out is complete
 func _on_Tween_tween_completed(_object, key):
 	if key == ":modulate":
@@ -64,7 +72,6 @@ func _on_AnimatedSprite_animation_finished():
 		get_parent().add_child(scene)
 		
 		scene.position = position
-		
 
 
 func _on_Coin_area_entered(area: Area2D):
@@ -72,12 +79,14 @@ func _on_Coin_area_entered(area: Area2D):
 		if area.has_method(PICK_UP_ITEM_METHOD_NAME):
 			area.call(PICK_UP_ITEM_METHOD_NAME, score)
 			
+			is_picked_up = true
+			
 			$AnimatedSprite.play("pick up")
 			
 			# Fade out the sprite
 			tween.interpolate_property(self, "modulate",
 				modulate, TRANSPARENT_MODULATE_COLOR,
-				1,
+				fade_out_time_seconds,
 				Tween.TRANS_LINEAR, Tween.EASE_IN_OUT)
 			
 			tween.start()

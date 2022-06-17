@@ -39,7 +39,7 @@ var timeout: bool = false
 
 # Inherited from PowerUp. Activates the transform effect on all the items
 # found within the search area.
-func activate_effect(_area: Node2D) -> void:
+func activate_effect(_area: Area2D) -> void:
 	if is_chained:
 		_apply_chain_transform()
 		
