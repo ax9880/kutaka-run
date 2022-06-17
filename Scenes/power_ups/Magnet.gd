@@ -1,9 +1,13 @@
 extends PowerUp
 
+class_name Magnet
+
+const POWER_UP_TYPE := "Magnet"
+
 # Magnet speed or force in the horizontal direction (how fast it approaches the player)
 export(float) var magnet_speed_x: float = 30
 
-# Manget speed in the vertical direction (how fast it reaches the player's level)
+# Magnet speed in the vertical direction (how fast it reaches the player's level)
 export(float) var magnet_speed_y: float = 400
 
 # Array of detected and controlled items. This array is not purged, so it may contain
@@ -35,24 +39,20 @@ func activate_effect(area: Area2D) -> void:
 
 func stop_effect() -> void:
 	active = false
+	
+	# Parent is an ItemPickUpArea
+	get_parent().detach_effect(POWER_UP_TYPE)
+	
 	queue_free()
 
 
 func _attach_and_start_effect(area: Area2D) -> void:
-	# Reparent to the area that activated this power up (the player)
-	get_parent().remove_child(self)
-	
-	position = Vector2.ZERO
-	
-	#if area.attach_power_up(self):
-	#  enable
-	area.add_child(self)
-	
-	$DetectionArea/CollisionShape2D.set_deferred("disabled", false)
-	
-	$Timer.start()
-	
-	active = true
+	if (area as ItemPickUpArea).attach_power_up(self, POWER_UP_TYPE):
+		$DetectionArea/CollisionShape2D.set_deferred("disabled", false)
+		
+		$Timer.start()
+		
+		active = true
 
 
 ## Signals

@@ -20,6 +20,6 @@ func _on_Area2D_area_entered(area: Area2D):
 		
 		# TODO: Play pick up animation with effect text/name
 		# TODO: Change sprite to sparkles or an sparkles animation
-		# Can't queue_free() nodes with children -- reparent children?
+		# Note: Can't queue_free() nodes with children (e.g. when transforming obstacles into coins)
 		$Sprite.hide()
 		$CollisionShape2D.set_deferred("disabled", true)
