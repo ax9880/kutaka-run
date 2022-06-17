@@ -47,4 +47,4 @@ func attach_power_up(power_up: PowerUp, power_up_type: String) -> bool:
 
 
 func detach_power_up(power_up_type: String) -> void:
-	attached_power_ups.erase(power_up_type)
+	var _is_present = attached_power_ups.erase(power_up_type)
