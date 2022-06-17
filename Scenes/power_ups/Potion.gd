@@ -4,5 +4,5 @@ extends PowerUp
 export(int) var hp: int = 40
 
 
-func activate_effect(area: Area2D) -> void: 
-	area.pick_up_potion(hp)
+func activate(area: Area2D) -> void: 
+	(area as ItemPickUpArea).pick_up_potion(hp)

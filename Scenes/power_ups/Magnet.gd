@@ -33,15 +33,15 @@ func _physics_process(delta):
 			item.position += correction
 
 
-func activate_effect(area: Area2D) -> void: 
+func activate(area: Area2D) -> void: 
 	call_deferred("_attach_and_start_effect", area)
 
 
-func stop_effect() -> void:
+func stop() -> void:
 	active = false
 	
 	# Parent is an ItemPickUpArea
-	get_parent().detach_effect(POWER_UP_TYPE)
+	(get_parent() as ItemPickUpArea).detach_power_up(POWER_UP_TYPE)
 	
 	queue_free()
 
@@ -63,4 +63,4 @@ func _on_DetectionArea_area_entered(area: Area2D):
 
 
 func _on_Timer_timeout():
-	stop_effect()
+	stop()

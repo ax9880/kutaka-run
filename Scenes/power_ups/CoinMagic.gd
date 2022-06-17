@@ -1,7 +1,7 @@
 extends PowerUp
 
 
-func activate_effect(_area: Area2D) -> void: 
+func activate(_area: Area2D) -> void: 
 	var children = get_children()
 	
 	for child in children:

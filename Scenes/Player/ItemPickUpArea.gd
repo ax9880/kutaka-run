@@ -46,5 +46,5 @@ func attach_power_up(power_up: PowerUp, power_up_type: String) -> bool:
 	return true
 
 
-func detach_effect(power_up_type: String) -> void:
+func detach_power_up(power_up_type: String) -> void:
 	attached_power_ups.erase(power_up_type)
