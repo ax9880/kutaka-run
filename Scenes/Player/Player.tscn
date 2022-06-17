@@ -111,4 +111,5 @@ disabled = true
 
 [connection signal="tween_completed" from="Tween" to="." method="_on_Tween_tween_completed"]
 [connection signal="item_picked_up" from="ItemPickUpArea" to="." method="_on_ItemPickUpArea_item_picked_up"]
+[connection signal="jump_power_up_picked_up" from="ItemPickUpArea" to="." method="_on_ItemPickUpArea_jump_power_up_picked_up"]
 [connection signal="potion_picked_up" from="ItemPickUpArea" to="." method="_on_ItemPickUpArea_potion_picked_up"]

@@ -406,3 +406,8 @@ func _on_ItemPickUpArea_item_picked_up(item_score: int):
 func _on_ItemPickUpArea_potion_picked_up(hp: int) -> void:
 	# TODO: add value gradually
 	current_hp = min(current_hp + hp, max_hp)
+
+
+func _on_ItemPickUpArea_jump_power_up_picked_up():
+	# Give an extra jump
+	jumps = max(0, jumps - 1)
