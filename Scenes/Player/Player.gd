@@ -69,7 +69,7 @@ export(float) var ki: float = 0
 export(float) var kd: float = 0
 
 # Max HP/energy
-export(int) var max_hp: int = 100
+export(float) var max_hp: int = 100
 
 # Damage when falling or being left behind
 export(int) var fall_damage: int = 5
@@ -87,23 +87,26 @@ var velocity := Vector2(0, 0)
 var current_state = STATE.IDLE setget set_current_state
 
 # Current number of jumps
-var jumps = 0
+var jumps: int = 0
 
 # Current number of max jumps. May change depending on the state or item effects
-var current_max_jumps = 0
+var current_max_jumps: int = 0
+
+# Number of extra jumps. TODO: Check if this can replace the use of current_max_jumps
+var extra_jumps: int = 0
 
 # Previous error for the PID controller
-var previous_error = 0
+var previous_error: float = 0
 
 # Cumulative integral term for the PID controller
-var integral_term = 0
+var integral_term: float = 0
 
 # Current HP
-var current_hp = 0
+var current_hp: float = 0
 
 # Amount of times that the flicker animation has played. Reset after reaching
 # max_flicker_count
-var flicker_count = 0
+var flicker_count: int = 0
 
 ## Onready
 
@@ -225,7 +228,15 @@ func _apply_gravity(delta: float) -> void:
 # Sets velocity to the jump speed and increments the number of jumps.
 func _jump():
 	velocity.y = jump_speed
-	jumps += 1
+	
+	if extra_jumps > 0:
+		# Use up an extra jump
+		extra_jumps -= 1
+		
+		if extra_jumps == 0:
+			$ItemPickUpArea.remove_extra_jump_power_up()
+	else:
+		jumps += 1
 
 
 ## Items and effects
@@ -323,7 +334,7 @@ func _pick_next_state():
 				self.current_state = STATE.SLIDE
 			else:
 				self.current_state = STATE.IDLE
-	elif Input.is_action_just_pressed("ui_select") and jumps < current_max_jumps:
+	elif Input.is_action_just_pressed("ui_select") and (jumps < current_max_jumps or extra_jumps > 0):
 		self.current_state = STATE.DOUBLE_JUMP
 	elif not Input.is_action_pressed("ui_down"):
 		# If falling and sliding, keep sliding, unless the player lets go of the slide button
@@ -403,11 +414,11 @@ func _on_ItemPickUpArea_item_picked_up(item_score: int):
 	emit_signal("item_picked_up", item_score)
 
 
-func _on_ItemPickUpArea_potion_picked_up(hp: int) -> void:
+func _on_ItemPickUpArea_potion_picked_up(hp: float) -> void:
 	# TODO: add value gradually
 	current_hp = min(current_hp + hp, max_hp)
 
 
 func _on_ItemPickUpArea_extra_jump_power_up_picked_up():
 	# Give an extra jump
-	jumps = max(0, jumps - 1)
+	extra_jumps += 1

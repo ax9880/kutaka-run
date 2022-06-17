@@ -28,6 +28,13 @@ func pick_up_extra_jump_power_up() -> void:
 	emit_signal("extra_jump_power_up_picked_up")
 
 
+func remove_extra_jump_power_up() -> void:
+	var extra_jump_power_up = attached_power_ups["ExtraJump"]
+	
+	if extra_jump_power_up != null:
+		extra_jump_power_up.stop()
+
+
 func set_standing() -> void:
 	Utils.enable_object($StandingShape2D)
 	Utils.disable_object($SlidingShape2D)
