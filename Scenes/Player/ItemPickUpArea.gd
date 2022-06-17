@@ -13,7 +13,7 @@ signal item_picked_up(item_score)
 signal potion_picked_up(hp)
 
 # Emitted when the player picks up an extra jump power up.
-signal jump_power_up_picked_up()
+signal extra_jump_power_up_picked_up()
 
 
 func pick_up_item(score: int) -> void:
@@ -24,8 +24,8 @@ func pick_up_potion(hp: int) -> void:
 	emit_signal("potion_picked_up", hp)
 
 
-func pick_up_jump_power_up() -> void:
-	emit_signal("jump_power_up_picked_up")
+func pick_up_extra_jump_power_up() -> void:
+	emit_signal("extra_jump_power_up_picked_up")
 
 
 func set_standing() -> void:
