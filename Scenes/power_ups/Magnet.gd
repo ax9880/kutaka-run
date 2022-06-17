@@ -48,7 +48,7 @@ func stop_effect() -> void:
 
 func _attach_and_start_effect(area: Area2D) -> void:
 	if (area as ItemPickUpArea).attach_power_up(self, POWER_UP_TYPE):
-		$DetectionArea/CollisionShape2D.set_deferred("disabled", false)
+		Utils.enable_object($DetectionArea/CollisionShape2D)
 		
 		$Timer.start()
 		

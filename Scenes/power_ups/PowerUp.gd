@@ -22,4 +22,4 @@ func _on_Area2D_area_entered(area: Area2D):
 		# TODO: Change sprite to sparkles or an sparkles animation
 		# Note: Can't queue_free() nodes with children (e.g. when transforming obstacles into coins)
 		$Sprite.hide()
-		$CollisionShape2D.set_deferred("disabled", true)
+		Utils.disable_object($CollisionShape2D)

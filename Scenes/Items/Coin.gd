@@ -44,7 +44,7 @@ func get_extents() -> Vector2:
 	return shape.extents
 
 
-func transform_item(scene: PackedScene) -> void:
+func transform_into(scene: PackedScene) -> void:
 	if can_transform:
 		$AnimatedSprite.play("transform")
 		item_to_transform_to = scene
@@ -65,7 +65,7 @@ func _on_AnimatedSprite_animation_finished():
 		$AnimatedSprite.play("default")
 	elif $AnimatedSprite.animation == "transform":
 		hide()
-		$CollisionShape2D.set_deferred("disabled", true)
+		Utils.disable_object($CollisionShape2D)
 		
 		# Add the new scene to the parent
 		var scene = item_to_transform_to.instance() as Node2D

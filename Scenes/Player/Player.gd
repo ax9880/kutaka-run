@@ -275,8 +275,8 @@ func show_running_sprite() -> void:
 	# Note: when falling, keep the same running or sliding animation
 	$Sprite.region_rect = Rect2(0, 0, 32, 48)
 
-	enable_object($CollisionShape2D)
-	disable_object($SlidingCollisionShape2D)
+	Utils.enable_object($CollisionShape2D)
+	Utils.disable_object($SlidingCollisionShape2D)
 	
 	$ItemPickUpArea.set_standing()
 
@@ -284,23 +284,16 @@ func show_running_sprite() -> void:
 func show_sliding_sprite() -> void:
 	$Sprite.region_rect = Rect2(32, 0, 32, 48)
 	
-	disable_object($CollisionShape2D)
-	enable_object($SlidingCollisionShape2D)
+	Utils.disable_object($CollisionShape2D)
+	Utils.enable_object($SlidingCollisionShape2D)
 	
 	$ItemPickUpArea.set_sliding()
 
 
 func _disable_physics_collisions() -> void:
-	disable_object($CollisionShape2D)
-	disable_object($SlidingCollisionShape2D)
+	Utils.disable_object($CollisionShape2D)
+	Utils.disable_object($SlidingCollisionShape2D)
 
-
-func disable_object(node: Object) -> void:
-		node.set_deferred("disabled", true)
-
-
-func enable_object(node: Object) -> void:
-	node.set_deferred("disabled", false)
 
 
 func _disable_obstacle_collisions() -> void:

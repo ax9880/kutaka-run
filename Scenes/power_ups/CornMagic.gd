@@ -57,7 +57,7 @@ func _transform_all_items_in_search_area() -> void:
 		var node = found_area as Area2D
 		
 		if node is Coin:
-			node.transform_item(item_to_transform_to)
+			node.transform_into(item_to_transform_to)
 
 
 func _apply_chain_transform() -> void:
@@ -101,7 +101,7 @@ func _apply_chain_transform() -> void:
 	global_position.y = first_item_to_transform.global_position.y
 	
 	for item_to_transform in items_to_transform:
-		item_to_transform.transform_item(item_to_transform_to)
+		item_to_transform.transform_into(item_to_transform_to)
 	
 	if not tween.interpolate_callback(self, time_between_chainings, "_apply_chain_transform"):
 		print("Failed to interpolate callback to chain transformations")

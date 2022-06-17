@@ -22,13 +22,13 @@ func pick_up_potion(hp: int) -> void:
 
 
 func set_standing() -> void:
-	enable_object($StandingShape2D)
-	disable_object($SlidingShape2D)
+	Utils.enable_object($StandingShape2D)
+	Utils.disable_object($SlidingShape2D)
 
 
 func set_sliding() -> void:
-	disable_object($StandingShape2D)
-	enable_object($SlidingShape2D)
+	Utils.disable_object($StandingShape2D)
+	Utils.enable_object($SlidingShape2D)
 
 
 # Attach a power up to this object and reparent it. This object will keep a reference to that 
@@ -48,12 +48,3 @@ func attach_power_up(power_up: PowerUp, power_up_type: String) -> bool:
 
 func detach_effect(power_up_type: String) -> void:
 	attached_power_ups.erase(power_up_type)
-
-
-# TODO: Move to global utility functions
-func disable_object(node: Object) -> void:
-		node.set_deferred("disabled", true)
-
-
-func enable_object(node: Object) -> void:
-	node.set_deferred("disabled", false)
