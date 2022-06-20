@@ -284,7 +284,8 @@ func on_exit_level_bounds():
 
 func show_running_sprite() -> void:
 	# Note: when falling, keep the same running or sliding animation
-	$Sprite.region_rect = Rect2(0, 0, 32, 48)
+	#$Sprite.frame = 0
+	$AnimatedSprite.play("default")
 
 	Utils.enable_object($CollisionShape2D)
 	Utils.disable_object($SlidingCollisionShape2D)
@@ -293,7 +294,8 @@ func show_running_sprite() -> void:
 
 
 func show_sliding_sprite() -> void:
-	$Sprite.region_rect = Rect2(32, 0, 32, 48)
+	#$Sprite.frame = 1
+	$AnimatedSprite.play("slide")
 	
 	Utils.disable_object($CollisionShape2D)
 	Utils.enable_object($SlidingCollisionShape2D)
