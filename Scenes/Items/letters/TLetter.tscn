@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://scenes/items/letters/Letter.tscn" type="PackedScene" id=1]
+
+[node name="TLetter" instance=ExtResource( 1 )]
+letter = "T"
+index = 5
+
+[node name="AnimatedSprite" parent="." index="2"]
+frame = 5

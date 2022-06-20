@@ -2,6 +2,11 @@ extends Area2D
 
 class_name ItemPickUpArea
 
+export(String) var bonus_time_word: String = "PRIDETIME"
+
+var current_bonus_time_word = "*********"
+
+
 var attached_power_ups := {}
 
 ## Signals
@@ -18,6 +23,15 @@ signal extra_jump_power_up_picked_up()
 
 func pick_up_item(score: int) -> void:
 	emit_signal("item_picked_up", score)
+
+
+func pick_up_letter(letter: String, index: int) -> void:
+	current_bonus_time_word[index] = letter
+	
+	print(current_bonus_time_word)
+	
+	if current_bonus_time_word == bonus_time_word:
+		print("Pride time!")
 
 
 func pick_up_potion(hp: int) -> void:
