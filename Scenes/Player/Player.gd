@@ -138,7 +138,7 @@ func _ready():
 	current_hp = max_hp
 	current_max_jumps = max_jumps
 	
-	show_running_sprite()
+	activate_standing_collisions()
 	animation_player.play_run_animation()
 
 
@@ -296,20 +296,15 @@ func on_exit_level_bounds():
 
 ## Sprites, collision shapes and animations
 
-func show_running_sprite() -> void:
+func activate_standing_collisions() -> void:
 	# Note: when falling, keep the same running or sliding animation
-	#$Sprite.frame = 0
-	$AnimatedSprite.play("default")
-
 	Utils.enable_object($CollisionShape2D)
 	Utils.disable_object($SlidingCollisionShape2D)
 	
 	$ItemPickUpArea.set_standing()
 
 
-func show_sliding_sprite() -> void:
-	$AnimatedSprite.play("slide")
-	
+func active_slide_collisions() -> void:
 	Utils.disable_object($CollisionShape2D)
 	Utils.enable_object($SlidingCollisionShape2D)
 	
@@ -354,7 +349,6 @@ func _pick_next_state():
 		# If falling and sliding, keep sliding, unless the player lets go of the slide button
 		if Input.is_action_just_released("ui_down"):
 			self.current_state = STATE.IDLE
-		
 	else:
 		pass
 		# Not on floor, down is pressed
@@ -367,7 +361,7 @@ func set_current_state(new_state) -> void:
 	
 	match(new_state):
 		STATE.IDLE:
-			show_running_sprite()
+			activate_standing_collisions()
 			
 			# TODO: Might have to move animation changes to other places
 			# because state changes to IDLE after every jump. Or add more state variables
@@ -375,21 +369,21 @@ func set_current_state(new_state) -> void:
 		STATE.JUMP:
 			# TODO: On jump, play jump animation
 			# On double jump, play double jump animation
-			show_running_sprite()
+			activate_standing_collisions()
 			animation_player.play_jump_animation()
 			
 			_jump()
 		STATE.DOUBLE_JUMP:
-			show_running_sprite()
+			activate_standing_collisions()
 			animation_player.play_double_jump_animation()
 			
 			_jump()
 		STATE.SLIDE:
-			show_sliding_sprite()
+			active_slide_collisions()
 			animation_player.play_slide_animation()
 		STATE.RECOVERY:
 			# TODO: show recovery sprite
-			show_running_sprite()
+			activate_standing_collisions()
 			animation_player.play_recovery_animation()
 			
 			# Reset flicker count so that sprite keeps flickering even if the player
