@@ -108,12 +108,16 @@ var current_hp: float = 0
 # max_flicker_count
 var flicker_count: int = 0
 
+var previous_is_on_floor := false
+
 ## Onready
 
 # Default position to take the player to when they fall
 onready var default_position := position
 
 onready var tween := $Tween
+
+onready var animation_player := $AnimationPlayer
 
 ## Signals
 
@@ -135,6 +139,7 @@ func _ready():
 	current_max_jumps = max_jumps
 	
 	show_running_sprite()
+	animation_player.play_run_animation()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -145,6 +150,8 @@ func _process(_delta):
 func _physics_process(delta):
 	match(current_state):
 		STATE.IDLE, STATE.JUMP, STATE.DOUBLE_JUMP, STATE.SLIDE:
+			previous_is_on_floor = is_on_floor()
+			
 			_move_player()
 			
 			_apply_gravity(delta)
@@ -253,11 +260,18 @@ func on_obstacle_hit(damage: int) -> void:
 	if is_dead:
 		# Don't allow more jumps
 		jumps = current_max_jumps
+		
+		animation_player.play_dead_animation()
 	else:
+		if current_state == STATE.SLIDE:
+			animation_player.play_slide_hit_animation()
+		else:
+			animation_player.play_hit_animation()
+		
 		# Only if player has energy left:
 		_disable_obstacle_collisions()
 		
-		$AnimationPlayer.play("Flicker")
+		$FlickerAnimationPlayer.play("Flicker")
 	
 	emit_signal("hit", is_dead)
 
@@ -294,7 +308,6 @@ func show_running_sprite() -> void:
 
 
 func show_sliding_sprite() -> void:
-	#$Sprite.frame = 1
 	$AnimatedSprite.play("slide")
 	
 	Utils.disable_object($CollisionShape2D)
@@ -306,7 +319,6 @@ func show_sliding_sprite() -> void:
 func _disable_physics_collisions() -> void:
 	Utils.disable_object($CollisionShape2D)
 	Utils.disable_object($SlidingCollisionShape2D)
-
 
 
 func _disable_obstacle_collisions() -> void:
@@ -340,10 +352,12 @@ func _pick_next_state():
 		self.current_state = STATE.DOUBLE_JUMP
 	elif not Input.is_action_pressed("ui_down"):
 		# If falling and sliding, keep sliding, unless the player lets go of the slide button
-		self.current_state = STATE.IDLE
+		if Input.is_action_just_released("ui_down"):
+			self.current_state = STATE.IDLE
+		
 	else:
-		# Not on floor, down is pressed
 		pass
+		# Not on floor, down is pressed
 
 
 # Setter function for current_state.
@@ -353,25 +367,35 @@ func set_current_state(new_state) -> void:
 	
 	match(new_state):
 		STATE.IDLE:
+			show_running_sprite()
+			
 			# TODO: Might have to move animation changes to other places
 			# because state changes to IDLE after every jump. Or add more state variables
-			show_running_sprite()
-		STATE.JUMP, STATE.DOUBLE_JUMP:
+			animation_player.play_run_animation()
+		STATE.JUMP:
 			# TODO: On jump, play jump animation
 			# On double jump, play double jump animation
 			show_running_sprite()
+			animation_player.play_jump_animation()
+			
+			_jump()
+		STATE.DOUBLE_JUMP:
+			show_running_sprite()
+			animation_player.play_double_jump_animation()
 			
 			_jump()
 		STATE.SLIDE:
 			show_sliding_sprite()
+			animation_player.play_slide_animation()
 		STATE.RECOVERY:
 			# TODO: show recovery sprite
 			show_running_sprite()
+			animation_player.play_recovery_animation()
 			
 			# Reset flicker count so that sprite keeps flickering even if the player
 			# had already hit an obstacle before falling
 			flicker_count = 0
-			$AnimationPlayer.play("Flicker")
+			$FlickerAnimationPlayer.play("Flicker")
 			
 			_disable_physics_collisions()
 			_disable_obstacle_collisions()
@@ -406,7 +430,7 @@ func _on_Flicker_animation_completed() -> void:
 	flicker_count += 1
 	
 	if flicker_count >= max_flicker_count:
-		$AnimationPlayer.stop()
+		$FlickerAnimationPlayer.stop()
 		flicker_count = 0
 		
 		_enable_obstacle_collisions()
@@ -424,3 +448,4 @@ func _on_ItemPickUpArea_potion_picked_up(hp: float) -> void:
 func _on_ItemPickUpArea_extra_jump_power_up_picked_up():
 	# Give an extra jump
 	extra_jumps += 1
+

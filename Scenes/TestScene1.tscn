@@ -67,7 +67,7 @@ segments = [ "res://Scenes/Levels/Floor2.tscn", "res://Scenes/Levels/Floor1.tscn
 
 [node name="Player" parent="." instance=ExtResource( 1 )]
 position = Vector2( 75, 96 )
-max_hp = 100.0
+max_hp = 15.0
 fall_damage = 10
 
 [node name="UI" type="Control" parent="."]
