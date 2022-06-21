@@ -2,11 +2,11 @@ extends Area2D
 
 class_name ItemPickUpArea
 
-const DEFAULT_BONUS_TIME_WORD: String = "*********"
+const DEFAULT_PRIDE_TIME_WORD: String = "*********"
 
-export(String) var bonus_time_word: String = "PRIDETIME"
+export(String) var pride_time_word: String = "PRIDETIME"
 
-var current_bonus_time_word = DEFAULT_BONUS_TIME_WORD
+var current_pride_time_word = DEFAULT_PRIDE_TIME_WORD
 
 
 var attached_power_ups := {}
@@ -28,11 +28,11 @@ func pick_up_item(score: int) -> void:
 
 
 func pick_up_letter(letter: String, index: int) -> void:
-	current_bonus_time_word[index] = letter
+	current_pride_time_word[index] = letter
 	
-	if current_bonus_time_word == bonus_time_word:
+	if current_pride_time_word == pride_time_word:
 		print("Pride time!")
-		current_bonus_time_word = DEFAULT_BONUS_TIME_WORD
+		current_pride_time_word = DEFAULT_PRIDE_TIME_WORD
 
 
 func pick_up_potion(hp: int) -> void:
