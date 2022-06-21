@@ -44,7 +44,9 @@ func play_hit_animation() -> void:
 	
 
 func play_dead_animation() -> void:
-	play("dead")
+	# Apparently it can play twice but I'm not sure under which circumstances
+	if assigned_animation != "dead":
+		play("dead")
 
 
 func play_falling_animation() -> void:
