@@ -5,20 +5,19 @@
 [ext_resource path="res://scenes/player/ItemPickUpArea.gd" type="Script" id=3]
 [ext_resource path="res://scenes/player/kutaka.png" type="Texture" id=4]
 
-[sub_resource type="RectangleShape2D" id=4]
-extents = Vector2( 8, 8 )
-
-[sub_resource type="RectangleShape2D" id=5]
-extents = Vector2( 8, 8 )
-
 [sub_resource type="RectangleShape2D" id=1]
-extents = Vector2( 8, 20 )
+extents = Vector2( 8, 8 )
 
 [sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 8, 8 )
+
+[sub_resource type="RectangleShape2D" id=3]
+extents = Vector2( 8, 20 )
+
+[sub_resource type="RectangleShape2D" id=4]
 extents = Vector2( 16, 8 )
 
-[sub_resource type="Animation" id=3]
-resource_name = "Flicker"
+[sub_resource type="Animation" id=5]
 length = 0.4
 loop = true
 tracks/0/type = "value"
@@ -48,7 +47,7 @@ tracks/1/keys = {
 } ]
 }
 
-[sub_resource type="Animation" id=16]
+[sub_resource type="Animation" id=6]
 resource_name = "dead"
 length = 0.4
 tracks/0/type = "value"
@@ -64,7 +63,7 @@ tracks/0/keys = {
 "values": [ 42, 43, 44, 45 ]
 }
 
-[sub_resource type="Animation" id=17]
+[sub_resource type="Animation" id=7]
 resource_name = "double jump"
 length = 0.5
 tracks/0/type = "value"
@@ -94,7 +93,7 @@ tracks/1/keys = {
 } ]
 }
 
-[sub_resource type="Animation" id=18]
+[sub_resource type="Animation" id=8]
 resource_name = "falling"
 length = 0.2
 loop = true
@@ -111,7 +110,7 @@ tracks/0/keys = {
 "values": [ 38, 39 ]
 }
 
-[sub_resource type="Animation" id=19]
+[sub_resource type="Animation" id=9]
 resource_name = "hit"
 length = 0.5
 tracks/0/type = "value"
@@ -127,7 +126,7 @@ tracks/0/keys = {
 "values": [ 41 ]
 }
 
-[sub_resource type="Animation" id=20]
+[sub_resource type="Animation" id=10]
 resource_name = "jump start"
 length = 0.1
 tracks/0/type = "value"
@@ -157,7 +156,7 @@ tracks/1/keys = {
 } ]
 }
 
-[sub_resource type="Animation" id=21]
+[sub_resource type="Animation" id=11]
 resource_name = "jumping"
 length = 0.2
 loop = true
@@ -174,7 +173,7 @@ tracks/0/keys = {
 "values": [ 31, 32 ]
 }
 
-[sub_resource type="Animation" id=22]
+[sub_resource type="Animation" id=12]
 resource_name = "landing"
 length = 0.1
 tracks/0/type = "value"
@@ -190,7 +189,7 @@ tracks/0/keys = {
 "values": [ 40 ]
 }
 
-[sub_resource type="Animation" id=23]
+[sub_resource type="Animation" id=13]
 resource_name = "pride time"
 length = 0.1
 tracks/0/type = "value"
@@ -206,7 +205,7 @@ tracks/0/keys = {
 "values": [ 50 ]
 }
 
-[sub_resource type="Animation" id=24]
+[sub_resource type="Animation" id=14]
 resource_name = "recovery"
 length = 0.3
 loop = true
@@ -223,7 +222,7 @@ tracks/0/keys = {
 "values": [ 47, 48, 49 ]
 }
 
-[sub_resource type="Animation" id=25]
+[sub_resource type="Animation" id=15]
 length = 0.8
 loop = true
 tracks/0/type = "value"
@@ -239,7 +238,7 @@ tracks/0/keys = {
 "values": [ 0, 1, 2, 3, 4, 5, 6, 7 ]
 }
 
-[sub_resource type="Animation" id=26]
+[sub_resource type="Animation" id=16]
 length = 0.8
 loop = true
 tracks/0/type = "value"
@@ -255,7 +254,7 @@ tracks/0/keys = {
 "values": [ 16, 17, 18, 19, 20, 21, 22, 23 ]
 }
 
-[sub_resource type="Animation" id=27]
+[sub_resource type="Animation" id=17]
 length = 0.8
 loop = true
 tracks/0/type = "value"
@@ -271,7 +270,7 @@ tracks/0/keys = {
 "values": [ 8, 9, 10, 11, 12, 13, 14, 15 ]
 }
 
-[sub_resource type="Animation" id=28]
+[sub_resource type="Animation" id=18]
 length = 0.3
 loop = true
 tracks/0/type = "value"
@@ -287,7 +286,7 @@ tracks/0/keys = {
 "values": [ 24, 25, 26 ]
 }
 
-[sub_resource type="Animation" id=29]
+[sub_resource type="Animation" id=19]
 resource_name = "slide dead"
 length = 0.1
 tracks/0/type = "value"
@@ -303,7 +302,7 @@ tracks/0/keys = {
 "values": [ 51 ]
 }
 
-[sub_resource type="Animation" id=30]
+[sub_resource type="Animation" id=20]
 resource_name = "slide hit"
 length = 0.5
 tracks/0/type = "value"
@@ -339,13 +338,13 @@ script = ExtResource( 3 )
 "player",
 ]]
 position = Vector2( 0, -12 )
-shape = SubResource( 4 )
+shape = SubResource( 1 )
 
 [node name="SlidingShape2D" type="CollisionShape2D" parent="ItemPickUpArea" groups=[
 "player",
 ]]
 position = Vector2( -4, 8 )
-shape = SubResource( 5 )
+shape = SubResource( 2 )
 disabled = true
 
 [node name="Sprite" type="Sprite" parent="."]
@@ -359,12 +358,12 @@ region_rect = Rect2( 0, 0, 32, 48 )
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2( 0, -4 )
-shape = SubResource( 1 )
+shape = SubResource( 3 )
 
 [node name="SlidingCollisionShape2D" type="CollisionShape2D" parent="."]
 visible = false
 position = Vector2( -4, 8 )
-shape = SubResource( 2 )
+shape = SubResource( 4 )
 disabled = true
 
 [node name="PositionLabel" type="RichTextLabel" parent="."]
@@ -381,24 +380,24 @@ __meta__ = {
 [node name="Tween" type="Tween" parent="."]
 
 [node name="FlickerAnimationPlayer" type="AnimationPlayer" parent="."]
-anims/Flicker = SubResource( 3 )
+anims/Flicker = SubResource( 5 )
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-anims/dead = SubResource( 16 )
-"anims/double jump" = SubResource( 17 )
-anims/falling = SubResource( 18 )
-anims/hit = SubResource( 19 )
-"anims/jump start" = SubResource( 20 )
-anims/jumping = SubResource( 21 )
-anims/landing = SubResource( 22 )
-"anims/pride time" = SubResource( 23 )
-anims/recovery = SubResource( 24 )
-anims/run = SubResource( 25 )
-"anims/run with bird jump" = SubResource( 26 )
-"anims/run with blink" = SubResource( 27 )
-anims/slide = SubResource( 28 )
-"anims/slide dead" = SubResource( 29 )
-"anims/slide hit" = SubResource( 30 )
+anims/dead = SubResource( 6 )
+"anims/double jump" = SubResource( 7 )
+anims/falling = SubResource( 8 )
+anims/hit = SubResource( 9 )
+"anims/jump start" = SubResource( 10 )
+anims/jumping = SubResource( 11 )
+anims/landing = SubResource( 12 )
+"anims/pride time" = SubResource( 13 )
+anims/recovery = SubResource( 14 )
+anims/run = SubResource( 15 )
+"anims/run with bird jump" = SubResource( 16 )
+"anims/run with blink" = SubResource( 17 )
+anims/slide = SubResource( 18 )
+"anims/slide dead" = SubResource( 19 )
+"anims/slide hit" = SubResource( 20 )
 script = ExtResource( 1 )
 
 [connection signal="extra_jump_power_up_picked_up" from="ItemPickUpArea" to="." method="_on_ItemPickUpArea_extra_jump_power_up_picked_up"]
