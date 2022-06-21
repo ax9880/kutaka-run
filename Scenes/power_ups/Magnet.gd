@@ -14,17 +14,27 @@ export(float) var magnet_speed_y: float = 400
 # invalid instances or object queued for deletion
 var controlled_items := []
 
-var active = false
+var active := false
+
+var is_queued_to_stop := false
 
 
 func _physics_process(delta):
 	if !active:
 		return
 	
-	var items_controlled_this_frame := controlled_items.duplicate()
+	var items_controlled_this_frame := []
 	
-	for item in items_controlled_this_frame:
+	for item in controlled_items:
 		if is_instance_valid(item) and not item.is_queued_for_deletion() and not item.is_item_picked_up():
+			items_controlled_this_frame.append(item)
+	
+	# Only stop until there are no more items to control (so that the pwoer up doesn't
+	# leave items floating mid-way when it ends)
+	if items_controlled_this_frame.empty() and is_queued_to_stop:
+		stop()
+	else:
+		for item in items_controlled_this_frame:
 			var error: Vector2 = global_position - item.global_position
 			var error_normalized := error.normalized()
 			
@@ -63,4 +73,6 @@ func _on_DetectionArea_area_entered(area: Area2D):
 
 
 func _on_Timer_timeout():
-	stop()
+	is_queued_to_stop = true
+	
+	Utils.disable_object($DetectionArea/CollisionShape2D)
