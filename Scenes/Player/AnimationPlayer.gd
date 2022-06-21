@@ -1,11 +1,23 @@
 extends AnimationPlayer
 
+# Possible run animations. "Run" appears more times so that it is more likely
+# to happen
+var run_animations = ["run", "run", "run with blink", "run with bird jump"]
+
+# Random number generator
+var random: RandomNumberGenerator = RandomNumberGenerator.new()
+
+
+func _ready():
+	random.randomize()
+
 
 func play_run_animation() -> void:
 	if assigned_animation == "hit":
 		queue("run")
 	else:
-		play("run")
+		if not assigned_animation in run_animations:
+			play("run")
 
 
 func play_slide_animation() -> void:
@@ -59,3 +71,13 @@ func on_jump_start_animation_finished() -> void:
 
 func on_double_jump_animation_finished() -> void:
 	play("falling")
+
+
+func on_run_animation_finished() -> void:
+	var next = random.randi_range(0, run_animations.size() - 1)
+	
+	play(run_animations[next])
+
+
+func on_run_with_blink_animation_finished() -> void:
+	play("run")
