@@ -33,6 +33,10 @@ func _ready() -> void:
 	play_appear_animation()
 
 
+func play_default_animation() -> void:
+	$AnimatedSprite.play("default")
+
+
 func play_appear_animation() -> void:
 	$AnimatedSprite.play("appear")
 
@@ -62,7 +66,7 @@ func _on_Tween_tween_completed(_object, key):
 
 func _on_AnimatedSprite_animation_finished():
 	if $AnimatedSprite.animation == "appear":
-		$AnimatedSprite.play("default")
+		play_default_animation()
 	elif $AnimatedSprite.animation == "transform":
 		hide()
 		Utils.disable_object($CollisionShape2D)
