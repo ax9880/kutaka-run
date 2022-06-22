@@ -69,10 +69,13 @@ export(float) var ki: float = 0
 export(float) var kd: float = 0
 
 # Max HP/energy
-export(float) var max_hp: int = 100
+export(float, 0, 300, 1) var max_hp: int = 100
+
+# Amount of HP lost every hp_loss_frequency_seconds
+export(float, 0, 10, 1) var hp_loss_rate: float = 2
 
 # Damage when falling or being left behind
-export(int) var fall_damage: int = 5
+export(float, 0, 40, 1) var fall_damage: float = 5
 
 # Number of times that the flicker animation will play. The player is invulnerable
 # to obstacles while this animation is playing
@@ -248,12 +251,16 @@ func _jump():
 
 ## Items and effects
 
+func reduce_hp(damage: float) -> void:
+	current_hp = max(0, current_hp - damage)
+
+
 func is_dead() -> bool:
 	return current_hp <= 0
 
 
-func on_obstacle_hit(damage: int) -> void:
-	current_hp -= damage
+func on_obstacle_hit(damage: float) -> void:
+	reduce_hp(damage)
 	
 	var is_dead = is_dead()
 	
@@ -279,7 +286,7 @@ func on_obstacle_hit(damage: int) -> void:
 func on_exit_level_bounds():
 	velocity = Vector2.ZERO
 	
-	current_hp -= fall_damage
+	reduce_hp(fall_damage)
 	
 	if is_dead():
 		self.current_state = STATE.DEAD
@@ -400,7 +407,10 @@ func set_current_state(new_state) -> void:
 			
 			# TODO: Show another sprite?
 		STATE.DEAD:
-			# TODO: show dead sprite
+			animation_player.play_dead_animation()
+			$ItemPickUpArea.disable_pick_up_area()
+			$ItemPickUpArea.stop_all_power_ups()
+			
 			velocity.x = 0
 			
 			emit_signal("lost_all_energy")
@@ -443,3 +453,6 @@ func _on_ItemPickUpArea_extra_jump_power_up_picked_up():
 	# Give an extra jump
 	extra_jumps += 1
 
+
+func _on_HpTimer_timeout():
+	reduce_hp(hp_loss_rate)

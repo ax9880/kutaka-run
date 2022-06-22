@@ -8,7 +8,8 @@ export(String) var pride_time_word: String = "PRIDETIME"
 
 var current_pride_time_word = DEFAULT_PRIDE_TIME_WORD
 
-
+# Dictionary of string - object pairs. The string is the power up type. The
+# object is the power up scene itself
 var attached_power_ups := {}
 
 ## Signals
@@ -60,6 +61,11 @@ func set_sliding() -> void:
 	Utils.enable_object($SlidingShape2D)
 
 
+func disable_pick_up_area() -> void:
+	Utils.disable_object($StandingShape2D)
+	Utils.disable_object($SlidingShape2D)
+
+
 # Attach a power up to this object and reparent it. This object will keep a reference to that 
 # power up. Returns false if the given power up type was already attached.
 func attach_power_up(power_up: PowerUp, power_up_type: String) -> bool:
@@ -77,3 +83,10 @@ func attach_power_up(power_up: PowerUp, power_up_type: String) -> bool:
 
 func detach_power_up(power_up_type: String) -> void:
 	var _is_present = attached_power_ups.erase(power_up_type)
+
+
+func stop_all_power_ups() -> void:
+	for power_up_type in attached_power_ups:
+		attached_power_ups[power_up_type].stop()
+	
+	attached_power_ups.clear()
