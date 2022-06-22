@@ -10,8 +10,8 @@ func _ready() -> void:
 
 
 func _process(delta) -> void:
-	$UI/ScoreLabel.text = "Score: %d" % [score]
-	$UI/HpLabel.text = "HP: %d" % [$Player.current_hp]
+	$UI/ScoreLabel.text = "%s: %d" % [tr("SCORE"), score]
+	$UI/HpLabel.text = "%s: %d" % [tr("HP"), $Player.current_hp]
 	
 	if Input.is_action_just_pressed("ui_home"):
 		get_tree().reload_current_scene()

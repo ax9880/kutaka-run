@@ -68,7 +68,6 @@ segments = [ "res://Scenes/Levels/Floor2.tscn", "res://Scenes/Levels/Floor1.tscn
 [node name="Player" parent="." instance=ExtResource( 1 )]
 position = Vector2( 75, 96 )
 max_hp = 15.0
-fall_damage = 10
 
 [node name="UI" type="Control" parent="."]
 margin_right = 320.0
@@ -89,11 +88,11 @@ __meta__ = {
 }
 
 [node name="HpLabel" type="RichTextLabel" parent="UI"]
-margin_left = 88.0
+margin_left = 120.0
 margin_top = 8.0
-margin_right = 168.0
+margin_right = 304.0
 margin_bottom = 24.0
-text = "HP: "
+text = "HP: 100"
 __meta__ = {
 "_edit_use_anchors_": false
 }

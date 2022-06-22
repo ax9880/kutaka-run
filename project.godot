@@ -99,6 +99,10 @@ ui_down={
 2d_physics/layer_3="pickable_objects"
 2d_physics/layer_4="obstacles"
 
+[locale]
+
+translations=PoolStringArray( "res://text/text.en.translation", "res://text/text.es.translation" )
+
 [physics]
 
 common/enable_pause_aware_picking=true
