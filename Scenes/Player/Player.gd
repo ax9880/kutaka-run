@@ -253,6 +253,10 @@ func _jump():
 
 func reduce_hp(damage: float) -> void:
 	current_hp = max(0, current_hp - damage)
+	
+	# Restart the timer
+	$HpTimer.stop()
+	$HpTimer.start()
 
 
 func is_dead() -> bool:
