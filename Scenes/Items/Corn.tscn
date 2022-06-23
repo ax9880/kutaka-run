@@ -49,7 +49,7 @@ animations = [ {
 "speed": 12.0
 } ]
 
-[node name="Coin" instance=ExtResource( 1 )]
+[node name="Corn" instance=ExtResource( 1 )]
 score = 40
 can_transform = false
 
