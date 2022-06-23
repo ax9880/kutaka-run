@@ -66,8 +66,13 @@ func _physics_process(delta):
 		front_segment_width = (loaded_segments.front() as LevelSegment).get_scene_width()
 
 
+func resume() -> void:
+	velocity = velocity_tiles_per_second * TILE_SIZE_PIXELS
+
+
 # Stops moving the level
 func stop() -> void:
+	# TODO: Tween velocity multiplier instead?
 	tween.interpolate_property(self, "velocity",
 			velocity, 0,
 			0.5,

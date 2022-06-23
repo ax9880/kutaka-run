@@ -1,11 +1,14 @@
 extends Node2D
 
+onready var animation_player := $UI/ColorRect/AnimationPlayer
+
 var score = 0
 
 var parallax_offset :=  Vector2(0, 0)
 
 var is_pride_time_active = false
 
+var pride_time_level_controller: LevelController = null
 
 func _ready() -> void:
 	pass
@@ -41,14 +44,17 @@ func _on_LeftBound_body_entered(body: Node) -> void:
 
 
 func _on_body_touched_bounds(body: Node) -> void:
-	if body.is_in_group("player"):
-		var player = body as Player
-		player.on_exit_level_bounds()
-		
-		# If player is dead then the level will stop when they emit the signal,
-		# and _on_Player_lost_all_energy() is called
-		if not player.is_dead():
-			$LevelController.lower_speed(false)
+	if is_pride_time_active:
+		call_deferred("end_pride_time")
+	else:
+		if body.is_in_group("player"):
+			var player = body as Player
+			player.on_exit_level_bounds()
+			
+			# If player is dead then the level will stop when they emit the signal,
+			# and _on_Player_lost_all_energy() is called
+			if not player.is_dead():
+				$LevelController.lower_speed(false)
 
 
 func _on_Player_lost_all_energy():
@@ -72,17 +78,17 @@ func initialize_pride_time() -> void:
 	
 	$LevelController.stop()
 
-	var animation_player = $UI/ColorRect/AnimationPlayer
-	
+	# https://www.gdquest.com/tutorial/godot/2d/scene-transition-rect/
 	animation_player.play("fade in")
 	yield(animation_player, "animation_finished")
 	
-	# Move the level out of the way. There is no easy way to disable physics and
-	# collisions for all the objects in the level
+	# Move the level out of the way. There is no easy way to disable collisions
+	# for all the objects in the level
 	$LevelController.position.y = 1000.0
+	$LevelController.propagate_call("set_physics_process", [false])
 	
 	var scene = load("res://scenes/PrideTimeLevelController.tscn") as PackedScene
-	var pride_time_level_controller = scene.instance() as LevelController
+	pride_time_level_controller = scene.instance() as LevelController
 	
 	add_child_below_node($LevelController, pride_time_level_controller)
 	
@@ -93,3 +99,31 @@ func initialize_pride_time() -> void:
 	
 	# TODO: Change ParallaxBackground
 	# Make it part of the level controller?
+
+
+func end_pride_time() -> void:
+	is_pride_time_active = false
+	
+	$Player.propagate_call("set_physics_process", [false])
+	
+	pride_time_level_controller.stop()
+
+	animation_player.play("fade in")
+	yield(animation_player, "animation_finished")
+	
+	$LevelController.position.y = 0
+	
+	# TODO: Advance level by a certain amount?
+	$LevelController.resume()
+	$LevelController.propagate_call("set_physics_process", [true])
+	
+	remove_child(pride_time_level_controller)
+	pride_time_level_controller.queue_free()
+	
+	$Player.position = Vector2(75, 96) # TODO: Make this a parameter
+	$Player.activate_invulnerability()
+	
+	$Player.propagate_call("set_physics_process", [true])
+	
+	animation_player.play("fade out")
+	yield(animation_player, "animation_finished")

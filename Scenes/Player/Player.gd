@@ -308,6 +308,15 @@ func on_exit_level_bounds():
 		tween.start()
 
 
+func activate_invulnerability() -> void:
+	_disable_obstacle_collisions()
+	
+	# Reset flicker count so that sprite keeps flickering even if the player
+	# had already hit an obstacle before falling
+	flicker_count = 0
+	$FlickerAnimationPlayer.play("Flicker")
+	
+
 ## Sprites, collision shapes and animations
 
 func activate_standing_collisions() -> void:
@@ -400,13 +409,9 @@ func set_current_state(new_state) -> void:
 			activate_standing_collisions()
 			animation_player.play_recovery_animation()
 			
-			# Reset flicker count so that sprite keeps flickering even if the player
-			# had already hit an obstacle before falling
-			flicker_count = 0
-			$FlickerAnimationPlayer.play("Flicker")
+			activate_invulnerability()
 			
 			_disable_physics_collisions()
-			_disable_obstacle_collisions()
 		STATE.CHECK_FOR_SAFE_DROP:
 			# Reset jumps and change the max
 			jumps = 0
