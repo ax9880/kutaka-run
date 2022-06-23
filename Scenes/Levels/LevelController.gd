@@ -1,5 +1,7 @@
 extends Node2D
 
+class_name LevelController
+
 # Tile size in pixels
 const TILE_SIZE_PIXELS: int = 32
 
@@ -64,6 +66,7 @@ func _physics_process(delta):
 		front_segment_width = (loaded_segments.front() as LevelSegment).get_scene_width()
 
 
+# Stops moving the level
 func stop() -> void:
 	tween.interpolate_property(self, "velocity",
 			velocity, 0,

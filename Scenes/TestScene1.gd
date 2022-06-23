@@ -4,6 +4,8 @@ var score = 0
 
 var parallax_offset :=  Vector2(0, 0)
 
+var is_pride_time_active = false
+
 
 func _ready() -> void:
 	pass
@@ -55,3 +57,39 @@ func _on_Player_lost_all_energy():
 
 func _on_Player_hit(is_player_dead: bool) -> void:
 	$LevelController.lower_speed(is_player_dead)
+
+
+func _on_Player_picked_up_all_pride_time_letters():
+	call_deferred("initialize_pride_time")
+	
+	# Placed here so that the pride time animation won't be overriden by
+	# the run animation. Although there is probably a better way to do that
+	$Player.propagate_call("set_physics_process", [false])
+
+
+func initialize_pride_time() -> void:
+	is_pride_time_active = true
+	
+	$LevelController.stop()
+
+	var animation_player = $UI/ColorRect/AnimationPlayer
+	
+	animation_player.play("fade in")
+	yield(animation_player, "animation_finished")
+	
+	# Move the level out of the way. There is no easy way to disable physics and
+	# collisions for all the objects in the level
+	$LevelController.position.y = 1000.0
+	
+	var scene = load("res://scenes/PrideTimeLevelController.tscn") as PackedScene
+	var pride_time_level_controller = scene.instance() as LevelController
+	
+	add_child_below_node($LevelController, pride_time_level_controller)
+	
+	$Player.propagate_call("set_physics_process", [true])
+	
+	animation_player.play("fade out")
+	yield(animation_player, "animation_finished")
+	
+	# TODO: Change ParallaxBackground
+	# Make it part of the level controller?

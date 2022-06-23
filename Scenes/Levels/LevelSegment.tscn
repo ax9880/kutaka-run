@@ -3,7 +3,7 @@
 [ext_resource path="res://scenes/generated_resources/foreground_tileset.tres" type="TileSet" id=1]
 [ext_resource path="res://scenes/levels/LevelSegment.gd" type="Script" id=2]
 
-[node name="Base" type="Node2D"]
+[node name="LevelSegment" type="Node2D"]
 script = ExtResource( 2 )
 
 [node name="TileMap" type="TileMap" parent="."]

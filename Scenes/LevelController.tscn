@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://scenes/levels/LevelController.gd" type="Script" id=1]
+
+[sub_resource type="Animation" id=1]
+resource_name = "Decrease then increase level speed"
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:velocity_multiplier")
+tracks/0/interp = 2
+tracks/0/loop_wrap = false
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2, 1 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ 1.0, 0.75, 1.0 ]
+}
+
+[node name="LevelController" type="Node2D"]
+script = ExtResource( 1 )
+segments = [ "res://Scenes/Levels/Floor2.tscn", "res://Scenes/Levels/Floor1.tscn" ]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+"anims/Decrease then increase level speed" = SubResource( 1 )
+
+[node name="Tween" type="Tween" parent="."]

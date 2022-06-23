@@ -20,6 +20,11 @@ _global_script_classes=[ {
 "path": "res://scenes/player/ItemPickUpArea.gd"
 }, {
 "base": "Node2D",
+"class": "LevelController",
+"language": "GDScript",
+"path": "res://scenes/levels/LevelController.gd"
+}, {
+"base": "Node2D",
 "class": "LevelSegment",
 "language": "GDScript",
 "path": "res://scenes/levels/LevelSegment.gd"
@@ -42,6 +47,7 @@ _global_script_classes=[ {
 _global_script_class_icons={
 "Coin": "",
 "ItemPickUpArea": "",
+"LevelController": "",
 "LevelSegment": "",
 "Magnet": "",
 "Player": "",
@@ -111,3 +117,4 @@ common/enable_pause_aware_picking=true
 
 2d/snapping/use_gpu_pixel_snap=true
 environment/default_environment="res://default_env.tres"
+quality/dynamic_fonts/use_oversampling=false
