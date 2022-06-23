@@ -65,6 +65,10 @@ func play_falling_animation() -> void:
 	play("falling")
 
 
+func play_pride_time_animation() -> void:
+	play("pride time")
+
+
 func on_jump_start_animation_finished() -> void:
 	play("jumping")
 

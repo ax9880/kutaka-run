@@ -134,6 +134,9 @@ signal lost_all_energy
 # is_player_dead: true if player ran out of HP because of this hit
 signal hit(is_player_dead)
 
+# Emitted when the player picks up all the pride time letters
+signal picked_up_all_pride_time_letters
+
 ## Functions
 
 # Called when the node enters the scene tree for the first time.
@@ -460,3 +463,11 @@ func _on_ItemPickUpArea_extra_jump_power_up_picked_up():
 
 func _on_HpTimer_timeout():
 	reduce_hp(hp_loss_rate)
+
+
+func _on_ItemPickUpArea_picked_up_all_pride_time_letters():
+	animation_player.play_pride_time_animation()
+	
+	$HpTimer.stop()
+	
+	emit_signal("picked_up_all_pride_time_letters")
