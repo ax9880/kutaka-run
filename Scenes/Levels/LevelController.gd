@@ -67,14 +67,18 @@ func _physics_process(delta):
 
 
 func resume() -> void:
-	velocity = velocity_tiles_per_second * TILE_SIZE_PIXELS
+	tween.interpolate_property(self, "velocity_multiplier",
+			velocity_multiplier, 1,
+			0.5,
+			Tween.TRANS_SINE, Tween.EASE_IN_OUT)
+		
+	tween.start()
 
 
 # Stops moving the level
 func stop() -> void:
-	# TODO: Tween velocity multiplier instead?
-	tween.interpolate_property(self, "velocity",
-			velocity, 0,
+	tween.interpolate_property(self, "velocity_multiplier",
+			velocity_multiplier, 0,
 			0.5,
 			Tween.TRANS_SINE, Tween.EASE_IN_OUT)
 		
