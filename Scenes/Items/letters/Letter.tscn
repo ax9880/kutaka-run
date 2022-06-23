@@ -76,7 +76,7 @@ animations = [ {
 "speed": 1.0
 }, {
 "frames": [ SubResource( 10 ), SubResource( 11 ), SubResource( 12 ), SubResource( 13 ) ],
-"loop": false,
+"loop": true,
 "name": "pick up",
 "speed": 12.0
 }, {
