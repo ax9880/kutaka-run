@@ -121,7 +121,7 @@ func end_pride_time() -> void:
 	pride_time_level_controller.queue_free()
 	
 	$Player.position = Vector2(75, 96) # TODO: Make this a parameter
-	$Player.activate_invulnerability()
+	$Player.on_pride_time_ended()
 	
 	$Player.propagate_call("set_physics_process", [true])
 	

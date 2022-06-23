@@ -252,7 +252,7 @@ func _jump():
 		jumps += 1
 
 
-## Items and effects
+## Items and power ups
 
 func reduce_hp(damage: float) -> void:
 	current_hp = max(0, current_hp - damage)
@@ -315,7 +315,13 @@ func activate_invulnerability() -> void:
 	# had already hit an obstacle before falling
 	flicker_count = 0
 	$FlickerAnimationPlayer.play("Flicker")
+
+
+func on_pride_time_ended() -> void:
+	activate_invulnerability()
 	
+	$HpTimer.start()
+
 
 ## Sprites, collision shapes and animations
 
