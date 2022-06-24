@@ -1,9 +1,6 @@
-[gd_scene load_steps=12 format=2]
+[gd_scene load_steps=9 format=2]
 
 [ext_resource path="res://scenes/player/Player.tscn" type="PackedScene" id=1]
-[ext_resource path="res://scenes/bg_layer2.png" type="Texture" id=2]
-[ext_resource path="res://scenes/bg_layer1.png" type="Texture" id=3]
-[ext_resource path="res://scenes/generated_resources/foreground_tileset.tres" type="TileSet" id=4]
 [ext_resource path="res://scenes/TestScene1.gd" type="Script" id=5]
 [ext_resource path="res://scenes/LevelController.tscn" type="PackedScene" id=6]
 [ext_resource path="res://scenes/generated_resources/tall_font.tres" type="DynamicFont" id=7]
@@ -72,31 +69,6 @@ extents = Vector2( 8, 136 )
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource( 5 )
-
-[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
-
-[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
-motion_mirroring = Vector2( 500, 0 )
-
-[node name="Sprite" type="Sprite" parent="ParallaxBackground/ParallaxLayer"]
-texture = ExtResource( 3 )
-centered = false
-
-[node name="ParallaxLayer2" type="ParallaxLayer" parent="ParallaxBackground"]
-motion_scale = Vector2( 2, 1 )
-motion_mirroring = Vector2( 500, 0 )
-
-[node name="Sprite" type="Sprite" parent="ParallaxBackground/ParallaxLayer2"]
-texture = ExtResource( 2 )
-centered = false
-
-[node name="TileMap" type="TileMap" parent="ParallaxBackground/ParallaxLayer2"]
-tile_set = ExtResource( 4 )
-cell_size = Vector2( 32, 32 )
-collision_layer = 0
-collision_mask = 0
-format = 1
-tile_data = PoolIntArray( 196623, 4, 0 )
 
 [node name="LevelController" parent="." instance=ExtResource( 6 )]
 

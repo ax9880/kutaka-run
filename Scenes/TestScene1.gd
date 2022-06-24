@@ -4,8 +4,6 @@ onready var animation_player := $UI/ColorRect/AnimationPlayer
 
 var score = 0
 
-var parallax_offset :=  Vector2(0, 0)
-
 var is_pride_time_active = false
 
 var pride_time_level_controller: LevelController = null
@@ -20,11 +18,6 @@ func _process(delta) -> void:
 	
 	if Input.is_action_just_pressed("ui_home"):
 		get_tree().reload_current_scene()
-	
-	parallax_offset.x += -32 * delta
-	
-	# TODO: Limit parallax offset
-	$ParallaxBackground.scroll_offset = parallax_offset
 
 
 func game_over() -> void:
@@ -87,6 +80,9 @@ func initialize_pride_time() -> void:
 	$LevelController.position.y = 1000.0
 	$LevelController.propagate_call("set_physics_process", [false])
 	
+	$LevelController.hide()
+	$LevelController.hide_background()
+	
 	var scene = load("res://scenes/PrideTimeLevelController.tscn") as PackedScene
 	pride_time_level_controller = scene.instance() as LevelController
 	
@@ -96,9 +92,6 @@ func initialize_pride_time() -> void:
 	
 	animation_player.play("fade out")
 	yield(animation_player, "animation_finished")
-	
-	# TODO: Change ParallaxBackground
-	# Make it part of the level controller?
 
 
 func end_pride_time() -> void:
@@ -114,6 +107,9 @@ func end_pride_time() -> void:
 	$LevelController.position.y = 0
 	
 	# TODO: Advance level by a certain amount?
+	$LevelController.show()
+	$LevelController.show_background()
+	
 	$LevelController.resume()
 	$LevelController.propagate_call("set_physics_process", [true])
 	
