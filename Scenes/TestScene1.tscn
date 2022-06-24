@@ -155,6 +155,7 @@ __meta__ = {
 position = Vector2( 160, -24 )
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/UpperBound"]
+rotation = -3.14159
 shape = SubResource( 3 )
 
 [node name="LowerBound" type="Area2D" parent="Bounds" groups=[
@@ -179,6 +180,9 @@ position = Vector2( 368, 120 )
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/RightBound"]
 shape = SubResource( 4 )
+
+[node name="PlayerPositionAfterPrideTime" type="Position2D" parent="."]
+position = Vector2( 48, 16 )
 
 [connection signal="hit" from="Player" to="." method="_on_Player_hit"]
 [connection signal="item_picked_up" from="Player" to="." method="_on_Player_item_picked_up"]

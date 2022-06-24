@@ -320,6 +320,8 @@ func activate_invulnerability() -> void:
 func on_pride_time_ended() -> void:
 	activate_invulnerability()
 	
+	velocity.y = 0
+	
 	$HpTimer.start()
 
 
