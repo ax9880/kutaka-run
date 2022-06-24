@@ -86,6 +86,7 @@ func _on_Coin_area_entered(area: Area2D):
 			is_picked_up = true
 			
 			$AnimatedSprite.play("pick up")
+			$PickUpSound.play()
 			
 			# Fade out the sprite
 			tween.interpolate_property(self, "modulate",

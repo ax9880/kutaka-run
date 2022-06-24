@@ -28,6 +28,9 @@ func play_slide_animation() -> void:
 
 
 func play_jump_animation() -> void:
+	$JumpSound.play()
+	
+	
 	if assigned_animation == "jump start":
 		seek(0)
 	else:
@@ -35,6 +38,8 @@ func play_jump_animation() -> void:
 
 
 func play_double_jump_animation() -> void:
+	$JumpSound.play()
+	
 	if assigned_animation == "double jump":
 		# TODO: Check if it feels/looks okay
 		# Disable double jump while it plays the animation? Make the animation faster?
@@ -48,10 +53,14 @@ func play_recovery_animation() -> void:
 
 
 func play_slide_hit_animation() -> void:
+	$HitSound.play()
+	
 	play("slide hit")
 
 
 func play_hit_animation() -> void:
+	$HitSound.play()
+	
 	play("hit")
 	
 

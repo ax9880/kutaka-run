@@ -369,6 +369,9 @@ func _pick_next_state():
 			if Input.is_action_just_pressed("ui_select"):
 				self.current_state = STATE.JUMP
 			elif Input.is_action_pressed("ui_down"):
+				if Input.is_action_just_pressed("ui_down"):
+					$AnimationPlayer/SlideSound.play()
+				
 				self.current_state = STATE.SLIDE
 			else:
 				self.current_state = STATE.IDLE

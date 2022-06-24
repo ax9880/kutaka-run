@@ -19,6 +19,8 @@ func _on_Area2D_area_entered(area: Area2D):
 		has_activated = true
 		
 		# TODO: Play pick up animation with effect text/name
+		$PickUpSound.play()
+		
 		# TODO: Change sprite to sparkles or an sparkles animation
 		# Note: Can't queue_free() nodes with children (e.g. when transforming obstacles into coins)
 		$Sprite.hide()

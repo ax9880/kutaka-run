@@ -1,10 +1,13 @@
-[gd_scene load_steps=26 format=2]
+[gd_scene load_steps=31 format=2]
 
 [ext_resource path="res://scenes/player/AnimationPlayer.gd" type="Script" id=1]
 [ext_resource path="res://scenes/player/Player.gd" type="Script" id=2]
 [ext_resource path="res://scenes/player/ItemPickUpArea.gd" type="Script" id=3]
 [ext_resource path="res://scenes/player/kutaka.png" type="Texture" id=4]
 [ext_resource path="res://scenes/generated_resources/tall_font.tres" type="DynamicFont" id=5]
+[ext_resource path="res://sounds/ui/jump.wav" type="AudioStream" id=6]
+[ext_resource path="res://sounds/ui/slide.wav" type="AudioStream" id=7]
+[ext_resource path="res://sounds/ui/hit.wav" type="AudioStream" id=8]
 
 [sub_resource type="Animation" id=1]
 resource_name = "dead"
@@ -319,7 +322,13 @@ tracks/0/keys = {
 "values": [ 46 ]
 }
 
-[sub_resource type="Animation" id=16]
+[sub_resource type="AudioStreamRandomPitch" id=16]
+audio_stream = ExtResource( 6 )
+
+[sub_resource type="AudioStreamRandomPitch" id=17]
+audio_stream = ExtResource( 7 )
+
+[sub_resource type="Animation" id=18]
 length = 0.4
 loop = true
 tracks/0/type = "value"
@@ -349,16 +358,16 @@ tracks/1/keys = {
 } ]
 }
 
-[sub_resource type="RectangleShape2D" id=17]
-extents = Vector2( 8, 8 )
-
-[sub_resource type="RectangleShape2D" id=18]
-extents = Vector2( 8, 8 )
-
 [sub_resource type="RectangleShape2D" id=19]
-extents = Vector2( 8, 20 )
+extents = Vector2( 8, 8 )
 
 [sub_resource type="RectangleShape2D" id=20]
+extents = Vector2( 8, 8 )
+
+[sub_resource type="RectangleShape2D" id=21]
+extents = Vector2( 8, 20 )
+
+[sub_resource type="RectangleShape2D" id=22]
 extents = Vector2( 16, 8 )
 
 [node name="Player" type="KinematicBody2D" groups=[
@@ -387,8 +396,20 @@ anims/slide = SubResource( 13 )
 "anims/slide hit" = SubResource( 15 )
 script = ExtResource( 1 )
 
+[node name="JumpSound" type="AudioStreamPlayer" parent="AnimationPlayer"]
+stream = SubResource( 16 )
+bus = "PlayerSoundEffects"
+
+[node name="SlideSound" type="AudioStreamPlayer" parent="AnimationPlayer"]
+stream = SubResource( 17 )
+bus = "PlayerSoundEffects"
+
+[node name="HitSound" type="AudioStreamPlayer" parent="AnimationPlayer"]
+stream = ExtResource( 8 )
+bus = "PlayerSoundEffects"
+
 [node name="FlickerAnimationPlayer" type="AnimationPlayer" parent="."]
-anims/Flicker = SubResource( 16 )
+anims/Flicker = SubResource( 18 )
 
 [node name="Sprite" type="Sprite" parent="."]
 position = Vector2( 0, -8 )
@@ -410,23 +431,23 @@ script = ExtResource( 3 )
 "player",
 ]]
 position = Vector2( 0, -12 )
-shape = SubResource( 17 )
+shape = SubResource( 19 )
 
 [node name="SlidingShape2D" type="CollisionShape2D" parent="ItemPickUpArea" groups=[
 "player",
 ]]
 position = Vector2( -4, 8 )
-shape = SubResource( 18 )
+shape = SubResource( 20 )
 disabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2( 0, -4 )
-shape = SubResource( 19 )
+shape = SubResource( 21 )
 
 [node name="SlidingCollisionShape2D" type="CollisionShape2D" parent="."]
 visible = false
 position = Vector2( -4, 8 )
-shape = SubResource( 20 )
+shape = SubResource( 22 )
 disabled = true
 
 [node name="PositionLabel" type="RichTextLabel" parent="."]
