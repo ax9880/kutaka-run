@@ -365,10 +365,10 @@ extents = Vector2( 8, 8 )
 [sub_resource type="RectangleShape2D" id=20]
 extents = Vector2( 8, 8 )
 
-[sub_resource type="RectangleShape2D" id=25]
+[sub_resource type="RectangleShape2D" id=21]
 extents = Vector2( 8, 16 )
 
-[sub_resource type="RectangleShape2D" id=26]
+[sub_resource type="RectangleShape2D" id=22]
 extents = Vector2( 16, 8 )
 
 [sub_resource type="RectangleShape2D" id=23]
@@ -458,11 +458,11 @@ script = ExtResource( 9 )
 
 [node name="StandingShape" type="CollisionShape2D" parent="HitboxArea2D"]
 position = Vector2( 0, -8 )
-shape = SubResource( 25 )
+shape = SubResource( 21 )
 
 [node name="SlidingShape" type="CollisionShape2D" parent="HitboxArea2D"]
 position = Vector2( -4, 8 )
-shape = SubResource( 26 )
+shape = SubResource( 22 )
 disabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

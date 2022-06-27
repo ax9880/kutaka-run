@@ -61,13 +61,15 @@ func remove_extra_jump_power_up() -> void:
 
 
 func set_standing() -> void:
-	Utils.enable_object($StandingShape2D)
-	Utils.disable_object($SlidingShape2D)
+	if $StandingShape2D.disabled:
+		Utils.enable_object($StandingShape2D)
+		Utils.disable_object($SlidingShape2D)
 
 
 func set_sliding() -> void:
-	Utils.disable_object($StandingShape2D)
-	Utils.enable_object($SlidingShape2D)
+	if $SlidingShape2D.disabled:
+		Utils.disable_object($StandingShape2D)
+		Utils.enable_object($SlidingShape2D)
 
 
 func disable_pick_up_area() -> void:

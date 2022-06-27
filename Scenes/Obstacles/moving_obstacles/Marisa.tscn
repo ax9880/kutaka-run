@@ -22,6 +22,7 @@ extents = Vector2( 16, 16 )
 
 [node name="AnimatedSprite" parent="." index="0"]
 frames = SubResource( 2 )
+frame = 0
 
 [node name="CollisionShape2D" parent="CollisionArea2D" index="0"]
 position = Vector2( 32, 32 )

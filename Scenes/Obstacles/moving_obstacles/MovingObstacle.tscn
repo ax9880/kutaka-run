@@ -28,7 +28,7 @@ animations = [ {
 extents = Vector2( 8, 8 )
 
 [sub_resource type="RectangleShape2D" id=6]
-extents = Vector2( 8, 168 )
+extents = Vector2( 8, 320 )
 
 [node name="MovingObstacle" instance=ExtResource( 2 )]
 script = ExtResource( 3 )
@@ -36,7 +36,7 @@ player_velocity_tiles_per_second = 7.0
 
 [node name="AnimatedSprite" parent="." index="0"]
 frames = SubResource( 4 )
-frame = 2
+frame = 1
 playing = true
 
 [node name="CollisionShape2D" parent="CollisionArea2D" index="0"]

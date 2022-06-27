@@ -329,18 +329,20 @@ func on_pride_time_ended() -> void:
 
 func activate_standing_collisions() -> void:
 	# Note: when falling, keep the same running or sliding animation
-	Utils.enable_object($CollisionShape2D)
-	Utils.disable_object($SlidingCollisionShape2D)
-	
+	if $CollisionShape2D.disabled:
+		Utils.enable_object($CollisionShape2D)
+		Utils.disable_object($SlidingCollisionShape2D)
+		
 	$HitboxArea2D.set_standing()
 	
 	$ItemPickUpArea.set_standing()
 
 
 func active_slide_collisions() -> void:
-	Utils.disable_object($CollisionShape2D)
-	Utils.enable_object($SlidingCollisionShape2D)
-	
+	if $SlidingCollisionShape2D.disabled:
+		Utils.disable_object($CollisionShape2D)
+		Utils.enable_object($SlidingCollisionShape2D)
+		
 	$HitboxArea2D.set_sliding()
 	
 	$ItemPickUpArea.set_sliding()

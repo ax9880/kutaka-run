@@ -6,13 +6,15 @@ func on_obstacle_hit(damage: int) -> void:
 
 
 func set_standing() -> void:
-	Utils.enable_object($StandingShape)
-	Utils.disable_object($SlidingShape)
+	if $StandingShape.disabled:
+		Utils.enable_object($StandingShape)
+		Utils.disable_object($SlidingShape)
 
 
 func set_sliding() -> void:
-	Utils.disable_object($StandingShape)
-	Utils.enable_object($SlidingShape)
+	if $SlidingShape.disabled:
+		Utils.disable_object($StandingShape)
+		Utils.enable_object($SlidingShape)
 
 
 func disable_hitbox() -> void:
