@@ -332,12 +332,16 @@ func activate_standing_collisions() -> void:
 	Utils.enable_object($CollisionShape2D)
 	Utils.disable_object($SlidingCollisionShape2D)
 	
+	$HitboxArea2D.set_standing()
+	
 	$ItemPickUpArea.set_standing()
 
 
 func active_slide_collisions() -> void:
 	Utils.disable_object($CollisionShape2D)
 	Utils.enable_object($SlidingCollisionShape2D)
+	
+	$HitboxArea2D.set_sliding()
 	
 	$ItemPickUpArea.set_sliding()
 
@@ -351,11 +355,15 @@ func _disable_obstacle_collisions() -> void:
 	# TODO: Move layer bits to constants
 	set_collision_layer_bit(0, false)
 	set_collision_mask_bit(3, false)
+	
+	$HitboxArea2D.disable_hitbox()
 
 
 func _enable_obstacle_collisions() -> void:
 	set_collision_layer_bit(0, true)
 	set_collision_mask_bit(3, true)
+	
+	$HitboxArea2D.enable_hitbox()
 
 
 ## State management

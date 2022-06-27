@@ -27,6 +27,11 @@ signal extra_jump_power_up_picked_up()
 signal picked_up_all_pride_time_letters
 
 
+func on_obstacle_hit(damage: int) -> void:
+	print("Hit!")
+	get_parent().on_obstacle_hit(damage)
+
+
 func pick_up_item(score: int) -> void:
 	emit_signal("item_picked_up", score)
 

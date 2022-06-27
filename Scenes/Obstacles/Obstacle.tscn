@@ -52,4 +52,4 @@ position = Vector2( 12, 24 )
 position = Vector2( 20, 24 )
 
 [connection signal="tree_exiting" from="." to="." method="_on_Obstacle_tree_exiting"]
-[connection signal="body_entered" from="Obstacle/CollisionArea2D" to="." method="_on_Area2D_body_entered"]
+[connection signal="area_entered" from="Obstacle/CollisionArea2D" to="." method="_on_CollisionArea2D_area_entered"]

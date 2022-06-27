@@ -17,11 +17,6 @@ func _ready():
 		remove_child(coins)
 
 
-func _on_Area2D_body_entered(body):
-	if body.is_in_group("player"):
-		(body as Player).on_obstacle_hit(damage)
-
-
 func transform_into_coins():
 	if !can_transform_into_coins:
 		return
@@ -42,3 +37,8 @@ func _on_Obstacle_tree_exiting():
 			obstacle.free()
 		else:
 			coins.free()
+
+
+func _on_CollisionArea2D_area_entered(area):
+	if area.is_in_group("hitbox"):
+		area.on_obstacle_hit(damage)

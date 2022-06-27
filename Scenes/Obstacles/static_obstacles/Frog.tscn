@@ -5,7 +5,7 @@
 
 [sub_resource type="AtlasTexture" id=1]
 atlas = ExtResource( 2 )
-region = Rect2( 16, 208, 64, 48 )
+region = Rect2( 304, 272, 64, 48 )
 
 [sub_resource type="RectangleShape2D" id=2]
 extents = Vector2( 8, 16 )
