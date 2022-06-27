@@ -2,11 +2,16 @@
 
 [ext_resource path="res://scenes/player/Player.tscn" type="PackedScene" id=1]
 [ext_resource path="res://scenes/TestScene1.gd" type="Script" id=5]
-[ext_resource path="res://scenes/LevelController.tscn" type="PackedScene" id=6]
+[ext_resource path="res://scenes/levels/LevelController.tscn" type="PackedScene" id=6]
 [ext_resource path="res://scenes/generated_resources/tall_font.tres" type="DynamicFont" id=7]
 
-[sub_resource type="Animation" id=1]
-resource_name = "fade in"
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 200, 8 )
+
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 8, 136 )
+
+[sub_resource type="Animation" id=3]
 length = 1.1
 tracks/0/type = "value"
 tracks/0/path = NodePath(".:modulate")
@@ -33,8 +38,7 @@ tracks/1/keys = {
 "values": [ true ]
 }
 
-[sub_resource type="Animation" id=2]
-resource_name = "fade out"
+[sub_resource type="Animation" id=4]
 length = 1.1
 tracks/0/type = "value"
 tracks/0/path = NodePath(".:modulate")
@@ -61,12 +65,6 @@ tracks/1/keys = {
 "values": [ false ]
 }
 
-[sub_resource type="RectangleShape2D" id=3]
-extents = Vector2( 200, 8 )
-
-[sub_resource type="RectangleShape2D" id=4]
-extents = Vector2( 8, 136 )
-
 [node name="Node2D" type="Node2D"]
 script = ExtResource( 5 )
 
@@ -74,6 +72,41 @@ script = ExtResource( 5 )
 
 [node name="Player" parent="." instance=ExtResource( 1 )]
 position = Vector2( 75, 96 )
+
+[node name="Bounds" type="Node2D" parent="."]
+
+[node name="UpperBound" type="StaticBody2D" parent="Bounds"]
+position = Vector2( 160, -24 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/UpperBound"]
+rotation = -3.14159
+shape = SubResource( 1 )
+
+[node name="LowerBound" type="Area2D" parent="Bounds" groups=[
+"bounds",
+]]
+position = Vector2( 0, 232 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/LowerBound"]
+position = Vector2( 160, 16 )
+shape = SubResource( 1 )
+
+[node name="LeftBound" type="Area2D" parent="Bounds" groups=[
+"bounds",
+]]
+position = Vector2( -48, 120 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/LeftBound"]
+shape = SubResource( 2 )
+
+[node name="RightBound" type="Area2D" parent="Bounds"]
+position = Vector2( 368, 120 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/RightBound"]
+shape = SubResource( 2 )
+
+[node name="PlayerPositionAfterPrideTime" type="Position2D" parent="."]
+position = Vector2( 48, 16 )
 
 [node name="UI" type="Control" parent="."]
 margin_right = 320.0
@@ -109,7 +142,7 @@ __meta__ = {
 }
 
 [node name="ColorRect" type="ColorRect" parent="UI"]
-visible = false
+modulate = Color( 1, 1, 1, 0 )
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
@@ -118,43 +151,8 @@ __meta__ = {
 }
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="UI/ColorRect"]
-"anims/fade in" = SubResource( 1 )
-"anims/fade out" = SubResource( 2 )
-
-[node name="Bounds" type="Node2D" parent="."]
-
-[node name="UpperBound" type="StaticBody2D" parent="Bounds"]
-position = Vector2( 160, -24 )
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/UpperBound"]
-rotation = -3.14159
-shape = SubResource( 3 )
-
-[node name="LowerBound" type="Area2D" parent="Bounds" groups=[
-"bounds",
-]]
-position = Vector2( 0, 232 )
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/LowerBound"]
-position = Vector2( 160, 16 )
-shape = SubResource( 3 )
-
-[node name="LeftBound" type="Area2D" parent="Bounds" groups=[
-"bounds",
-]]
-position = Vector2( -48, 120 )
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/LeftBound"]
-shape = SubResource( 4 )
-
-[node name="RightBound" type="Area2D" parent="Bounds"]
-position = Vector2( 368, 120 )
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/RightBound"]
-shape = SubResource( 4 )
-
-[node name="PlayerPositionAfterPrideTime" type="Position2D" parent="."]
-position = Vector2( 48, 16 )
+"anims/fade in" = SubResource( 3 )
+"anims/fade out" = SubResource( 4 )
 
 [connection signal="hit" from="Player" to="." method="_on_Player_hit"]
 [connection signal="item_picked_up" from="Player" to="." method="_on_Player_item_picked_up"]

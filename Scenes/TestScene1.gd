@@ -12,12 +12,13 @@ func _ready() -> void:
 	pass
 
 
-func _process(delta) -> void:
+func _process(_delta) -> void:
 	$UI/ScoreLabel.text = "%s: %d" % [tr("SCORE"), score]
 	$UI/HpLabel.text = "%s: %d" % [tr("HP"), $Player.current_hp]
 	
 	if Input.is_action_just_pressed("ui_home"):
-		get_tree().reload_current_scene()
+		if get_tree().reload_current_scene() != OK:
+			print("Failed to reload scene")
 
 
 func game_over() -> void:
