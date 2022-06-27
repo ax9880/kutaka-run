@@ -8,13 +8,13 @@ atlas = ExtResource( 2 )
 region = Rect2( 928, 0, 32, 160 )
 
 [sub_resource type="RectangleShape2D" id=2]
-extents = Vector2( 10, 76 )
+extents = Vector2( 12, 76 )
 
 [node name="RockStalactite" instance=ExtResource( 1 )]
 
 [node name="Sprite" parent="Obstacle" index="0"]
 texture = SubResource( 1 )
 
-[node name="CollisionShape2D" parent="Obstacle/Area2D" index="0"]
+[node name="CollisionShape2D" parent="Obstacle/CollisionArea2D" index="0"]
 position = Vector2( 16, 80 )
 shape = SubResource( 2 )

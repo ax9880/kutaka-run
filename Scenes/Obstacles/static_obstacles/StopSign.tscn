@@ -8,13 +8,13 @@ atlas = ExtResource( 2 )
 region = Rect2( 576, 416, 32, 64 )
 
 [sub_resource type="RectangleShape2D" id=2]
-extents = Vector2( 8, 20 )
+extents = Vector2( 8, 24 )
 
 [node name="StopSign" instance=ExtResource( 1 )]
 
 [node name="Sprite" parent="Obstacle" index="0"]
 texture = SubResource( 1 )
 
-[node name="CollisionShape2D" parent="Obstacle/Area2D" index="0"]
-position = Vector2( 16, 36 )
+[node name="CollisionShape2D" parent="Obstacle/CollisionArea2D" index="0"]
+position = Vector2( 16, 40 )
 shape = SubResource( 2 )

@@ -15,6 +15,6 @@ extents = Vector2( 8, 24 )
 [node name="Sprite" parent="Obstacle" index="0"]
 texture = SubResource( 1 )
 
-[node name="CollisionShape2D" parent="Obstacle/Area2D" index="0"]
-position = Vector2( 16, 36 )
+[node name="CollisionShape2D" parent="Obstacle/CollisionArea2D" index="0"]
+position = Vector2( 16, 40 )
 shape = SubResource( 2 )
