@@ -1,0 +1,55 @@
+extends ActivatedObstacle
+
+# I don't know why it has to be twice this value. Relative velocity?
+export(float) var player_velocity_tiles_per_second: float = 3.5
+
+export(float) var velocity_tiles_per_second: float = -3.5
+
+onready var desired_player_position: Vector2 = $DesiredPlayerPosition.position
+
+onready var velocity_pixels_per_second = velocity_tiles_per_second * Utils.TILE_SIZE
+
+
+var player_detected := false
+
+
+func _ready():
+	# Only considering the horizontal (X) axis
+	# To compare distances with children node, assume self.position.x = 0
+	# Otherwise you'll be comparing a global position with a relative position and
+	# getting wrong results
+	var detection_distance: float = -$PlayerDetectionArea2D.position.x
+	
+	var player_position_on_detection: float = -detection_distance
+	
+	var desired_distance_to_player_on_encounter: float = -desired_player_position.x
+	
+	var player_position_on_encounter: float = -desired_distance_to_player_on_encounter
+	
+	var time_to_encounter: float = (player_position_on_encounter - player_position_on_detection) / (player_velocity_tiles_per_second * Utils.TILE_SIZE)
+	
+	var initial_obstacle_position: float = position.x - (velocity_pixels_per_second * time_to_encounter)
+	
+	self.position.x = initial_obstacle_position
+
+
+func _physics_process(delta):
+	if !player_detected:
+		return
+	
+	position.x += velocity_pixels_per_second * delta
+
+
+# Inherited from ActivatedObstacle
+func activate() -> void:
+	pass
+
+
+func _on_PlayerDetectionArea2D_body_entered(body):
+	if body.is_in_group("player"):
+		player_detected = true
+
+
+func _on_PlayerDetectionArea2D_area_entered(area):
+	if area.is_in_group("player"):
+		player_detected = true

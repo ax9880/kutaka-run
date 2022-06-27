@@ -1,0 +1,61 @@
+[gd_scene load_steps=10 format=2]
+
+[ext_resource path="res://scenes/obstacles/moving_obstacles/alice.png" type="Texture" id=1]
+[ext_resource path="res://scenes/obstacles/activated_obstacles/ActivatedObstacle.tscn" type="PackedScene" id=2]
+[ext_resource path="res://scenes/obstacles/moving_obstacles/MovingObstacle.gd" type="Script" id=3]
+
+[sub_resource type="AtlasTexture" id=1]
+atlas = ExtResource( 1 )
+region = Rect2( 0, 0, 32, 48 )
+
+[sub_resource type="AtlasTexture" id=2]
+atlas = ExtResource( 1 )
+region = Rect2( 32, 0, 32, 48 )
+
+[sub_resource type="AtlasTexture" id=3]
+atlas = ExtResource( 1 )
+region = Rect2( 0, 48, 32, 48 )
+
+[sub_resource type="SpriteFrames" id=4]
+animations = [ {
+"frames": [ SubResource( 1 ), SubResource( 2 ), SubResource( 3 ) ],
+"loop": true,
+"name": "default",
+"speed": 12.0
+} ]
+
+[sub_resource type="RectangleShape2D" id=5]
+extents = Vector2( 8, 8 )
+
+[sub_resource type="RectangleShape2D" id=6]
+extents = Vector2( 8, 168 )
+
+[node name="MovingObstacle" instance=ExtResource( 2 )]
+script = ExtResource( 3 )
+player_velocity_tiles_per_second = 7.0
+
+[node name="AnimatedSprite" parent="." index="0"]
+frames = SubResource( 4 )
+playing = true
+
+[node name="CollisionShape2D" parent="CollisionArea2D" index="0"]
+position = Vector2( 16, 24 )
+shape = SubResource( 5 )
+
+[node name="PlayerDetectionArea2D" type="Area2D" parent="." index="3"]
+position = Vector2( -320, 0 )
+monitorable = false
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetectionArea2D" index="0"]
+position = Vector2( 8, 0 )
+shape = SubResource( 6 )
+
+[node name="DesiredPlayerPosition" type="Position2D" parent="." index="4"]
+position = Vector2( -64, 24 )
+__meta__ = {
+"_gizmo_extents_": 32.0
+}
+
+[connection signal="area_entered" from="PlayerDetectionArea2D" to="." method="_on_PlayerDetectionArea2D_area_entered"]
+[connection signal="body_entered" from="PlayerDetectionArea2D" to="." method="_on_PlayerDetectionArea2D_body_entered"]
