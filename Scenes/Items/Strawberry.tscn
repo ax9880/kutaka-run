@@ -61,7 +61,7 @@ can_transform = false
 
 [node name="AnimatedSprite" parent="." index="0"]
 frames = SubResource( 9 )
-frame = 0
+frame = 1
 
 [node name="CollisionShape2D" parent="." index="1"]
 shape = SubResource( 10 )

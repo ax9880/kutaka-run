@@ -76,6 +76,6 @@ animations = [ {
 [node name="Banana" instance=ExtResource( 1 )]
 can_transform = false
 
-[node name="AnimatedSprite" parent="." index="1"]
+[node name="AnimatedSprite" parent="." index="0"]
 frames = SubResource( 14 )
 frame = 1
