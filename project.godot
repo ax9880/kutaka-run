@@ -39,6 +39,11 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://scenes/power_ups/Magnet.gd"
 }, {
+"base": "ActivatedObstacle",
+"class": "MovingObstacle",
+"language": "GDScript",
+"path": "res://scenes/obstacles/moving_obstacles/MovingObstacle.gd"
+}, {
 "base": "Node2D",
 "class": "Obstacle",
 "language": "GDScript",
@@ -61,6 +66,7 @@ _global_script_class_icons={
 "LevelController": "",
 "LevelSegment": "",
 "Magnet": "",
+"MovingObstacle": "",
 "Obstacle": "",
 "Player": "",
 "PowerUp": ""
