@@ -1,5 +1,8 @@
 extends ActivatedObstacle
 
+class_name MovingObstacle
+
+
 # I don't know why it has to be twice this value. Relative velocity?
 export(float) var player_velocity_tiles_per_second: float = 3.5
 
