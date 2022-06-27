@@ -20,7 +20,6 @@ func _on_Area2D_body_entered(body):
 func transform_into_coins():
 	transformed_into_coins = true
 	
-	# TODO: Play pick up animation
 	obstacle.hide()
 	call_deferred("remove_child", obstacle)
 	
@@ -29,8 +28,8 @@ func transform_into_coins():
 
 
 func _on_Obstacle_tree_exiting():
-	# Free the objects that were removed from the tree
 	if transformed_into_coins:
+		# Free the objects that were removed from the tree
 		obstacle.free()
 	else:
 		coins.free()
