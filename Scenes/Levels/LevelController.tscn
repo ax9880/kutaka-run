@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://scenes/levels/LevelController.gd" type="Script" id=1]
+[ext_resource path="res://scenes/levels/bg_layer2.png" type="Texture" id=2]
+[ext_resource path="res://scenes/levels/bg_layer1.png" type="Texture" id=3]
+[ext_resource path="res://scenes/levels/ParallaxBackground.gd" type="Script" id=4]
+
+[sub_resource type="Animation" id=1]
+resource_name = "Decrease then increase level speed"
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:velocity_multiplier")
+tracks/0/interp = 2
+tracks/0/loop_wrap = false
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2, 1 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ 1.0, 0.75, 1.0 ]
+}
+
+[node name="LevelController" type="Node2D"]
+script = ExtResource( 1 )
+segments = [ "res://Scenes/Levels/Floor2.tscn", "res://Scenes/Levels/Floor1.tscn" ]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+script = ExtResource( 4 )
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2( 500, 0 )
+
+[node name="Background" type="Sprite" parent="ParallaxBackground/ParallaxLayer"]
+texture = ExtResource( 3 )
+centered = false
+
+[node name="ParallaxLayer2" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2( 2, 1 )
+motion_mirroring = Vector2( 500, 0 )
+
+[node name="Background" type="Sprite" parent="ParallaxBackground/ParallaxLayer2"]
+texture = ExtResource( 2 )
+centered = false
+
+[node name="Tween" type="Tween" parent="ParallaxBackground"]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+"anims/Decrease then increase level speed" = SubResource( 1 )
+
+[node name="Tween" type="Tween" parent="."]
