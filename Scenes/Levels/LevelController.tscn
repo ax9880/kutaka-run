@@ -31,6 +31,7 @@ script = ExtResource( 4 )
 motion_mirroring = Vector2( 500, 0 )
 
 [node name="Background" type="Sprite" parent="ParallaxBackground/ParallaxLayer"]
+modulate = Color( 0.980392, 0.980392, 0.980392, 1 )
 texture = ExtResource( 3 )
 centered = false
 

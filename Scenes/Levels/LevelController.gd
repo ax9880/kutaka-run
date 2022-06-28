@@ -7,8 +7,8 @@ const TILE_SIZE_PIXELS: int = 32
 
 ## Exported members
 
-# Level horizontal velocity. 3.5 tiles per second
-export(float, 0, 10, 0.5) var velocity_tiles_per_second: float = 3.5
+# Level horizontal velocity. 3.5 tiles per second (in tutorial)
+export(float, 0, 10, 0.5) var velocity_tiles_per_second: float = 4.1
 
 export(float) var velocity_multiplier: float = 1
 

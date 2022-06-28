@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" load_steps=59 format=2]
+[gd_resource type="TileSet" load_steps=62 format=2]
 
 [ext_resource path="res://scenes/tileset_v2.png" type="Texture" id=1]
 
@@ -129,13 +129,13 @@ points = PoolVector2Array( 32, 32, 0, 32, 0, 0, 32, 0 )
 points = PoolVector2Array( 32, 32, 0, 32, 0, 0, 32, 0 )
 
 [sub_resource type="ConvexPolygonShape2D" id=43]
-points = PoolVector2Array( 32, 36, 0, 36, 0, 0, 32, 0 )
+points = PoolVector2Array( 32, 36, 8, 36, 8, 0, 32, 0 )
 
 [sub_resource type="ConvexPolygonShape2D" id=44]
 points = PoolVector2Array( 32, 36, 0, 36, 0, 0, 32, 0 )
 
 [sub_resource type="ConvexPolygonShape2D" id=45]
-points = PoolVector2Array( 32, 36, 0, 36, 0, 0, 32, 0 )
+points = PoolVector2Array( 24, 36, 0, 36, 0, 0, 24, 0 )
 
 [sub_resource type="ConvexPolygonShape2D" id=46]
 points = PoolVector2Array( 32, 16, 0, 16, 0, 0, 32, 0 )
@@ -156,21 +156,30 @@ points = PoolVector2Array( 32, 64, 0, 64, 0, 0, 32, 0 )
 points = PoolVector2Array( 32, 16, 0, 16, 0, 0, 32, 0 )
 
 [sub_resource type="ConvexPolygonShape2D" id=52]
-points = PoolVector2Array( 32, 16, 20, 16, 20, 0, 32, 0 )
+points = PoolVector2Array( 48, 32, 16, 32, 0, 0, 48, 0 )
 
 [sub_resource type="ConvexPolygonShape2D" id=53]
-points = PoolVector2Array( 32, 28, 0, 28, 0, 0, 32, 0 )
+points = PoolVector2Array( 48, 32, 0, 32, 0, 0, 48, 0 )
 
 [sub_resource type="ConvexPolygonShape2D" id=54]
-points = PoolVector2Array( 32, 28, 0, 28, 0, 0, 32, 0 )
+points = PoolVector2Array( 0, 0, 48, 0, 32, 32, 0, 32 )
 
 [sub_resource type="ConvexPolygonShape2D" id=55]
-points = PoolVector2Array( 32, 28, 0, 28, 0, 0, 32, 0 )
+points = PoolVector2Array( 32, 16, 20, 16, 20, 0, 32, 0 )
 
 [sub_resource type="ConvexPolygonShape2D" id=56]
-points = PoolVector2Array( 16, 16, 0, 16, 0, 0, 16, 0 )
+points = PoolVector2Array( 32, 28, 0, 28, 0, 0, 32, 0 )
 
 [sub_resource type="ConvexPolygonShape2D" id=57]
+points = PoolVector2Array( 32, 28, 0, 28, 0, 0, 32, 0 )
+
+[sub_resource type="ConvexPolygonShape2D" id=58]
+points = PoolVector2Array( 32, 28, 0, 28, 0, 0, 32, 0 )
+
+[sub_resource type="ConvexPolygonShape2D" id=59]
+points = PoolVector2Array( 16, 16, 0, 16, 0, 0, 16, 0 )
+
+[sub_resource type="ConvexPolygonShape2D" id=60]
 points = PoolVector2Array( 32, 28, 0, 28, 0, 0, 32, 0 )
 
 [resource]
@@ -254,14 +263,14 @@ points = PoolVector2Array( 32, 28, 0, 28, 0, 0, 32, 0 )
 42/navigation_offset = Vector2( 0, 0 )
 42/shape_offset = Vector2( 0, 0 )
 42/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
-42/shape = SubResource( 52 )
+42/shape = SubResource( 55 )
 42/shape_one_way = false
 42/shape_one_way_margin = 1.0
 42/shapes = [ {
 "autotile_coord": Vector2( 0, 0 ),
 "one_way": false,
 "one_way_margin": 1.0,
-"shape": SubResource( 52 ),
+"shape": SubResource( 55 ),
 "shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
 } ]
 42/z_index = 0
@@ -275,14 +284,14 @@ points = PoolVector2Array( 32, 28, 0, 28, 0, 0, 32, 0 )
 43/navigation_offset = Vector2( 0, 0 )
 43/shape_offset = Vector2( 0, 0 )
 43/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
-43/shape = SubResource( 53 )
+43/shape = SubResource( 56 )
 43/shape_one_way = false
 43/shape_one_way_margin = 1.0
 43/shapes = [ {
 "autotile_coord": Vector2( 0, 0 ),
 "one_way": false,
 "one_way_margin": 1.0,
-"shape": SubResource( 53 ),
+"shape": SubResource( 56 ),
 "shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
 } ]
 43/z_index = 0
@@ -296,14 +305,14 @@ points = PoolVector2Array( 32, 28, 0, 28, 0, 0, 32, 0 )
 44/navigation_offset = Vector2( 0, 0 )
 44/shape_offset = Vector2( 0, 0 )
 44/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
-44/shape = SubResource( 54 )
+44/shape = SubResource( 57 )
 44/shape_one_way = false
 44/shape_one_way_margin = 1.0
 44/shapes = [ {
 "autotile_coord": Vector2( 0, 0 ),
 "one_way": false,
 "one_way_margin": 1.0,
-"shape": SubResource( 54 ),
+"shape": SubResource( 57 ),
 "shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
 } ]
 44/z_index = 1
@@ -317,14 +326,14 @@ points = PoolVector2Array( 32, 28, 0, 28, 0, 0, 32, 0 )
 45/navigation_offset = Vector2( 0, 0 )
 45/shape_offset = Vector2( 0, 0 )
 45/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
-45/shape = SubResource( 55 )
+45/shape = SubResource( 58 )
 45/shape_one_way = false
 45/shape_one_way_margin = 1.0
 45/shapes = [ {
 "autotile_coord": Vector2( 0, 0 ),
 "one_way": false,
 "one_way_margin": 1.0,
-"shape": SubResource( 55 ),
+"shape": SubResource( 58 ),
 "shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
 } ]
 45/z_index = 1
@@ -338,14 +347,14 @@ points = PoolVector2Array( 32, 28, 0, 28, 0, 0, 32, 0 )
 46/navigation_offset = Vector2( 0, 0 )
 46/shape_offset = Vector2( 0, 0 )
 46/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
-46/shape = SubResource( 56 )
+46/shape = SubResource( 59 )
 46/shape_one_way = false
 46/shape_one_way_margin = 1.0
 46/shapes = [ {
 "autotile_coord": Vector2( 0, 0 ),
 "one_way": false,
 "one_way_margin": 1.0,
-"shape": SubResource( 56 ),
+"shape": SubResource( 59 ),
 "shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
 } ]
 46/z_index = 1
@@ -415,14 +424,14 @@ points = PoolVector2Array( 32, 28, 0, 28, 0, 0, 32, 0 )
 51/navigation_offset = Vector2( 0, 0 )
 51/shape_offset = Vector2( 0, 0 )
 51/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
-51/shape = SubResource( 57 )
+51/shape = SubResource( 60 )
 51/shape_one_way = false
 51/shape_one_way_margin = 1.0
 51/shapes = [ {
 "autotile_coord": Vector2( 0, 0 ),
 "one_way": false,
 "one_way_margin": 1.0,
-"shape": SubResource( 57 ),
+"shape": SubResource( 60 ),
 "shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
 } ]
 51/z_index = 1
@@ -524,20 +533,6 @@ points = PoolVector2Array( 32, 28, 0, 28, 0, 0, 32, 0 )
 65/shape_one_way_margin = 0.0
 65/shapes = [  ]
 65/z_index = 0
-81/name = "Ropeway Tower Pole Simple"
-81/texture = ExtResource( 1 )
-81/tex_offset = Vector2( 0, 0 )
-81/modulate = Color( 1, 1, 1, 1 )
-81/region = Rect2( 704, 416, 32, 32 )
-81/tile_mode = 0
-81/occluder_offset = Vector2( 0, 0 )
-81/navigation_offset = Vector2( 0, 0 )
-81/shape_offset = Vector2( 0, 0 )
-81/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
-81/shape_one_way = false
-81/shape_one_way_margin = 0.0
-81/shapes = [  ]
-81/z_index = 0
 82/name = "Ropeway Tower End"
 82/texture = ExtResource( 1 )
 82/tex_offset = Vector2( 0, 0 )
@@ -1113,3 +1108,114 @@ points = PoolVector2Array( 32, 28, 0, 28, 0, 0, 32, 0 )
 129/shape_one_way_margin = 0.0
 129/shapes = [  ]
 129/z_index = 0
+130/name = "Autotile Ropeway Pole"
+130/texture = ExtResource( 1 )
+130/tex_offset = Vector2( 0, 0 )
+130/modulate = Color( 1, 1, 1, 1 )
+130/region = Rect2( 704, 384, 32, 96 )
+130/tile_mode = 1
+130/autotile/bitmask_mode = 1
+130/autotile/bitmask_flags = [ Vector2( 0, 0 ), 144, Vector2( 0, 1 ), 146, Vector2( 0, 2 ), 18 ]
+130/autotile/icon_coordinate = Vector2( 0, 0 )
+130/autotile/tile_size = Vector2( 32, 32 )
+130/autotile/spacing = 0
+130/autotile/occluder_map = [  ]
+130/autotile/navpoly_map = [  ]
+130/autotile/priority_map = [  ]
+130/autotile/z_index_map = [  ]
+130/occluder_offset = Vector2( 0, 0 )
+130/navigation_offset = Vector2( 0, 0 )
+130/shape_offset = Vector2( 0, 0 )
+130/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+130/shape_one_way = false
+130/shape_one_way_margin = 0.0
+130/shapes = [  ]
+130/z_index = 0
+131/name = "Autotile Torii Top"
+131/texture = ExtResource( 1 )
+131/tex_offset = Vector2( 0, 0 )
+131/modulate = Color( 1, 1, 1, 1 )
+131/region = Rect2( 128, 288, 144, 32 )
+131/tile_mode = 1
+131/autotile/bitmask_mode = 1
+131/autotile/bitmask_flags = [ Vector2( 0, 0 ), 48, Vector2( 0, 1 ), 146, Vector2( 0, 2 ), 146, Vector2( 0, 3 ), 18, Vector2( 1, 0 ), 56, Vector2( 2, 0 ), 24, Vector2( 2, 1 ), 146, Vector2( 2, 2 ), 146, Vector2( 2, 3 ), 18 ]
+131/autotile/icon_coordinate = Vector2( 0, 0 )
+131/autotile/tile_size = Vector2( 48, 32 )
+131/autotile/spacing = 0
+131/autotile/occluder_map = [  ]
+131/autotile/navpoly_map = [  ]
+131/autotile/priority_map = [  ]
+131/autotile/z_index_map = [ Vector3( 0, 0, 1 ), Vector3( 1, 0, 1 ), Vector3( 2, 0, 1 ), Vector3( 2, 1, 1 ), Vector3( 2, 2, 1 ), Vector3( 2, 3, 1 ) ]
+131/occluder_offset = Vector2( 0, 0 )
+131/navigation_offset = Vector2( 0, 0 )
+131/shape_offset = Vector2( 0, 0 )
+131/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+131/shape = SubResource( 52 )
+131/shape_one_way = false
+131/shape_one_way_margin = 1.0
+131/shapes = [ {
+"autotile_coord": Vector2( 0, 0 ),
+"one_way": false,
+"one_way_margin": 1.0,
+"shape": SubResource( 52 ),
+"shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
+}, {
+"autotile_coord": Vector2( 1, 0 ),
+"one_way": false,
+"one_way_margin": 1.0,
+"shape": SubResource( 53 ),
+"shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
+}, {
+"autotile_coord": Vector2( 2, 0 ),
+"one_way": false,
+"one_way_margin": 1.0,
+"shape": SubResource( 54 ),
+"shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
+} ]
+131/z_index = 0
+133/name = "Autotile Torii Pillar Right"
+133/texture = ExtResource( 1 )
+133/tex_offset = Vector2( 0, 0 )
+133/modulate = Color( 1, 1, 1, 1 )
+133/region = Rect2( 224, 320, 48, 96 )
+133/tile_mode = 1
+133/autotile/bitmask_mode = 1
+133/autotile/bitmask_flags = [ Vector2( 0, 0 ), 144, Vector2( 0, 1 ), 146, Vector2( 0, 2 ), 18 ]
+133/autotile/icon_coordinate = Vector2( 0, 2 )
+133/autotile/tile_size = Vector2( 48, 32 )
+133/autotile/spacing = 0
+133/autotile/occluder_map = [  ]
+133/autotile/navpoly_map = [  ]
+133/autotile/priority_map = [  ]
+133/autotile/z_index_map = [ Vector3( 0, 0, 1 ), Vector3( 0, 1, 1 ), Vector3( 0, 2, 1 ), Vector3( 1, 0, 1 ) ]
+133/occluder_offset = Vector2( 0, 0 )
+133/navigation_offset = Vector2( 0, 0 )
+133/shape_offset = Vector2( 0, 0 )
+133/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+133/shape_one_way = false
+133/shape_one_way_margin = 0.0
+133/shapes = [  ]
+133/z_index = 0
+134/name = "Autotile Torii Pillar Left"
+134/texture = ExtResource( 1 )
+134/tex_offset = Vector2( 0, 0 )
+134/modulate = Color( 1, 1, 1, 1 )
+134/region = Rect2( 128, 320, 48, 96 )
+134/tile_mode = 1
+134/autotile/bitmask_mode = 1
+134/autotile/bitmask_flags = [ Vector2( 0, 0 ), 144, Vector2( 0, 1 ), 146, Vector2( 0, 2 ), 18 ]
+134/autotile/icon_coordinate = Vector2( 0, 0 )
+134/autotile/tile_size = Vector2( 48, 32 )
+134/autotile/spacing = 0
+134/autotile/occluder_map = [  ]
+134/autotile/navpoly_map = [  ]
+134/autotile/priority_map = [  ]
+134/autotile/z_index_map = [  ]
+134/occluder_offset = Vector2( 0, 0 )
+134/navigation_offset = Vector2( 0, 0 )
+134/shape_offset = Vector2( 0, 0 )
+134/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+134/shape_one_way = false
+134/shape_one_way_margin = 0.0
+134/shapes = [  ]
+134/z_index = 0
