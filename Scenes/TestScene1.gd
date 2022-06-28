@@ -122,5 +122,11 @@ func end_pride_time() -> void:
 	
 	$Player.propagate_call("set_physics_process", [true])
 	
+	$UI/PrideTimeUi.restart()
+	
 	animation_player.play("fade out")
 	yield(animation_player, "animation_finished")
+
+
+func _on_ItemPickUpArea_letter_picked_up(index: int):
+	$UI/PrideTimeUi.on_letter_picked_up(index)

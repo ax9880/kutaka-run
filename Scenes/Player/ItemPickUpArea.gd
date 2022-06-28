@@ -23,6 +23,9 @@ signal potion_picked_up(hp)
 # Emitted when the player picks up an extra jump power up.
 signal extra_jump_power_up_picked_up()
 
+# Emitted when the player picks a Pride Time letter
+signal letter_picked_up(index)
+
 # Emitted when the player picks up all the pride time letters
 signal picked_up_all_pride_time_letters
 
@@ -38,6 +41,8 @@ func pick_up_item(score: int) -> void:
 
 func pick_up_letter(letter: String, index: int) -> void:
 	current_pride_time_word[index] = letter
+	
+	emit_signal("letter_picked_up", index)
 	
 	if current_pride_time_word == pride_time_word:
 		current_pride_time_word = DEFAULT_PRIDE_TIME_WORD
