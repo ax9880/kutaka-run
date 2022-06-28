@@ -1,0 +1,44 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://scenes/generated_resources/Theme.tres" type="Theme" id=1]
+[ext_resource path="res://scenes/story/TitleScreen.gd" type="Script" id=2]
+
+[node name="Control" type="Control"]
+theme = ExtResource( 1 )
+script = ExtResource( 2 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="TitleLabel" type="RichTextLabel" parent="."]
+margin_left = 96.0
+margin_top = 40.0
+margin_right = 160.0
+margin_bottom = 56.0
+text = "KUTAKA RUN"
+scroll_active = false
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="StartButton" type="Button" parent="."]
+margin_left = 96.0
+margin_top = 96.0
+margin_right = 168.0
+margin_bottom = 116.0
+text = "START"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="LanguageOptionButton" type="OptionButton" parent="."]
+margin_left = 8.0
+margin_top = 144.0
+margin_right = 79.0
+margin_bottom = 168.0
+text = "English"
+items = [ "English", null, false, 0, false, "Español", null, false, 0, false ]
+selected = 0
+
+[connection signal="pressed" from="StartButton" to="." method="_on_StartButton_pressed"]
+[connection signal="item_selected" from="LanguageOptionButton" to="." method="_on_LanguageOptionButton_item_selected"]

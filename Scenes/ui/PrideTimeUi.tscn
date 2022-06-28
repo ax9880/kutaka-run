@@ -10,7 +10,7 @@ script = ExtResource( 2 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
-gray_color = Color( 0.266667, 0.266667, 0.266667, 1 )
+gray_color = Color( 0.266667, 0.266667, 0.266667, 0.501961 )
 
 [node name="P" type="Sprite" parent="."]
 texture = ExtResource( 1 )
