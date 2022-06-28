@@ -78,7 +78,7 @@ monitorable = false
 collision_layer = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea2D"]
-position = Vector2( -136, 8 )
+position = Vector2( -104, 8 )
 shape = SubResource( 12 )
 
 [connection signal="area_entered" from="CollisionArea2D" to="." method="_on_CollisionArea2D_area_entered"]

@@ -1,0 +1,17 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://scenes/power_ups/PowerUp.tscn" type="PackedScene" id=1]
+[ext_resource path="res://scenes/power_ups/AttachablePowerUp.gd" type="Script" id=2]
+[ext_resource path="res://scenes/power_ups/power_up_attachments.png" type="Texture" id=3]
+
+[sub_resource type="AtlasTexture" id=1]
+atlas = ExtResource( 3 )
+region = Rect2( 0, 0, 16, 16 )
+
+[node name="AttachablePowerUp" instance=ExtResource( 1 )]
+script = ExtResource( 2 )
+
+[node name="AttachableSprite" type="Sprite" parent="." index="4"]
+visible = false
+position = Vector2( 16, -16 )
+texture = SubResource( 1 )

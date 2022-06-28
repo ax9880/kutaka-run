@@ -76,6 +76,8 @@ func _on_AnimatedSprite_animation_finished():
 		get_parent().add_child(scene)
 		
 		scene.position = position
+		
+		queue_free()
 
 
 func _on_Coin_area_entered(area: Area2D):

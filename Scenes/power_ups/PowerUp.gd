@@ -5,10 +5,12 @@ class_name PowerUp
 
 var has_activated := false
 
+onready var pick_up_animated_sprite := $PickUpAnimatedSprite
+
 
 # Activate the power up's effect. This method must be implemented in
 # inheriting classes.
-func activate(_area: Area2D) -> void: 
+func activate(_area: Area2D) -> void:
 	pass
 
 
@@ -18,10 +20,21 @@ func _on_Area2D_area_entered(area: Area2D):
 		
 		has_activated = true
 		
-		# TODO: Play pick up animation with effect text/name
 		$PickUpSound.play()
 		
-		# TODO: Change sprite to sparkles or an sparkles animation
 		# Note: Can't queue_free() nodes with children (e.g. when transforming obstacles into coins)
-		$Sprite.hide()
+		$AnimatedSprite.hide()
 		Utils.disable_object($CollisionShape2D)
+		
+		_play_pick_up_animation()
+
+
+func _play_pick_up_animation() -> void:
+	$PickUpAnimatedSprite/AnimationPlayer.play("fade to transparent")
+		
+	remove_child(pick_up_animated_sprite)
+	get_parent().add_child_below_node(self, pick_up_animated_sprite)
+	
+	pick_up_animated_sprite.position = position
+	pick_up_animated_sprite.show()
+	pick_up_animated_sprite.play("default")
