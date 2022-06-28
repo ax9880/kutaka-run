@@ -2,9 +2,7 @@
 
 [ext_resource path="res://scenes/levels/guide.png" type="Texture" id=1]
 
-[node name="Guide" type="Node2D"]
-
-[node name="Sprite" type="Sprite" parent="."]
+[node name="Sprite" type="Sprite"]
 position = Vector2( 0, 1 )
 texture = ExtResource( 1 )
 centered = false
