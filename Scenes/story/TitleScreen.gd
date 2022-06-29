@@ -3,7 +3,9 @@ extends Control
 const LANGUAGE_EN_INDEX: int = 0
 const LANGUAGE_ES_INDEX: int = 1
 
-# Called when the node enters the scene tree for the first time.
+export(PackedScene) var next_scene: PackedScene = null
+
+
 func _ready():
 	var locale = TranslationServer.get_locale()
 	
@@ -13,16 +15,15 @@ func _ready():
 		$LanguageOptionButton.select(LANGUAGE_ES_INDEX)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-#func _process(delta):
-#	pass
-
-
 func _on_StartButton_pressed():
-	var error = get_tree().change_scene("res://scenes/Story.tscn")
+	var error = get_tree().change_scene_to(next_scene)
 	
 	if error != OK:
 		print("Failed to load level")
+
+
+func _on_QuitButton_pressed():
+	get_tree().quit()
 
 
 func _on_LanguageOptionButton_item_selected(index: int) -> void:

@@ -1,20 +1,28 @@
-[gd_scene load_steps=3 format=2]
+[gd_scene load_steps=4 format=2]
 
 [ext_resource path="res://scenes/generated_resources/Theme.tres" type="Theme" id=1]
 [ext_resource path="res://scenes/story/TitleScreen.gd" type="Script" id=2]
+[ext_resource path="res://scenes/story/Story.tscn" type="PackedScene" id=3]
 
 [node name="Control" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
 theme = ExtResource( 1 )
 script = ExtResource( 2 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
+next_scene = ExtResource( 3 )
 
 [node name="TitleLabel" type="RichTextLabel" parent="."]
-margin_left = 96.0
-margin_top = 40.0
-margin_right = 160.0
-margin_bottom = 56.0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -32.0
+margin_top = -8.0
+margin_right = 32.0
+margin_bottom = 8.0
 text = "KUTAKA RUN"
 scroll_active = false
 __meta__ = {
@@ -22,23 +30,46 @@ __meta__ = {
 }
 
 [node name="StartButton" type="Button" parent="."]
-margin_left = 96.0
-margin_top = 96.0
-margin_right = 168.0
-margin_bottom = 116.0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -36.0
+margin_top = -71.0
+margin_right = 36.0
+margin_bottom = -49.0
 text = "START"
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
+[node name="QuitButton" type="Button" parent="."]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -36.0
+margin_top = -38.0
+margin_right = 36.0
+margin_bottom = -16.0
+text = "QUIT"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
 [node name="LanguageOptionButton" type="OptionButton" parent="."]
-margin_left = 8.0
-margin_top = 144.0
-margin_right = 79.0
-margin_bottom = 168.0
+margin_left = 232.0
+margin_top = 8.0
+margin_right = 312.0
+margin_bottom = 30.0
 text = "English"
+align = 1
 items = [ "English", null, false, 0, false, "Español", null, false, 0, false ]
 selected = 0
+__meta__ = {
+"_edit_use_anchors_": false
+}
 
 [connection signal="pressed" from="StartButton" to="." method="_on_StartButton_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_QuitButton_pressed"]
 [connection signal="item_selected" from="LanguageOptionButton" to="." method="_on_LanguageOptionButton_item_selected"]
