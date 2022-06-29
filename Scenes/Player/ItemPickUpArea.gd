@@ -50,6 +50,10 @@ func pick_up_letter(letter: String, index: int) -> void:
 		emit_signal("picked_up_all_pride_time_letters")
 
 
+func reset_pride_time_letters() -> void:
+	current_pride_time_word = DEFAULT_PRIDE_TIME_WORD
+
+
 func pick_up_potion(hp: int) -> void:
 	emit_signal("potion_picked_up", hp)
 
