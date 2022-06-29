@@ -1,6 +1,6 @@
 extends Node2D
 
-onready var animation_player := $UI/ColorRect/AnimationPlayer
+onready var animation_player := $CanvasLayer/UI/ColorRect/AnimationPlayer
 
 var score = 0
 
@@ -9,12 +9,12 @@ var is_pride_time_active = false
 var pride_time_level_controller: LevelController = null
 
 func _ready() -> void:
-	pass
+	$CanvasLayer/UI/HpBar.max_value = $Player.max_hp
 
 
 func _process(_delta) -> void:
-	$UI/ScoreLabel.text = "%s: %d" % [tr("SCORE"), score]
-	$UI/HpLabel.text = "%s: %d" % [tr("HP"), $Player.current_hp]
+	$CanvasLayer/UI/ScoreLabel.text = str(score)
+	$CanvasLayer/UI/HpBar.value = $Player.current_hp
 	
 	if Input.is_action_just_pressed("ui_home"):
 		if get_tree().reload_current_scene() != OK:
@@ -122,11 +122,11 @@ func end_pride_time() -> void:
 	
 	$Player.propagate_call("set_physics_process", [true])
 	
-	$UI/PrideTimeUi.restart()
+	$CanvasLayer/UI/PrideTimeUi.restart()
 	
 	animation_player.play("fade out")
 	yield(animation_player, "animation_finished")
 
 
 func _on_ItemPickUpArea_letter_picked_up(index: int):
-	$UI/PrideTimeUi.on_letter_picked_up(index)
+	$CanvasLayer/UI/PrideTimeUi.on_letter_picked_up(index)
