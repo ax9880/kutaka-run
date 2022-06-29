@@ -6,7 +6,7 @@
 [ext_resource path="res://scenes/generated_resources/Theme.tres" type="Theme" id=4]
 [ext_resource path="res://scenes/TestScene1.gd" type="Script" id=5]
 [ext_resource path="res://scenes/levels/LevelController.tscn" type="PackedScene" id=6]
-[ext_resource path="res://scenes/generated_resources/tall_font.tres" type="DynamicFont" id=7]
+[ext_resource path="res://scenes/generated_resources/tall_font_with_outline.tres" type="DynamicFont" id=7]
 [ext_resource path="res://scenes/texture_progress.png" type="Texture" id=8]
 [ext_resource path="res://scenes/texture_progress2.png" type="Texture" id=9]
 [ext_resource path="res://scenes/texture_progress3.png" type="Texture" id=10]
@@ -79,10 +79,10 @@ tracks/1/keys = {
 script = ExtResource( 5 )
 
 [node name="LevelController" parent="." instance=ExtResource( 6 )]
+segments_to_load = 3
 
 [node name="Player" parent="." instance=ExtResource( 1 )]
 position = Vector2( 75, 96 )
-max_hp = 300.0
 
 [node name="Bounds" type="Node2D" parent="."]
 
@@ -122,8 +122,9 @@ position = Vector2( 48, 16 )
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="UI" type="Control" parent="CanvasLayer"]
-margin_right = 320.0
-margin_bottom = 184.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource( 4 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -149,20 +150,6 @@ centered = false
 __meta__ = {
 "_edit_lock_": true
 }
-
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer/UI"]
-visible = false
-modulate = Color( 1, 1, 1, 0 )
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-__meta__ = {
-"_edit_use_anchors_": false
-}
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/UI/ColorRect"]
-"anims/fade in" = SubResource( 4 )
-"anims/fade out" = SubResource( 5 )
 
 [node name="PrideTimeUi" parent="CanvasLayer/UI" instance=ExtResource( 2 )]
 margin_left = 232.0
@@ -191,6 +178,92 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/UI"]
+visible = false
+modulate = Color( 1, 1, 1, 0 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/UI/ColorRect"]
+"anims/fade in" = SubResource( 4 )
+"anims/fade out" = SubResource( 5 )
+
+[node name="DeadMenu" type="Control" parent="CanvasLayer/UI"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="OpaqueColorRect" type="ColorRect" parent="CanvasLayer/UI/DeadMenu"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0.0980392, 0.0627451, 0.137255, 0.752941 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="DeadPanel" type="Panel" parent="CanvasLayer/UI/DeadMenu"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 40.0
+margin_top = 24.0
+margin_right = -40.0
+margin_bottom = -20.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="YouDiedLabel" type="Label" parent="CanvasLayer/UI/DeadMenu/DeadPanel"]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -79.0
+margin_top = 20.0
+margin_right = 79.0
+margin_bottom = 36.0
+text = "YOU_DIED"
+align = 1
+autowrap = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer/UI/DeadMenu/DeadPanel"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -69.0
+margin_top = -2.0
+margin_right = 69.0
+margin_bottom = 14.0
+text = "SCORE: 999999999"
+align = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="DeadOkButton" type="Button" parent="CanvasLayer/UI/DeadMenu/DeadPanel"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -16.0
+margin_top = 36.0
+margin_right = 16.0
+margin_bottom = 58.0
+text = "OK"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Timer" type="Timer" parent="."]
+
 [connection signal="hit" from="Player" to="." method="_on_Player_hit"]
 [connection signal="item_picked_up" from="Player" to="." method="_on_Player_item_picked_up"]
 [connection signal="lost_all_energy" from="Player" to="." method="_on_Player_lost_all_energy"]
@@ -199,5 +272,6 @@ __meta__ = {
 [connection signal="body_entered" from="Bounds/LowerBound" to="." method="_on_LowerBound_body_entered"]
 [connection signal="body_entered" from="Bounds/LeftBound" to="." method="_on_LeftBound_body_entered"]
 [connection signal="body_entered" from="Bounds/RightBound" to="." method="_on_LeftBound_body_entered"]
+[connection signal="pressed" from="CanvasLayer/UI/DeadMenu/DeadPanel/DeadOkButton" to="." method="_on_DeadOkButton_pressed"]
 
 [editable path="Player"]

@@ -23,6 +23,16 @@ func _process(_delta) -> void:
 
 func game_over() -> void:
 	$LevelController.stop()
+	
+	show_menu_on_death()
+
+
+func show_menu_on_death() -> void:
+	yield(get_tree().create_timer(1), "timeout")
+	
+	$CanvasLayer/UI/DeadMenu/DeadPanel/ScoreLabel.text = "%s: %d" % [tr("SCORE"), score]
+	
+	$CanvasLayer/UI/DeadMenu.show()
 
 
 func _on_Player_item_picked_up(item_score: int) -> void:
@@ -84,7 +94,7 @@ func initialize_pride_time() -> void:
 	$LevelController.hide()
 	$LevelController.hide_background()
 	
-	var scene = load("res://scenes/PrideTimeLevelController.tscn") as PackedScene
+	var scene = load("res://scenes/levels/PrideTimeLevelController.tscn") as PackedScene
 	pride_time_level_controller = scene.instance() as LevelController
 	
 	add_child_below_node($LevelController, pride_time_level_controller)
@@ -130,3 +140,7 @@ func end_pride_time() -> void:
 
 func _on_ItemPickUpArea_letter_picked_up(index: int):
 	$CanvasLayer/UI/PrideTimeUi.on_letter_picked_up(index)
+
+
+func _on_DeadOkButton_pressed():
+	get_tree().change_scene("res://scenes/story/TitleScreen.tscn")
