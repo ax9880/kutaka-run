@@ -2,7 +2,7 @@ extends Node2D
 
 class_name Obstacle
 
-export(int) var damage = 100
+export(int) var damage = 40
 
 export(bool) var can_transform_into_coins := true
 
