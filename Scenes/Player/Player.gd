@@ -323,6 +323,8 @@ func on_pride_time_ended() -> void:
 	velocity.y = 0
 	
 	$HpTimer.start()
+	
+	$ItemPickUpArea.reset_pride_time_letters()
 
 
 ## Sprites, collision shapes and animations
