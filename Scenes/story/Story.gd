@@ -2,7 +2,7 @@ extends Control
 
 export(Array, String) var story_sections = []
 
-export(PackedScene) var next_scene: PackedScene
+export(String, FILE, "*.tscn") var next_scene: String
 
 var current_story_section: int = 0
 
@@ -60,9 +60,9 @@ func _reset_label() -> void:
 
 
 func skip_dialogue() -> void:
-	if get_tree().change_scene_to(next_scene) != OK:
+	if get_tree().change_scene(next_scene) != OK:
 		print("Failed to load scene!")
 		# TODO: reset current level
 	else:
-		Global.update_current_level(next_scene.resource_path)
+		Global.update_current_level(next_scene)
 		Global.save_configs()

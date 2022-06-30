@@ -104,7 +104,7 @@ func _load_next_segment(scene_name: String) -> void:
 	var level_segment = scene.instance() as LevelSegment
 	
 	# Position the scene
-	level_segment.position.y = 148
+	level_segment.position.y = -16
 	
 	if loaded_segments.size() > 0:
 		var last_segment = loaded_segments.back() as LevelSegment

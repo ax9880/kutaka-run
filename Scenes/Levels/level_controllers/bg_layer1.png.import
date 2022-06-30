@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/foreground_tiles.png-560d8cda8ddea5837bb76a53a3dc45f0.stex"
+path="res://.import/bg_layer1.png-c22e30897d48c4a6f4a2303bd8b10afa.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/levels/foreground_tiles.png"
-dest_files=[ "res://.import/foreground_tiles.png-560d8cda8ddea5837bb76a53a3dc45f0.stex" ]
+source_file="res://scenes/levels/level_controllers/bg_layer1.png"
+dest_files=[ "res://.import/bg_layer1.png-c22e30897d48c4a6f4a2303bd8b10afa.stex" ]
 
 [params]
 

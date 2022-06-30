@@ -2,7 +2,9 @@ extends Node2D
 
 export(PackedScene) var pride_time_level: PackedScene = null
 
-export(PackedScene) var next_scene: PackedScene
+export(String, FILE, "*.tscn") var next_scene: String
+
+export(String, FILE, "*.tscn") var title_screen: String
 
 onready var animation_player := $CanvasLayer/UI/ColorRect/AnimationPlayer
 
@@ -158,7 +160,7 @@ func _on_ItemPickUpArea_letter_picked_up(index: int):
 
 
 func _on_BackToMainMenu_pressed():
-	get_tree().change_scene("res://scenes/story/TitleScreen.tscn")
+	get_tree().change_scene(title_screen)
 
 
 func _on_TryAgain_pressed():
@@ -167,11 +169,11 @@ func _on_TryAgain_pressed():
 
 
 func _on_level_finished() -> void:
-	if get_tree().change_scene_to(next_scene) != OK:
+	if get_tree().change_scene(next_scene) != OK:
 		print("Failed to load scene!")
 		# TODO: reset current level
 	else:
 		Global.update_score(score)
-		Global.update_current_level(next_scene.resource_path)
+		Global.update_current_level(next_scene)
 		
 		Global.save_configs()

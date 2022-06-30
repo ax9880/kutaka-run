@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/player_collision_shape.png-b8e73bae0673fc54517e6b7d3afa8d9e.stex"
+path="res://.import/player_collision_shape.png-45c4aab41646592a7989bb405742694b.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/levels/player_collision_shape.png"
-dest_files=[ "res://.import/player_collision_shape.png-b8e73bae0673fc54517e6b7d3afa8d9e.stex" ]
+source_file="res://scenes/levels/guide/player_collision_shape.png"
+dest_files=[ "res://.import/player_collision_shape.png-45c4aab41646592a7989bb405742694b.stex" ]
 
 [params]
 

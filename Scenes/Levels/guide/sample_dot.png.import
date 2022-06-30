@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/bg_layer1.png-d5948ac0f6b0506fb39fc568b16ec146.stex"
+path="res://.import/sample_dot.png-f546dd0244a75f713a32c0de143a65b7.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/levels/bg_layer1.png"
-dest_files=[ "res://.import/bg_layer1.png-d5948ac0f6b0506fb39fc568b16ec146.stex" ]
+source_file="res://scenes/levels/guide/sample_dot.png"
+dest_files=[ "res://.import/sample_dot.png-f546dd0244a75f713a32c0de143a65b7.stex" ]
 
 [params]
 
