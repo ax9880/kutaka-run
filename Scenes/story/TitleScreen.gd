@@ -7,6 +7,8 @@ export(PackedScene) var next_scene: PackedScene = null
 
 
 func _ready():
+	Global.load_configs_into_globals()
+	
 	var locale = TranslationServer.get_locale()
 	
 	if locale == "en":
@@ -16,10 +18,20 @@ func _ready():
 
 
 func _on_StartButton_pressed():
-	var error = get_tree().change_scene_to(next_scene)
+	var error = null
+	
+	var current_level: String = Global.current_level
+	
+	if current_level == null or current_level.empty():
+		error = get_tree().change_scene_to(next_scene)
+	else:
+		error = get_tree().change_scene(current_level)
 	
 	if error != OK:
 		print("Failed to load level")
+		
+		Global.current_level = next_scene.resource_path
+		get_tree().reload_current_scene()
 
 
 func _on_QuitButton_pressed():

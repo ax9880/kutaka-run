@@ -4,7 +4,7 @@
 [ext_resource path="res://scenes/player/Player.gd" type="Script" id=2]
 [ext_resource path="res://scenes/player/ItemPickUpArea.gd" type="Script" id=3]
 [ext_resource path="res://scenes/player/kutaka.png" type="Texture" id=4]
-[ext_resource path="res://scenes/generated_resources/tall_font.tres" type="DynamicFont" id=5]
+[ext_resource path="res://scenes/generated_resources/tall_font_with_outline.tres" type="DynamicFont" id=5]
 [ext_resource path="res://sounds/ui/jump.wav" type="AudioStream" id=6]
 [ext_resource path="res://sounds/ui/hit_v2.wav" type="AudioStream" id=7]
 [ext_resource path="res://sounds/ui/slide_v2.wav" type="AudioStream" id=8]
@@ -476,6 +476,7 @@ shape = SubResource( 24 )
 disabled = true
 
 [node name="PositionLabel" type="RichTextLabel" parent="."]
+visible = false
 margin_left = -56.0
 margin_top = -44.0
 margin_right = 54.0

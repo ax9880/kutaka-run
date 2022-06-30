@@ -1,5 +1,9 @@
 extends Node2D
 
+export(PackedScene) var pride_time_level: PackedScene = null
+
+export(PackedScene) var next_scene: PackedScene
+
 onready var animation_player := $CanvasLayer/UI/ColorRect/AnimationPlayer
 
 var score = 0
@@ -8,8 +12,11 @@ var is_pride_time_active = false
 
 var pride_time_level_controller: LevelController = null
 
+
 func _ready() -> void:
 	$CanvasLayer/UI/HpBar.max_value = $Player.max_hp
+	
+	$CanvasLayer/UI/DeadMenu.hide()
 
 
 func _process(_delta) -> void:
@@ -45,6 +52,15 @@ func _on_LowerBound_body_entered(body: Node) -> void:
 
 func _on_LeftBound_body_entered(body: Node) -> void:
 	_on_body_touched_bounds(body)
+
+
+func _on_RightBound_body_entered(body: Node) -> void:
+	if body.is_in_group("player"):
+		var player = body as Player
+		
+		print("TODO: show score screen")
+		print("TODO: Navigate to level select")
+		print("TODO: Check and assign high score and level completed flag")
 
 
 func _on_body_touched_bounds(body: Node) -> void:
@@ -94,8 +110,7 @@ func initialize_pride_time() -> void:
 	$LevelController.hide()
 	$LevelController.hide_background()
 	
-	var scene = load("res://scenes/levels/PrideTimeLevelController.tscn") as PackedScene
-	pride_time_level_controller = scene.instance() as LevelController
+	pride_time_level_controller = pride_time_level.instance() as LevelController
 	
 	add_child_below_node($LevelController, pride_time_level_controller)
 	
@@ -142,5 +157,21 @@ func _on_ItemPickUpArea_letter_picked_up(index: int):
 	$CanvasLayer/UI/PrideTimeUi.on_letter_picked_up(index)
 
 
-func _on_DeadOkButton_pressed():
+func _on_BackToMainMenu_pressed():
 	get_tree().change_scene("res://scenes/story/TitleScreen.tscn")
+
+
+func _on_TryAgain_pressed():
+	if get_tree().reload_current_scene() != OK:
+			print("Failed to reload scene")
+
+
+func _on_level_finished() -> void:
+	if get_tree().change_scene_to(next_scene) != OK:
+		print("Failed to load scene!")
+		# TODO: reset current level
+	else:
+		Global.update_score(score)
+		Global.update_current_level(next_scene.resource_path)
+		
+		Global.save_configs()

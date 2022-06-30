@@ -1,0 +1,42 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://scenes/generated_resources/Theme.tres" type="Theme" id=1]
+[ext_resource path="res://scenes/story/Story.gd" type="Script" id=2]
+[ext_resource path="res://scenes/levels/bg_layer2.png" type="Texture" id=3]
+[ext_resource path="res://scenes/Level.tscn" type="PackedScene" id=4]
+
+[node name="Story" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource( 1 )
+script = ExtResource( 2 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+story_sections = [ "STORY_INTRODUCTION", "Story Part 2", "Story Part 3" ]
+next_scene = ExtResource( 4 )
+
+[node name="Background" type="Sprite" parent="."]
+texture = ExtResource( 3 )
+centered = false
+
+[node name="Panel" type="Panel" parent="."]
+margin_left = 8.0
+margin_top = 8.0
+margin_right = 312.0
+margin_bottom = 176.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label" type="Label" parent="."]
+margin_left = 24.0
+margin_top = 16.0
+margin_right = 296.0
+margin_bottom = 168.0
+theme = ExtResource( 1 )
+text = "If the exported array specifies a type which inherits from Resource, the array values can be set in the inspector by dragging and dropping multiple files from the FileSystem dock at once. When changing an exported variable's value from a script in Tool mode, the value in the inspector won't be updated automatically. To update it, call property_list_changed_notify() after setting the exported variable's value."
+autowrap = true
+__meta__ = {
+"_edit_use_anchors_": false
+}

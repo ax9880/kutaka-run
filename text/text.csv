@@ -1,3 +1,11 @@
 keys,en,es
 SCORE,Score,Puntaje
 HP,HP,HP
+START,Start,Comenzar
+STORY_INTRODUCTION,"Hello. My name is Kutaka.
+
+I am a chicken. I love X person. She is sick and I have to make lunch for her!","Hola. Mi nombre es Kutaka.
+
+Soy una gallina. Amo a X. ¡Está enferma y debo prepararle el almuerzo!"
+YOU_DIED,Oh no! Kutaka ran out of energy to keep running.,¡Oh no! A Kutaka se le agotó la energía para seguir corriendo.
+QUIT,Quit,Salir

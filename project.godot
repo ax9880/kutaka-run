@@ -75,12 +75,13 @@ _global_script_class_icons={
 [application]
 
 config/name="Touhou Pride Game Jam 4"
-run/main_scene="res://scenes/TestScene1.tscn"
+run/main_scene="res://scenes/Level.tscn"
 config/icon="res://scenes/icon.png"
 
 [autoload]
 
 Utils="*res://scenes/Utils.gd"
+Global="*res://scenes/Global.gd"
 
 [display]
 

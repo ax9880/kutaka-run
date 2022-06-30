@@ -1,0 +1,33 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://scenes/generated_resources/Theme.tres" type="Theme" id=1]
+
+[node name="Control" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource( 1 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="GridContainer" type="GridContainer" parent="."]
+margin_right = 40.0
+margin_bottom = 40.0
+
+[node name="Button" type="Button" parent="GridContainer"]
+margin_right = 131.0
+margin_bottom = 22.0
+text = "Temple grounds"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Button2" type="Button" parent="GridContainer"]
+margin_top = 26.0
+margin_right = 131.0
+margin_bottom = 48.0
+disabled = true
+text = "Temple grounds but longer"
+__meta__ = {
+"_edit_use_anchors_": false
+}
