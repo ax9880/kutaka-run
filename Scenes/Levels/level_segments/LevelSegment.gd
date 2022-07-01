@@ -6,6 +6,12 @@ onready var tilemap : TileMap = $TileMap
 
 signal on_player_entered_level_finish_area
 
+func _ready():
+	$Guide.hide()
+	
+	if $LevelFinishMarker/DetectionArea2D/CollisionShape2D.disabled:
+		$LevelFinishMarker.hide()
+
 
 # Gets the width of the scene in pixels.
 func get_scene_width() -> float:

@@ -1,6 +1,5 @@
 extends Sprite
 
-
 # Emitted when the player enters detection area
 signal on_player_entered_level_finish_area
 

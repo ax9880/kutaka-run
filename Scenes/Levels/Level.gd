@@ -19,6 +19,8 @@ func _ready() -> void:
 	$CanvasLayer/UI/HpBar.max_value = $Player.max_hp
 	
 	$CanvasLayer/UI/DeadMenu.hide()
+	
+	$LevelMusic.play()
 
 
 func _process(_delta) -> void:
@@ -32,6 +34,7 @@ func _process(_delta) -> void:
 
 func game_over() -> void:
 	$LevelController.stop()
+	$Player.target_x = $Player.position.x
 	
 	show_menu_on_death()
 
@@ -58,11 +61,13 @@ func _on_LeftBound_body_entered(body: Node) -> void:
 
 func _on_RightBound_body_entered(body: Node) -> void:
 	if body.is_in_group("player"):
-		var player = body as Player
+		$LevelMusic.stop()
 		
-		print("TODO: show score screen")
-		print("TODO: Navigate to level select")
-		print("TODO: Check and assign high score and level completed flag")
+		$Player.propagate_call("set_physics_process", [false])
+		
+		$CanvasLayer/UI/FinishMenu/FinishPanel/ScoreLabel.text = str(score)
+		
+		$CanvasLayer/UI/FinishMenu.show()
 
 
 func _on_body_touched_bounds(body: Node) -> void:
@@ -98,6 +103,9 @@ func _on_Player_picked_up_all_pride_time_letters():
 func initialize_pride_time() -> void:
 	is_pride_time_active = true
 	
+	$LevelMusic.stop()
+	$PrideTimeMusic.play()
+	
 	$LevelController.stop()
 
 	# https://www.gdquest.com/tutorial/godot/2d/scene-transition-rect/
@@ -125,6 +133,8 @@ func initialize_pride_time() -> void:
 func end_pride_time() -> void:
 	is_pride_time_active = false
 	
+	$PrideTimeMusic.stop()
+	
 	$Player.propagate_call("set_physics_process", [false])
 	
 	pride_time_level_controller.stop()
@@ -151,6 +161,8 @@ func end_pride_time() -> void:
 	
 	$CanvasLayer/UI/PrideTimeUi.restart()
 	
+	$LevelMusic.play()
+	
 	animation_player.play("fade out")
 	yield(animation_player, "animation_finished")
 
@@ -168,10 +180,21 @@ func _on_TryAgain_pressed():
 			print("Failed to reload scene")
 
 
-func _on_level_finished() -> void:
+func _on_LevelController_on_player_finished_level():
+	if $Player.is_dead():
+		return
+	
+	$LevelController.stop(2) # stop in the given number of seconds
+	
+	$Player.stop_hp_timer()
+	$Player.target_x = $PlayerPositionAfterLevelFinish.position.x
+	$Player.max_x_velocity = Utils.TILE_SIZE * $LevelController.velocity_tiles_per_second
+
+
+func _on_ContinueButton_pressed():
 	if get_tree().change_scene(next_scene) != OK:
 		print("Failed to load scene!")
-		# TODO: reset current level
+		var _error = get_tree().change_scene("res://scenes/story/TitleScreen.tscn")
 	else:
 		Global.update_score(score)
 		Global.update_current_level(next_scene)

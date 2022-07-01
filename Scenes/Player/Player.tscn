@@ -363,7 +363,7 @@ tracks/1/keys = {
 extents = Vector2( 12, 8 )
 
 [sub_resource type="RectangleShape2D" id=20]
-extents = Vector2( 12, 8 )
+extents = Vector2( 12, 6 )
 
 [sub_resource type="RectangleShape2D" id=21]
 extents = Vector2( 8, 16 )

@@ -16,7 +16,7 @@ export(float) var velocity_multiplier: float = 1
 export(int) var segments_to_load: int = 5
 
 # Level segments
-export(Array, String, FILE) var segments := []
+export(Array, String, FILE, "*.tscn") var segments := []
 
 ## Onready
 
@@ -36,7 +36,13 @@ var current_index: int = 0
 # Width of the front segment, to avoid getting its width every frame
 var front_segment_width: float = 0
 
+# Emitted when the player finishes the level, if any of the segments has an active 
+# level finish marker
+signal on_player_finished_level
+
 ## Functions
+
+
 func _ready() -> void:
 	for i in range(segments_to_load):
 		current_index = i % segments.size() # Wrap around if it goes beyond the array
@@ -49,7 +55,7 @@ func _physics_process(delta):
 	for segment in loaded_segments:
 		segment.position.x += -velocity * velocity_multiplier * delta
 	
-	var front_segment = loaded_segments.front() as Node2D
+	var front_segment = loaded_segments.front() as LevelSegment
 	
 	# If node is beyond the screen
 	if (front_segment.position.x + front_segment_width) < 0:
@@ -78,15 +84,16 @@ func resume() -> void:
 
 
 # Stops moving the level
-func stop() -> void:
+func stop(stop_time_seconds: float = 0.5) -> void:
 	$ParallaxBackground.stop()
 	
 	tween.interpolate_property(self, "velocity_multiplier",
 			velocity_multiplier, 0,
-			0.5,
+			stop_time_seconds,
 			Tween.TRANS_SINE, Tween.EASE_IN_OUT)
 		
 	tween.start()
+
 
 func show_background() -> void:
 	$ParallaxBackground.scale = Vector2.ONE
@@ -117,6 +124,8 @@ func _load_next_segment(scene_name: String) -> void:
 	add_child(level_segment)
 	
 	loaded_segments.append(level_segment)
+	
+	level_segment.connect("on_player_entered_level_finish_area", self, "on_player_finished_level")
 
 
 # Decreases the velocity of the level and then increases it again to its original value.
@@ -125,4 +134,9 @@ func lower_speed(is_player_dead: bool) -> void:
 		# Stop right away
 		stop()
 	else:
-		$AnimationPlayer.play("Decrease then increase level speed")
+		if not tween.is_active():
+			$AnimationPlayer.play("Decrease then increase level speed")
+
+
+func on_player_finished_level() -> void:
+	emit_signal("on_player_finished_level")

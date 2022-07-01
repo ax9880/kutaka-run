@@ -59,6 +59,9 @@ export(float) var terminal_velocity: float = 1000
 # Target X coordinate (for the position control system)
 export(int) var target_x: int = 100
 
+# Max X velocity when controlling the X position
+export(float) var max_x_velocity: float = 50
+
 # Controller proportional gain
 export(float) var kp: float = 1
 
@@ -225,7 +228,7 @@ func _get_controller_output(error: float, delta: float) -> float:
 
 func _control_x_position(delta: float) -> void:
 	var error = target_x - position.x
-	velocity.x = clamp(_get_controller_output(error, delta), -50, 50)
+	velocity.x = clamp(_get_controller_output(error, delta), -max_x_velocity, max_x_velocity)
 
 
 # Move and slide player.
@@ -264,6 +267,10 @@ func reduce_hp(damage: float) -> void:
 
 func is_dead() -> bool:
 	return current_hp <= 0
+
+
+func stop_hp_timer() -> void:
+	$HpTimer.stop()
 
 
 func on_obstacle_hit(damage: float) -> void:
@@ -496,6 +503,6 @@ func _on_HpTimer_timeout():
 func _on_ItemPickUpArea_picked_up_all_pride_time_letters():
 	animation_player.play_pride_time_animation()
 	
-	$HpTimer.stop()
+	stop_hp_timer()
 	
 	emit_signal("picked_up_all_pride_time_letters")

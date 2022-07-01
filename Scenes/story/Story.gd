@@ -1,8 +1,12 @@
 extends Control
 
-export(Array, String) var story_sections = []
-
 export(String, FILE, "*.tscn") var next_scene: String
+
+# Key of the entry in the localization .CSV file that has the story text
+# separated by newlines.
+export(String) var story_key := "STORY_TEXT"
+
+var story_sections := []
 
 var current_story_section: int = 0
 
@@ -12,6 +16,9 @@ var ratio: float = 4
 
 
 func _ready():
+	var story_text: String = tr(story_key)
+	story_sections = story_text.split("\n", false)
+	
 	_reset_label()
 
 
@@ -49,12 +56,11 @@ func advance_to_next_story_section() -> void:
 		_reset_label()
 
 
-func _reset_label() -> void:
+func _reset_label() -> void:	
 	$Label.percent_visible = 0
 	$Label.text = tr(story_sections[current_story_section])
 	
 	ratio = 50.0/$Label.text.length()
-	print(ratio) 
 	
 	is_text_fully_visible = false
 
@@ -62,7 +68,7 @@ func _reset_label() -> void:
 func skip_dialogue() -> void:
 	if get_tree().change_scene(next_scene) != OK:
 		print("Failed to load scene!")
-		# TODO: reset current level
+		# TODO: reset current level in configs file
 	else:
 		Global.update_current_level(next_scene)
 		Global.save_configs()

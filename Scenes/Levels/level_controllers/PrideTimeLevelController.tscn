@@ -18,7 +18,7 @@ tracks/0/keys = {
 }
 
 [node name="PrideTimeLevelController" instance=ExtResource( 1 )]
-segments = [ "res://scenes/levels/PrideTime.tscn" ]
+segments = [ "res://scenes/levels/level_segments/PrideTime.tscn" ]
 
 [node name="AnimationPlayer" parent="." index="1"]
 "anims/decrease then increase level speed" = SubResource( 1 )

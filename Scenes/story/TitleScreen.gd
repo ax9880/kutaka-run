@@ -3,8 +3,7 @@ extends Control
 const LANGUAGE_EN_INDEX: int = 0
 const LANGUAGE_ES_INDEX: int = 1
 
-export(PackedScene) var next_scene: PackedScene = null
-
+export(String, FILE, "*.tscn") var next_scene: String
 
 func _ready():
 	Global.load_configs_into_globals()
@@ -22,15 +21,16 @@ func _on_StartButton_pressed():
 	
 	var current_level: String = Global.current_level
 	
-	if current_level == null or current_level.empty():
-		error = get_tree().change_scene_to(next_scene)
+	if current_level == null or current_level.empty() or current_level == get_tree().current_scene.filename:
+		# Load default next scene, which should be the story scene
+		error = get_tree().change_scene(next_scene)
 	else:
 		error = get_tree().change_scene(current_level)
 	
 	if error != OK:
 		print("Failed to load level")
 		
-		Global.current_level = next_scene.resource_path
+		Global.update_current_level(next_scene)
 		get_tree().reload_current_scene()
 
 
