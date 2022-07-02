@@ -21,23 +21,23 @@ region = Rect2( 64, 48, 16, 16 )
 
 [sub_resource type="AtlasTexture" id=5]
 atlas = ExtResource( 2 )
-region = Rect2( 96, 48, 16, 16 )
+region = Rect2( 80, 48, 16, 16 )
 
 [sub_resource type="AtlasTexture" id=6]
 atlas = ExtResource( 2 )
-region = Rect2( 112, 48, 16, 16 )
+region = Rect2( 96, 48, 16, 16 )
 
 [sub_resource type="AtlasTexture" id=7]
 atlas = ExtResource( 2 )
-region = Rect2( 0, 64, 16, 16 )
+region = Rect2( 112, 48, 16, 16 )
 
 [sub_resource type="AtlasTexture" id=8]
 atlas = ExtResource( 2 )
-region = Rect2( 16, 64, 16, 16 )
+region = Rect2( 0, 64, 16, 16 )
 
 [sub_resource type="AtlasTexture" id=9]
 atlas = ExtResource( 2 )
-region = Rect2( 80, 48, 16, 16 )
+region = Rect2( 16, 64, 16, 16 )
 
 [sub_resource type="SpriteFrames" id=10]
 animations = [ {
@@ -46,20 +46,21 @@ animations = [ {
 "name": "default",
 "speed": 8.0
 }, {
-"frames": [ SubResource( 5 ), SubResource( 6 ), SubResource( 7 ), SubResource( 8 ) ],
-"loop": false,
-"name": "appear",
-"speed": 12.0
-}, {
-"frames": [ SubResource( 9 ) ],
+"frames": [ SubResource( 5 ) ],
 "loop": false,
 "name": "pick up",
 "speed": 5.0
+}, {
+"frames": [ SubResource( 6 ), SubResource( 7 ), SubResource( 8 ), SubResource( 9 ) ],
+"loop": false,
+"name": "appear",
+"speed": 12.0
 } ]
 
 [node name="Worm" instance=ExtResource( 1 )]
+score = 20
 can_transform = false
 
-[node name="AnimatedSprite" parent="." index="1"]
+[node name="AnimatedSprite" parent="." index="0"]
 frames = SubResource( 10 )
-frame = 1
+frame = 3
