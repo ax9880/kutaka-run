@@ -68,7 +68,7 @@ func _on_RightBound_body_entered(body: Node) -> void:
 		
 		$Player.propagate_call("set_physics_process", [false])
 		
-		$CanvasLayer/UI/FinishMenu/FinishPanel/ScoreLabel.text = str(score)
+		$CanvasLayer/UI/FinishMenu/FinishPanel/ScoreLabel.text = "%s: %d" % [tr("SCORE"), score]
 		
 		$CanvasLayer/UI/FinishMenu.show()
 
