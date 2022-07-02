@@ -2,10 +2,91 @@ keys,en,es
 SCORE,Score,Puntaje
 HP,HP,HP
 START,Start,Comenzar
-STORY_INTRODUCTION,"Hello. My name is Kutaka.
+STORY_TEXT,"In the strange, mysterious land known as Gensokyo...
 
-I am a chicken. I love X person. She is sick and I have to make lunch for her!","Hola. Mi nombre es Kutaka.
+There was a very worried chicken pacing around a particular spot by the Sanzu river. She was looking for her dearest friend whom she hadn't seen in several days.
 
-Soy una gallina. Amo a X. ¡Está enferma y debo prepararle el almuerzo!"
+She had something Very Important to tell her, and the place was completely deserted. Kutaka, the chicken goddess, decided to go look for her friend at her house.
+
+Kutaka knocked on the wooden door. ""Urumi, are you there?"" she asked. No one answered, but she noticed that the door was open. She knocked again, and this time she heard a strained, broken voice. ""Is that you, Kutaka? Come in...""
+
+The strangeness of the voice intrigued her, so she let herself into Urumi's house. Then, she walked towards the living room. It was empty, so she went to the kitchen instead. It was around lunch time, so it made sense Urumi would be there.
+
+But the kitchen was empty as well. ""...In my bedroom!"" the strange voice said. Kutaka then headed to Urumi's bedroom.
+
+There, she saw Urumi lying on her bed. She looked pale and unkempt. ""Hi, Kutaka. Sorry I couldn't open the door for you. I'm a little-"", she started saying with her strange, coarse voice, but a cough interrupted her.
+
+Her poor friend was really sick! Kutaka ran to her side and caressed her forehead. ""Oh my, Urumi! You're really warm!"" She suddenly felt sad that she hadn't come to visit her earlier. 
+
+""Yeah, I'm not sure what's happening to me, but I'm sure I'm gonna be fine! Don't worry"", said Urumi softly, grasping Kutaka's hand. She truly appreciated Kutaka's concern. Urumi then saw Kutaka flash a lovely smile.
+
+""I think I can do something to help!"" Kutaka exclaimed. ""May I?"" she asked, lightly touching Urumi's neck. Urumi gave her a very confused look. ""Do you have a sore throat?"" Kutaka asked. Urumi nodded, and then understanding dawned on her. ""Y-yeah! Of course you may!""
+
+Kutaka pressed her fingers lightly over Urumi's neck and closed her eyes. A few moments passed and she opened them. ""How are you feeling now?"" she asked Urumi.
+
+The woman cleared up her throat and beamed ""Oh! That actually worked!"" she said, her voice no longer cracking. ""Thank you so much, Kutaka! What a relief!"" she said. ""A sore throat is the most bothersome thing"".
+
+The chicken goddess was very proud of herself. She touched Urumi's forehead again, and found that she was still really warm. ""Are... are you okay, though, Urumi?""
+
+Urumi shifted under her blankets. ""I'm still feeling tired for some reason, but really, not having a sore throat is a blessing,"" she smiled. ""Thank you"". 
+
+Kutaka looked at her friend's grateful, beautiful smile. Even if she was bed-ridden, Urumi still looked very pretty to her.
+
+Oh, right. The Very Important thing Kutaka had to tell her would need to be postponed. Kutaka felt a wave of frustration and sadness.
+
+She had been planning to ask Urumi out for a date. The timing couldn't be worse!
+
+Kutaka had to help Urumi recover soon, so she could see her back at her fishery and get that date with her.
+
+Gluuurgh... her stomach suddenly protested. She had forgotten it was lunch time, and she needed to eat something soon. It was then that an idea popped into her head: she'd help Urumi's recovery with a really good meal.
+
+Something light... Maybe some kind of soup? Definitely NOT chicken soup!
+
+She'd have to go out and gather the best ingredients she knew to make a nutritious meal for Urumi!
+
+Help Kutaka collect all the ingredients. Take care not to let her run into any obstacle! Press the spacebar (or left click with your mouse) to jump and press the down arrow (or right click with your mouse) to duck and slide. The more ingredients you're able to collect, the higher your score will be.",
 YOU_DIED,Oh no! Kutaka ran out of energy to keep running.,¡Oh no! A Kutaka se le agotó la energía para seguir corriendo.
 QUIT,Quit,Salir
+TRY_AGAIN,Try again,Intentar de nuevo
+MAIN_MENU,Main menu,Menú principal
+LEVEL_FINISHED,Level complete!,¡Nivel completado!
+CONTINUE,Continue,Continuar
+STORY_ENDING,"Kutaka brought all the ingredients to Urumi's house. She figured that bringing her fresh, raw food to Urumi was the best option.
+
+Urumi thought it was a very sweet gesture, but... upon inspecting the generous banquet closely, there were some rather... odd ingredients she wasn't sure she found that appetizing...
+
+Instead of rejecting Kutaka's strange choice of food, she gently told her there were some leftovers left by Komachi, who had visited earlier, and she'd rather eat those.
+
+Noticing that Kutaka wasn't as cheerful as before, Urumi asked her if anything was wrong.
+
+Kutaka confessed that she had hoped Urumi would eat her food and take a liking to her.
+
+Urumi said she already liked Kutaka well enough and appreciated the gesture.
+
+She also asked to have a bit of what Kutaka had brought, to show her that she really appreciated all the effort she put into gathering the ingredients. The veggies, at least, weren't that bad! She even ate some of the bugs in the plate.
+
+Kutaka told her she wanted Urumi to like her romantically.
+
+Urumi was so surprised at this, she almost spat out her food.
+
+Kutaka asked if she liked-liked her.
+
+Urumi admitted she hadn't thought about Kutaka that way, but she did find her very cute, and she was willing to go on a date with her.
+
+[...]
+
+Urumi recovered soon after Kutaka's visit. She was back at her fishery and caught many, many fish.
+
+Kutaka didn't wait too long to remind Urumi of the date, and they went to the human village's pub, disguised as humans.
+
+They also visited the misty lake, which had a completely different vibe than the Sanzu river.
+
+They enjoyed their time together and agreed to meet for a second date.
+
+The end.",
+HIGH_SCORE,Hi-score,Mejor puntaje
+CREDITS,"Music: WarxTron
+Story and concept: Hyn, illusorybread
+Art and programming: illusorybread","Música: WarxTron
+Historia y concepto: Hyn, illusorybread
+Arte y programación: illusorybread"
