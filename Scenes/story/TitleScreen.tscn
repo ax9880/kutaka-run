@@ -75,7 +75,6 @@ position = Vector2( 160, 88 )
 texture = ExtResource( 4 )
 
 [node name="HiScore" type="Label" parent="."]
-visible = false
 margin_left = 160.0
 margin_top = 88.0
 margin_right = 344.0

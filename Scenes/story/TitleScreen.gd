@@ -8,7 +8,7 @@ export(String, FILE, "*.tscn") var next_scene: String
 func _ready():
 	Global.load_configs_into_globals()
 	
-	$HiScore.text = "%s: %d" % ["HIGH_SCORE", Global.high_score]
+	_update_labels()
 	
 	var locale = TranslationServer.get_locale()
 	
@@ -16,6 +16,10 @@ func _ready():
 		$LanguageOptionButton.select(LANGUAGE_EN_INDEX)
 	elif locale == "es":
 		$LanguageOptionButton.select(LANGUAGE_ES_INDEX)
+
+
+func _update_labels() -> void:
+	$HiScore.text = "%s: %d" % [tr("HIGH_SCORE"), Global.high_score]
 
 
 func _on_StartButton_pressed():
@@ -46,3 +50,5 @@ func _on_LanguageOptionButton_item_selected(index: int) -> void:
 			TranslationServer.set_locale("en")
 		LANGUAGE_ES_INDEX:
 			TranslationServer.set_locale("es")
+	
+	_update_labels()

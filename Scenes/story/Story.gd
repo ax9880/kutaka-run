@@ -73,6 +73,9 @@ func skip_dialogue() -> void:
 		# TODO: reset current level in configs file
 	else:
 		Global.update_current_level(next_scene)
+		Global.update_high_score(Global.current_player_score)
+		Global.reset_current_player_score()
+		
 		Global.save_configs()
 
 
@@ -85,6 +88,6 @@ func _on_Timer_timeout():
 	$Tween.start()
 
 
-func _on_Tween_tween_completed(object, key):
+func _on_Tween_tween_completed(_object, _key):
 	$AudioStreamPlayer.stop()
 	$AudioStreamPlayer.volume_db = 0
