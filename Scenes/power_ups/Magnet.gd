@@ -53,8 +53,6 @@ func start_effect(_item_pick_up_area: ItemPickUpArea) -> void:
 func stop() -> void:
 	active = false
 	
-	print("Stop magnet!: " + power_up_type)
-	
 	.stop()
 
 
