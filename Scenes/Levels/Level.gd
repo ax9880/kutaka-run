@@ -20,6 +20,7 @@ func _ready() -> void:
 	
 	$CanvasLayer/UI/DeadMenu.hide()
 	
+	$LevelMusic.volume_db = 0
 	$LevelMusic.play()
 
 
@@ -40,6 +41,8 @@ func game_over() -> void:
 
 
 func show_menu_on_death() -> void:
+	$AnimationPlayer.play("fade out music")
+	
 	yield(get_tree().create_timer(1), "timeout")
 	
 	$CanvasLayer/UI/DeadMenu/DeadPanel/ScoreLabel.text = "%s: %d" % [tr("SCORE"), score]
@@ -61,7 +64,7 @@ func _on_LeftBound_body_entered(body: Node) -> void:
 
 func _on_RightBound_body_entered(body: Node) -> void:
 	if body.is_in_group("player"):
-		$LevelMusic.stop()
+		$AnimationPlayer.play("fade out music")
 		
 		$Player.propagate_call("set_physics_process", [false])
 		

@@ -1,0 +1,385 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://scenes/power_ups/Magnet.tscn" type="PackedScene" id=1]
+[ext_resource path="res://scenes/items/Corn.tscn" type="PackedScene" id=2]
+[ext_resource path="res://scenes/items/Strawberry.tscn" type="PackedScene" id=3]
+[ext_resource path="res://scenes/levels/level_segments/LevelSegment.tscn" type="PackedScene" id=4]
+
+[node name="PrideTimeC" instance=ExtResource( 4 )]
+
+[node name="TileMap" parent="." index="1"]
+tile_data = PoolIntArray( -65525, 104, 0, -65524, 104, 0, 65537, 104, 0, 65538, 104, 0, 65539, 104, 0, 65540, 104, 0, 65541, 104, 0, 65548, 104, 0, 65549, 104, 2, 65550, 104, 2, 65551, 104, 2, 65552, 104, 3, 131072, 3, 0, 131073, 104, 131073, 131074, 104, 131074, 131075, 104, 131074, 131076, 104, 131074, 131077, 104, 131075, 131078, 4, 0, 131079, 4, 0, 131080, 4, 0, 131081, 5, 0, 131084, 104, 131073, 131085, 104, 131074, 131086, 104, 131074, 131087, 104, 131074, 131088, 104, 131075, 196626, 104, 65536, 262144, 6, 0, 262145, 7, 0, 262146, 7, 0, 262147, 7, 0, 262148, 7, 0, 262149, 7, 0, 262150, 7, 0, 262151, 7, 0, 262154, 104, 1, 262155, 104, 3, 327690, 104, 65537, 327691, 104, 65539, 327693, 104, 196609, 327694, 104, 196610, 327695, 104, 196611, 393226, 104, 65537, 393227, 104, 65539, 393233, 104, 196609, 393234, 104, 196610, 393235, 104, 196611, 458752, 104, 196609, 458753, 104, 196610, 458754, 104, 196610, 458755, 104, 196610, 458756, 104, 196611, 458762, 104, 65537, 458763, 104, 65539, 524298, 104, 0, 524299, 104, 0, 524301, 104, 0, 524302, 104, 0, 524303, 104, 0, 524304, 104, 0, 589824, 106, 1, 589825, 106, 2, 589826, 106, 2, 589827, 106, 2, 589828, 106, 2, 589829, 106, 2, 589830, 106, 2, 589831, 106, 2, 589832, 106, 2, 589833, 106, 2, 589834, 106, 2, 589835, 106, 2, 589836, 106, 2, 589837, 106, 2, 589838, 106, 2, 589839, 106, 2, 589840, 106, 2, 589841, 106, 2, 589842, 106, 2, 589843, 106, 2, 589844, 106, 2, 589845, 106, 2, 589846, 106, 2, 589847, 106, 2, 589848, 106, 2, 589849, 106, 2, 589850, 106, 2, 589851, 106, 2, 589852, 106, 2, 589853, 106, 2, 589854, 106, 2, 589855, 106, 2, 589856, 106, 2, 589857, 106, 2, 589858, 106, 2, 589859, 106, 2, 589860, 106, 2, 589861, 106, 2, 589862, 106, 2, 589863, 106, 2, 589864, 106, 2, 589865, 106, 2, 589866, 106, 2, 589867, 106, 2, 589868, 106, 2, 589869, 106, 2, 589870, 106, 2, 589871, 106, 2, 589872, 106, 2, 589873, 106, 2, 589874, 106, 2, 589875, 106, 2, 589876, 106, 2, 589877, 106, 2, 589878, 106, 2, 589879, 106, 2, 589880, 106, 2, 589881, 106, 2, 589882, 106, 2, 589883, 106, 2, 589884, 106, 3, 589894, 106, 1, 589895, 106, 2, 589896, 106, 2, 589897, 106, 2, 589898, 106, 2, 589899, 106, 2, 589900, 106, 2, 589901, 106, 2, 589902, 106, 2, 589903, 106, 2, 589904, 106, 2, 589905, 106, 2, 589906, 106, 2, 589907, 106, 2, 589908, 106, 2, 589909, 106, 2, 589910, 106, 2, 589911, 106, 2, 589912, 106, 3, 851976, 104, 0, 851990, 104, 1, 851991, 104, 2, 851992, 104, 2, 851993, 104, 3, 917511, 104, 0, 917512, 104, 0, 917526, 104, 65537, 917527, 104, 65538, 917528, 104, 65538, 917529, 104, 65539, 983048, 104, 0, 983058, 104, 196609, 983059, 104, 196610, 983060, 104, 196611, 983062, 104, 65537, 983063, 104, 65538, 983064, 104, 65538, 983065, 104, 65539, 1048588, 104, 196609, 1048589, 104, 196610, 1048590, 104, 196611, 1048598, 104, 65537, 1048599, 104, 65538, 1048600, 104, 65538, 1048601, 104, 65539, 1114127, 104, 196609, 1114128, 104, 196610, 1114129, 104, 196611, 1114134, 104, 65537, 1114135, 104, 65538, 1114136, 104, 65538, 1114137, 104, 65539, 1179670, 104, 65537, 1179671, 104, 65538, 1179672, 104, 65538, 1179673, 104, 65539, 1245184, 104, 196609, 1245185, 104, 196610, 1245186, 104, 196610, 1245187, 104, 196610, 1245188, 104, 196610, 1245189, 104, 196610, 1245190, 104, 196610, 1245191, 104, 196610, 1245192, 104, 196610, 1245193, 104, 196611, 1245206, 104, 131073, 1245207, 104, 131074, 1245208, 104, 131074, 1245209, 104, 131075 )
+
+[node name="Strawberry" parent="." index="3" instance=ExtResource( 3 )]
+position = Vector2( 192, 64 )
+
+[node name="Strawberry2" parent="." index="4" instance=ExtResource( 3 )]
+position = Vector2( 192, 96 )
+
+[node name="Strawberry3" parent="." index="5" instance=ExtResource( 3 )]
+position = Vector2( 192, 128 )
+
+[node name="Strawberry4" parent="." index="6" instance=ExtResource( 3 )]
+position = Vector2( 224, 48 )
+
+[node name="Strawberry5" parent="." index="7" instance=ExtResource( 3 )]
+position = Vector2( 224, 80 )
+
+[node name="Strawberry6" parent="." index="8" instance=ExtResource( 3 )]
+position = Vector2( 224, 112 )
+
+[node name="Strawberry7" parent="." index="9" instance=ExtResource( 3 )]
+position = Vector2( 256, 64 )
+
+[node name="Strawberry8" parent="." index="10" instance=ExtResource( 3 )]
+position = Vector2( 256, 96 )
+
+[node name="Strawberry9" parent="." index="11" instance=ExtResource( 3 )]
+position = Vector2( 256, 128 )
+
+[node name="Strawberry10" parent="." index="12" instance=ExtResource( 3 )]
+position = Vector2( 432, 64 )
+
+[node name="Strawberry11" parent="." index="13" instance=ExtResource( 3 )]
+position = Vector2( 432, 96 )
+
+[node name="Strawberry12" parent="." index="14" instance=ExtResource( 3 )]
+position = Vector2( 432, 128 )
+
+[node name="Strawberry13" parent="." index="15" instance=ExtResource( 3 )]
+position = Vector2( 464, 48 )
+
+[node name="Strawberry14" parent="." index="16" instance=ExtResource( 3 )]
+position = Vector2( 464, 80 )
+
+[node name="Strawberry15" parent="." index="17" instance=ExtResource( 3 )]
+position = Vector2( 464, 112 )
+
+[node name="Strawberry16" parent="." index="18" instance=ExtResource( 3 )]
+position = Vector2( 496, 64 )
+
+[node name="Strawberry17" parent="." index="19" instance=ExtResource( 3 )]
+position = Vector2( 496, 96 )
+
+[node name="Strawberry18" parent="." index="20" instance=ExtResource( 3 )]
+position = Vector2( 496, 128 )
+
+[node name="Strawberry19" parent="." index="21" instance=ExtResource( 3 )]
+position = Vector2( 648, 64 )
+
+[node name="Strawberry20" parent="." index="22" instance=ExtResource( 3 )]
+position = Vector2( 648, 96 )
+
+[node name="Strawberry21" parent="." index="23" instance=ExtResource( 3 )]
+position = Vector2( 648, 128 )
+
+[node name="Strawberry22" parent="." index="24" instance=ExtResource( 3 )]
+position = Vector2( 680, 48 )
+
+[node name="Strawberry23" parent="." index="25" instance=ExtResource( 3 )]
+position = Vector2( 680, 80 )
+
+[node name="Strawberry24" parent="." index="26" instance=ExtResource( 3 )]
+position = Vector2( 680, 112 )
+
+[node name="Strawberry25" parent="." index="27" instance=ExtResource( 3 )]
+position = Vector2( 712, 64 )
+
+[node name="Strawberry26" parent="." index="28" instance=ExtResource( 3 )]
+position = Vector2( 712, 96 )
+
+[node name="Strawberry27" parent="." index="29" instance=ExtResource( 3 )]
+position = Vector2( 712, 128 )
+
+[node name="Strawberry28" parent="." index="30" instance=ExtResource( 3 )]
+position = Vector2( 1448, 64 )
+
+[node name="Strawberry37" parent="." index="31" instance=ExtResource( 3 )]
+position = Vector2( 1488, 96 )
+
+[node name="Strawberry38" parent="." index="32" instance=ExtResource( 3 )]
+position = Vector2( 1528, 128 )
+
+[node name="Strawberry29" parent="." index="33" instance=ExtResource( 3 )]
+position = Vector2( 1416, 96 )
+
+[node name="Strawberry30" parent="." index="34" instance=ExtResource( 3 )]
+position = Vector2( 1384, 128 )
+
+[node name="Strawberry31" parent="." index="35" instance=ExtResource( 3 )]
+position = Vector2( 1640, 64 )
+
+[node name="Strawberry39" parent="." index="36" instance=ExtResource( 3 )]
+position = Vector2( 1680, 96 )
+
+[node name="Strawberry40" parent="." index="37" instance=ExtResource( 3 )]
+position = Vector2( 1720, 128 )
+
+[node name="Strawberry32" parent="." index="38" instance=ExtResource( 3 )]
+position = Vector2( 1608, 96 )
+
+[node name="Strawberry33" parent="." index="39" instance=ExtResource( 3 )]
+position = Vector2( 1576, 128 )
+
+[node name="Strawberry34" parent="." index="40" instance=ExtResource( 3 )]
+position = Vector2( 1832, 64 )
+
+[node name="Strawberry41" parent="." index="41" instance=ExtResource( 3 )]
+position = Vector2( 1872, 96 )
+
+[node name="Strawberry42" parent="." index="42" instance=ExtResource( 3 )]
+position = Vector2( 1912, 128 )
+
+[node name="Strawberry35" parent="." index="43" instance=ExtResource( 3 )]
+position = Vector2( 1800, 96 )
+
+[node name="Strawberry36" parent="." index="44" instance=ExtResource( 3 )]
+position = Vector2( 1768, 128 )
+
+[node name="Magnet" parent="." index="45" instance=ExtResource( 1 )]
+position = Vector2( 576, 104 )
+
+[node name="Corn" parent="." index="46" instance=ExtResource( 2 )]
+position = Vector2( 784, 96 )
+
+[node name="Corn2" parent="." index="47" instance=ExtResource( 2 )]
+position = Vector2( 800, 96 )
+
+[node name="Corn3" parent="." index="48" instance=ExtResource( 2 )]
+position = Vector2( 816, 96 )
+
+[node name="Corn4" parent="." index="49" instance=ExtResource( 2 )]
+position = Vector2( 832, 96 )
+
+[node name="Corn5" parent="." index="50" instance=ExtResource( 2 )]
+position = Vector2( 848, 96 )
+
+[node name="Corn6" parent="." index="51" instance=ExtResource( 2 )]
+position = Vector2( 864, 96 )
+
+[node name="Corn7" parent="." index="52" instance=ExtResource( 2 )]
+position = Vector2( 880, 96 )
+
+[node name="Corn8" parent="." index="53" instance=ExtResource( 2 )]
+position = Vector2( 896, 96 )
+
+[node name="Corn9" parent="." index="54" instance=ExtResource( 2 )]
+position = Vector2( 912, 96 )
+
+[node name="Corn10" parent="." index="55" instance=ExtResource( 2 )]
+position = Vector2( 792, 112 )
+
+[node name="Corn11" parent="." index="56" instance=ExtResource( 2 )]
+position = Vector2( 808, 112 )
+
+[node name="Corn12" parent="." index="57" instance=ExtResource( 2 )]
+position = Vector2( 824, 112 )
+
+[node name="Corn13" parent="." index="58" instance=ExtResource( 2 )]
+position = Vector2( 840, 112 )
+
+[node name="Corn14" parent="." index="59" instance=ExtResource( 2 )]
+position = Vector2( 856, 112 )
+
+[node name="Corn15" parent="." index="60" instance=ExtResource( 2 )]
+position = Vector2( 872, 112 )
+
+[node name="Corn16" parent="." index="61" instance=ExtResource( 2 )]
+position = Vector2( 888, 112 )
+
+[node name="Corn17" parent="." index="62" instance=ExtResource( 2 )]
+position = Vector2( 904, 112 )
+
+[node name="Corn18" parent="." index="63" instance=ExtResource( 2 )]
+position = Vector2( 920, 112 )
+
+[node name="Corn19" parent="." index="64" instance=ExtResource( 2 )]
+position = Vector2( 784, 128 )
+
+[node name="Corn20" parent="." index="65" instance=ExtResource( 2 )]
+position = Vector2( 800, 128 )
+
+[node name="Corn21" parent="." index="66" instance=ExtResource( 2 )]
+position = Vector2( 816, 128 )
+
+[node name="Corn22" parent="." index="67" instance=ExtResource( 2 )]
+position = Vector2( 832, 128 )
+
+[node name="Corn23" parent="." index="68" instance=ExtResource( 2 )]
+position = Vector2( 848, 128 )
+
+[node name="Corn24" parent="." index="69" instance=ExtResource( 2 )]
+position = Vector2( 864, 128 )
+
+[node name="Corn25" parent="." index="70" instance=ExtResource( 2 )]
+position = Vector2( 880, 128 )
+
+[node name="Corn26" parent="." index="71" instance=ExtResource( 2 )]
+position = Vector2( 896, 128 )
+
+[node name="Corn27" parent="." index="72" instance=ExtResource( 2 )]
+position = Vector2( 912, 128 )
+
+[node name="Corn28" parent="." index="73" instance=ExtResource( 2 )]
+position = Vector2( 968, 64 )
+
+[node name="Corn29" parent="." index="74" instance=ExtResource( 2 )]
+position = Vector2( 984, 64 )
+
+[node name="Corn30" parent="." index="75" instance=ExtResource( 2 )]
+position = Vector2( 1000, 64 )
+
+[node name="Corn31" parent="." index="76" instance=ExtResource( 2 )]
+position = Vector2( 1016, 64 )
+
+[node name="Corn32" parent="." index="77" instance=ExtResource( 2 )]
+position = Vector2( 1032, 64 )
+
+[node name="Corn33" parent="." index="78" instance=ExtResource( 2 )]
+position = Vector2( 1048, 64 )
+
+[node name="Corn34" parent="." index="79" instance=ExtResource( 2 )]
+position = Vector2( 1064, 64 )
+
+[node name="Corn35" parent="." index="80" instance=ExtResource( 2 )]
+position = Vector2( 1080, 64 )
+
+[node name="Corn36" parent="." index="81" instance=ExtResource( 2 )]
+position = Vector2( 1096, 64 )
+
+[node name="Corn37" parent="." index="82" instance=ExtResource( 2 )]
+position = Vector2( 976, 80 )
+
+[node name="Corn38" parent="." index="83" instance=ExtResource( 2 )]
+position = Vector2( 992, 80 )
+
+[node name="Corn39" parent="." index="84" instance=ExtResource( 2 )]
+position = Vector2( 1008, 80 )
+
+[node name="Corn40" parent="." index="85" instance=ExtResource( 2 )]
+position = Vector2( 1024, 80 )
+
+[node name="Corn41" parent="." index="86" instance=ExtResource( 2 )]
+position = Vector2( 1040, 80 )
+
+[node name="Corn42" parent="." index="87" instance=ExtResource( 2 )]
+position = Vector2( 1056, 80 )
+
+[node name="Corn43" parent="." index="88" instance=ExtResource( 2 )]
+position = Vector2( 1072, 80 )
+
+[node name="Corn44" parent="." index="89" instance=ExtResource( 2 )]
+position = Vector2( 1088, 80 )
+
+[node name="Corn45" parent="." index="90" instance=ExtResource( 2 )]
+position = Vector2( 1104, 80 )
+
+[node name="Corn46" parent="." index="91" instance=ExtResource( 2 )]
+position = Vector2( 968, 96 )
+
+[node name="Corn47" parent="." index="92" instance=ExtResource( 2 )]
+position = Vector2( 984, 96 )
+
+[node name="Corn48" parent="." index="93" instance=ExtResource( 2 )]
+position = Vector2( 1000, 96 )
+
+[node name="Corn49" parent="." index="94" instance=ExtResource( 2 )]
+position = Vector2( 1016, 96 )
+
+[node name="Corn50" parent="." index="95" instance=ExtResource( 2 )]
+position = Vector2( 1032, 96 )
+
+[node name="Corn51" parent="." index="96" instance=ExtResource( 2 )]
+position = Vector2( 1048, 96 )
+
+[node name="Corn52" parent="." index="97" instance=ExtResource( 2 )]
+position = Vector2( 1064, 96 )
+
+[node name="Corn53" parent="." index="98" instance=ExtResource( 2 )]
+position = Vector2( 1080, 96 )
+
+[node name="Corn54" parent="." index="99" instance=ExtResource( 2 )]
+position = Vector2( 1096, 96 )
+
+[node name="Corn55" parent="." index="100" instance=ExtResource( 2 )]
+position = Vector2( 1152, 96 )
+
+[node name="Corn56" parent="." index="101" instance=ExtResource( 2 )]
+position = Vector2( 1168, 96 )
+
+[node name="Corn57" parent="." index="102" instance=ExtResource( 2 )]
+position = Vector2( 1184, 96 )
+
+[node name="Corn58" parent="." index="103" instance=ExtResource( 2 )]
+position = Vector2( 1200, 96 )
+
+[node name="Corn59" parent="." index="104" instance=ExtResource( 2 )]
+position = Vector2( 1216, 96 )
+
+[node name="Corn60" parent="." index="105" instance=ExtResource( 2 )]
+position = Vector2( 1232, 96 )
+
+[node name="Corn61" parent="." index="106" instance=ExtResource( 2 )]
+position = Vector2( 1248, 96 )
+
+[node name="Corn62" parent="." index="107" instance=ExtResource( 2 )]
+position = Vector2( 1264, 96 )
+
+[node name="Corn63" parent="." index="108" instance=ExtResource( 2 )]
+position = Vector2( 1280, 96 )
+
+[node name="Corn64" parent="." index="109" instance=ExtResource( 2 )]
+position = Vector2( 1160, 112 )
+
+[node name="Corn65" parent="." index="110" instance=ExtResource( 2 )]
+position = Vector2( 1176, 112 )
+
+[node name="Corn66" parent="." index="111" instance=ExtResource( 2 )]
+position = Vector2( 1192, 112 )
+
+[node name="Corn67" parent="." index="112" instance=ExtResource( 2 )]
+position = Vector2( 1208, 112 )
+
+[node name="Corn68" parent="." index="113" instance=ExtResource( 2 )]
+position = Vector2( 1224, 112 )
+
+[node name="Corn69" parent="." index="114" instance=ExtResource( 2 )]
+position = Vector2( 1240, 112 )
+
+[node name="Corn70" parent="." index="115" instance=ExtResource( 2 )]
+position = Vector2( 1256, 112 )
+
+[node name="Corn71" parent="." index="116" instance=ExtResource( 2 )]
+position = Vector2( 1272, 112 )
+
+[node name="Corn72" parent="." index="117" instance=ExtResource( 2 )]
+position = Vector2( 1288, 112 )
+
+[node name="Corn73" parent="." index="118" instance=ExtResource( 2 )]
+position = Vector2( 1152, 128 )
+
+[node name="Corn74" parent="." index="119" instance=ExtResource( 2 )]
+position = Vector2( 1168, 128 )
+
+[node name="Corn75" parent="." index="120" instance=ExtResource( 2 )]
+position = Vector2( 1184, 128 )
+
+[node name="Corn76" parent="." index="121" instance=ExtResource( 2 )]
+position = Vector2( 1200, 128 )
+
+[node name="Corn77" parent="." index="122" instance=ExtResource( 2 )]
+position = Vector2( 1216, 128 )
+
+[node name="Corn78" parent="." index="123" instance=ExtResource( 2 )]
+position = Vector2( 1232, 128 )
+
+[node name="Corn79" parent="." index="124" instance=ExtResource( 2 )]
+position = Vector2( 1248, 128 )
+
+[node name="Corn80" parent="." index="125" instance=ExtResource( 2 )]
+position = Vector2( 1264, 128 )
+
+[node name="Corn81" parent="." index="126" instance=ExtResource( 2 )]
+position = Vector2( 1280, 128 )
+
+[editable path="LevelFinishMarker"]

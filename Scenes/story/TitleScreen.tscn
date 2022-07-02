@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=2]
+[gd_scene load_steps=5 format=2]
 
 [ext_resource path="res://scenes/generated_resources/Theme.tres" type="Theme" id=1]
 [ext_resource path="res://scenes/story/TitleScreen.gd" type="Script" id=2]
+[ext_resource path="res://sounds/music/Kutaka_Main_Screen.mp3" type="AudioStream" id=3]
+[ext_resource path="res://scenes/story/logo.png" type="Texture" id=4]
 
 [node name="Control" type="Control"]
 anchor_right = 1.0
@@ -13,30 +15,29 @@ __meta__ = {
 }
 next_scene = "res://scenes/story/Story.tscn"
 
-[node name="TitleLabel" type="RichTextLabel" parent="."]
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-margin_left = -32.0
-margin_top = -8.0
-margin_right = 32.0
-margin_bottom = 8.0
-text = "KUTAKA RUN"
-scroll_active = false
+[node name="ColorRect" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0.407843, 0.176471, 0.172549, 1 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
+
+[node name="Sprite" type="Sprite" parent="."]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 3 )
+autoplay = true
 
 [node name="StartButton" type="Button" parent="."]
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-margin_left = -36.0
-margin_top = -71.0
-margin_right = 36.0
-margin_bottom = -49.0
+margin_left = 56.0
+margin_top = -68.0
+margin_right = 128.0
+margin_bottom = -46.0
 text = "START"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -47,10 +48,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-margin_left = -36.0
-margin_top = -38.0
-margin_right = 36.0
-margin_bottom = -16.0
+margin_left = 56.0
+margin_top = -35.0
+margin_right = 128.0
+margin_bottom = -13.0
 text = "QUIT"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -65,6 +66,32 @@ text = "English"
 align = 1
 items = [ "English", null, false, 0, false, "Español", null, false, 0, false ]
 selected = 0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Logo" type="Sprite" parent="."]
+position = Vector2( 160, 88 )
+texture = ExtResource( 4 )
+
+[node name="HiScore" type="Label" parent="."]
+visible = false
+margin_left = 160.0
+margin_top = 88.0
+margin_right = 344.0
+margin_bottom = 104.0
+text = "HIGH_SCORE: 0"
+align = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Credits" type="Label" parent="."]
+margin_left = 8.0
+margin_top = 120.0
+margin_right = 184.0
+margin_bottom = 174.0
+text = "CREDITS"
 __meta__ = {
 "_edit_use_anchors_": false
 }

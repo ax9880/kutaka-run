@@ -30,8 +30,8 @@ var is_picked_up := false
 
 
 func _ready() -> void:
-	if not can_transform:
-		monitorable = false
+	#if not can_transform:
+	#	monitorable = false
 	
 	play_appear_animation()
 

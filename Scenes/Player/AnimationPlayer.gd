@@ -78,6 +78,10 @@ func play_pride_time_animation() -> void:
 	play("pride time")
 
 
+func play_hit_sound() -> void:
+	$HitSound.play()
+
+
 func on_jump_start_animation_finished() -> void:
 	play("jumping")
 

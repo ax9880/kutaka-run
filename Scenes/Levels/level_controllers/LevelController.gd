@@ -74,6 +74,7 @@ func _physics_process(delta):
 
 func resume() -> void:
 	$ParallaxBackground.resume()
+	Utils.enable_object($ItemActivationArea2D/CollisionShape2D)
 	
 	tween.interpolate_property(self, "velocity_multiplier",
 			velocity_multiplier, 1,
@@ -93,6 +94,8 @@ func stop(stop_time_seconds: float = 0.5) -> void:
 			Tween.TRANS_SINE, Tween.EASE_IN_OUT)
 		
 	tween.start()
+	
+	Utils.disable_object($ItemActivationArea2D/CollisionShape2D)
 
 
 func show_background() -> void:
@@ -140,3 +143,14 @@ func lower_speed(is_player_dead: bool) -> void:
 
 func on_player_finished_level() -> void:
 	emit_signal("on_player_finished_level")
+
+
+func _on_ItemActivationArea2D_area_entered(area: Area2D):
+	if not area.is_in_group("player"):
+		area.set_deferred("monitoring", true)
+		area.set_deferred("monitorable", true)
+
+
+func _on_ItemActivationArea2D_area_exited(area: Area2D):
+	if not area.is_in_group("player"):
+		area.set_deferred("monitoring", false)

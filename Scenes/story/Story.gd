@@ -16,6 +16,8 @@ var ratio: float = 4
 
 
 func _ready():
+	$Timer.start($AudioStreamPlayer.stream.get_length() * 2)
+	
 	var story_text: String = tr(story_key)
 	story_sections = story_text.split("\n", false)
 	
@@ -72,3 +74,17 @@ func skip_dialogue() -> void:
 	else:
 		Global.update_current_level(next_scene)
 		Global.save_configs()
+
+
+func _on_Timer_timeout():
+	$Tween.interpolate_property($AudioStreamPlayer, "volume_db",
+			0, -80,
+			5,
+			Tween.TRANS_SINE, Tween.EASE_IN_OUT)
+	
+	$Tween.start()
+
+
+func _on_Tween_tween_completed(object, key):
+	$AudioStreamPlayer.stop()
+	$AudioStreamPlayer.volume_db = 0

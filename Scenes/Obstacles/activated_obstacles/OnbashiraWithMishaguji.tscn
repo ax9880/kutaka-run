@@ -48,3 +48,10 @@ animation = "activation"
 [node name="CollisionShape2D" parent="CollisionArea2D" index="0"]
 position = Vector2( 48, 80 )
 shape = SubResource( 7 )
+
+[node name="DetectionArea2D" parent="." index="2"]
+visible = true
+
+[node name="CollisionShape2D" parent="DetectionArea2D" index="0"]
+visible = false
+position = Vector2( -104, 112 )

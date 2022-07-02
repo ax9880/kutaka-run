@@ -21,6 +21,7 @@ centered = false
 region_rect = Rect2( 544, 32, 32, 32 )
 
 [node name="CollisionArea2D" type="Area2D" parent="Obstacle"]
+input_pickable = false
 monitorable = false
 collision_layer = 8
 

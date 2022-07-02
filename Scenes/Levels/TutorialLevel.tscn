@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://scenes/levels/Level.tscn" type="PackedScene" id=1]
+
+[node name="TutorialLevel" instance=ExtResource( 1 )]
+next_scene = "res://scenes/levels/MountainPathLevel.tscn"
+
+[node name="LevelController" parent="." index="0"]
+segments = [ "res://scenes/levels/level_segments/Tutorial.tscn" ]
+
+[editable path="Player"]

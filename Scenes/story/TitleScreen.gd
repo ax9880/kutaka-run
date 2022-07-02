@@ -8,6 +8,8 @@ export(String, FILE, "*.tscn") var next_scene: String
 func _ready():
 	Global.load_configs_into_globals()
 	
+	$HiScore.text = "%s: %d" % ["HIGH_SCORE", Global.high_score]
+	
 	var locale = TranslationServer.get_locale()
 	
 	if locale == "en":

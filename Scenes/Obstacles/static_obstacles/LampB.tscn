@@ -20,9 +20,6 @@ texture = SubResource( 1 )
 position = Vector2( 16, 32 )
 shape = SubResource( 2 )
 
-[node name="Coins" parent="." index="1"]
-visible = true
-
 [node name="CornKernel9" parent="Coins" index="0" instance=ExtResource( 3 )]
 position = Vector2( 16, 16 )
 

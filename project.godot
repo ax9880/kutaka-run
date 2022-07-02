@@ -74,9 +74,11 @@ _global_script_class_icons={
 
 [application]
 
-config/name="Touhou Pride Game Jam 4"
-run/main_scene="res://scenes/Level.tscn"
-config/icon="res://scenes/icon.png"
+config/name="Kutaka Run"
+run/main_scene="res://scenes/story/TitleScreen.tscn"
+boot_splash/image="res://splash_screen.png"
+config/icon="res://icon.png"
+config/windows_native_icon="res://icon-export.ico"
 
 [autoload]
 

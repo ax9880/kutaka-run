@@ -36,7 +36,7 @@ player_velocity_tiles_per_second = 7.0
 
 [node name="AnimatedSprite" parent="." index="0"]
 frames = SubResource( 4 )
-frame = 2
+frame = 1
 playing = true
 
 [node name="CollisionShape2D" parent="CollisionArea2D" index="0"]
@@ -47,6 +47,9 @@ shape = SubResource( 5 )
 position = Vector2( -320, 0 )
 monitorable = false
 collision_layer = 8
+__meta__ = {
+"_edit_lock_": true
+}
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetectionArea2D" index="0"]
 position = Vector2( 8, 0 )
@@ -55,6 +58,7 @@ shape = SubResource( 6 )
 [node name="DesiredPlayerPosition" type="Position2D" parent="." index="4"]
 position = Vector2( -8, 24 )
 __meta__ = {
+"_edit_lock_": true,
 "_gizmo_extents_": 32.0
 }
 

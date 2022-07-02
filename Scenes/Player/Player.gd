@@ -282,6 +282,8 @@ func on_obstacle_hit(damage: float) -> void:
 		# Don't allow more jumps
 		jumps = current_max_jumps
 		
+		animation_player.play_hit_sound()
+		
 		animation_player.play_dead_animation()
 	else:
 		if current_state == STATE.SLIDE:
@@ -364,15 +366,15 @@ func _disable_physics_collisions() -> void:
 
 func _disable_obstacle_collisions() -> void:
 	# TODO: Move layer bits to constants
-	set_collision_layer_bit(0, false)
-	set_collision_mask_bit(3, false)
+	#set_collision_layer_bit(0, false)
+	#set_collision_mask_bit(3, false)
 	
 	$HitboxArea2D.disable_hitbox()
 
 
 func _enable_obstacle_collisions() -> void:
-	set_collision_layer_bit(0, true)
-	set_collision_mask_bit(3, true)
+	#set_collision_layer_bit(0, true)
+	#set_collision_mask_bit(3, true)
 	
 	$HitboxArea2D.enable_hitbox()
 
@@ -435,7 +437,6 @@ func set_current_state(new_state) -> void:
 			active_slide_collisions()
 			animation_player.play_slide_animation()
 		STATE.RECOVERY:
-			# TODO: show recovery sprite
 			activate_standing_collisions()
 			animation_player.play_recovery_animation()
 			

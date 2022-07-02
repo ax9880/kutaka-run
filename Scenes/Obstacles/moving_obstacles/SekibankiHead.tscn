@@ -26,8 +26,9 @@ animations = [ {
 [node name="SekibankiHead" instance=ExtResource( 1 )]
 
 [node name="AnimatedSprite" parent="." index="0"]
+position = Vector2( -16, 0 )
 frames = SubResource( 4 )
-frame = 1
+frame = 0
 
 [node name="CollisionShape2D" parent="CollisionArea2D" index="0"]
-position = Vector2( 32, 32 )
+position = Vector2( 16, 32 )
