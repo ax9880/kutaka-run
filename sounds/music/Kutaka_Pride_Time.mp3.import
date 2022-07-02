@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/Kutaka_Pride_Time.mp3-825cccc9cffda54742ed2c875ce2fba1.mp3str"
+
+[deps]
+
+source_file="res://sounds/music/Kutaka_Pride_Time.mp3"
+dest_files=[ "res://.import/Kutaka_Pride_Time.mp3-825cccc9cffda54742ed2c875ce2fba1.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0.0

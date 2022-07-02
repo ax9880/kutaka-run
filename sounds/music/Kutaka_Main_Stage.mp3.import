@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/Kutaka_Main_Stage.mp3-03ae7c11fdeb3a4be6f64fe60ffd08ac.mp3str"
+
+[deps]
+
+source_file="res://sounds/music/Kutaka_Main_Stage.mp3"
+dest_files=[ "res://.import/Kutaka_Main_Stage.mp3-03ae7c11fdeb3a4be6f64fe60ffd08ac.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0.0
