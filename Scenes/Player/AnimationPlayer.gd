@@ -30,7 +30,6 @@ func play_slide_animation() -> void:
 func play_jump_animation() -> void:
 	$JumpSound.play()
 	
-	
 	if assigned_animation == "jump start":
 		seek(0)
 	else:

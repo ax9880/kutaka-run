@@ -261,7 +261,7 @@ func reduce_hp(damage: float) -> void:
 	current_hp = max(0, current_hp - damage)
 	
 	# Restart the timer
-	$HpTimer.stop()
+	stop_hp_timer()
 	$HpTimer.start()
 
 
@@ -285,6 +285,8 @@ func on_obstacle_hit(damage: float) -> void:
 		animation_player.play_hit_sound()
 		
 		animation_player.play_dead_animation()
+		
+		_disable_obstacle_collisions()
 	else:
 		if current_state == STATE.SLIDE:
 			animation_player.play_slide_hit_animation()
@@ -349,7 +351,7 @@ func activate_standing_collisions() -> void:
 	$ItemPickUpArea.set_standing()
 
 
-func active_slide_collisions() -> void:
+func activate_slide_collisions() -> void:
 	if $SlidingCollisionShape2D.disabled:
 		Utils.disable_object($CollisionShape2D)
 		Utils.enable_object($SlidingCollisionShape2D)
@@ -366,16 +368,10 @@ func _disable_physics_collisions() -> void:
 
 func _disable_obstacle_collisions() -> void:
 	# TODO: Move layer bits to constants
-	#set_collision_layer_bit(0, false)
-	#set_collision_mask_bit(3, false)
-	
 	$HitboxArea2D.disable_hitbox()
 
 
 func _enable_obstacle_collisions() -> void:
-	#set_collision_layer_bit(0, true)
-	#set_collision_mask_bit(3, true)
-	
 	$HitboxArea2D.enable_hitbox()
 
 
@@ -422,8 +418,6 @@ func set_current_state(new_state) -> void:
 			# because state changes to IDLE after every jump. Or add more state variables
 			animation_player.play_run_animation()
 		STATE.JUMP:
-			# TODO: On jump, play jump animation
-			# On double jump, play double jump animation
 			activate_standing_collisions()
 			animation_player.play_jump_animation()
 			
@@ -434,7 +428,7 @@ func set_current_state(new_state) -> void:
 			
 			_jump()
 		STATE.SLIDE:
-			active_slide_collisions()
+			activate_slide_collisions()
 			animation_player.play_slide_animation()
 		STATE.RECOVERY:
 			activate_standing_collisions()
@@ -451,6 +445,7 @@ func set_current_state(new_state) -> void:
 			# TODO: Show another sprite?
 		STATE.DEAD:
 			animation_player.play_dead_animation()
+			
 			$ItemPickUpArea.disable_pick_up_area()
 			$ItemPickUpArea.stop_all_power_ups()
 			
