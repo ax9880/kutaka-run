@@ -15,3 +15,6 @@ Development/
 
 *.aseprite
 *.kra
+
+*.exe
+*.pck
