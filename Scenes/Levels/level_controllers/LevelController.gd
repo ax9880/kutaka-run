@@ -13,7 +13,7 @@ export(float, 0, 10, 0.5) var velocity_tiles_per_second: float = 4.1 # 4
 export(float) var velocity_multiplier: float = 1
 
 # Amount of scenes to load when the level is instantiated
-export(int) var segments_to_load: int = 5
+export(int) var segments_to_load: int = 1
 
 # Level segments
 export(Array, String, FILE, "*.tscn") var segments := []
