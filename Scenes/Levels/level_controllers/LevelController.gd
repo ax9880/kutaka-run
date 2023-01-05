@@ -8,7 +8,7 @@ const TILE_SIZE_PIXELS: int = 32
 ## Exported members
 
 # Level horizontal velocity. 3.5 tiles per second (in tutorial)
-export(float, 0, 10, 0.5) var velocity_tiles_per_second: float = 4.1
+export(float, 0, 10, 0.5) var velocity_tiles_per_second: float = 4.1 # 4
 
 export(float) var velocity_multiplier: float = 1
 
@@ -17,6 +17,9 @@ export(int) var segments_to_load: int = 5
 
 # Level segments
 export(Array, String, FILE, "*.tscn") var segments := []
+
+# Level start offset. Only tested with single segments
+export(int) var offset: int = 0
 
 ## Onready
 
@@ -49,6 +52,13 @@ func _ready() -> void:
 		_load_next_segment(segments[current_index])
 	
 	front_segment_width = (loaded_segments.front() as LevelSegment).get_scene_width()
+	
+	for segment in loaded_segments:
+		segment.position.x += -offset
+	
+	if loaded_segments.back().position.x < 0:
+		# FIXME: load more segments until they are all within the screen + extra segments
+		pass
 
 
 func _physics_process(delta):
