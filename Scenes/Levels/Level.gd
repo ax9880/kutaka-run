@@ -127,9 +127,11 @@ func initialize_pride_time() -> void:
 	
 	add_child_below_node($LevelController, pride_time_level_controller)
 	
+	$Player.position = $PlayerPositionWhenPrideTimeStarts.position
 	$Player.propagate_call("set_physics_process", [true])
 	
 	animation_player.play("fade out")
+	
 	yield(animation_player, "animation_finished")
 
 
