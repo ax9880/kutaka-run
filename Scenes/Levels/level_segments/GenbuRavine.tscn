@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=2]
+[gd_scene load_steps=31 format=2]
 
 [ext_resource path="res://scenes/levels/level_segments/LevelSegment.tscn" type="PackedScene" id=1]
 [ext_resource path="res://scenes/obstacles/moving_obstacles/PrideBus.tscn" type="PackedScene" id=2]
@@ -27,7 +27,6 @@
 [ext_resource path="res://scenes/items/letters/ELetter2.tscn" type="PackedScene" id=25]
 [ext_resource path="res://scenes/items/letters/MLetter.tscn" type="PackedScene" id=26]
 [ext_resource path="res://scenes/power_ups/ExtraJump.tscn" type="PackedScene" id=27]
-[ext_resource path="res://scenes/power_ups/CornMagic.tscn" type="PackedScene" id=28]
 [ext_resource path="res://scenes/obstacles/static_obstacles/StopSign.tscn" type="PackedScene" id=29]
 [ext_resource path="res://scenes/obstacles/static_obstacles/BigLamp.tscn" type="PackedScene" id=30]
 [ext_resource path="res://scenes/obstacles/static_obstacles/WoodenSign.tscn" type="PackedScene" id=31]
@@ -1660,8 +1659,5 @@ position = Vector2( 1344, 96 )
 
 [node name="BigLamp" parent="." index="537" instance=ExtResource( 30 )]
 position = Vector2( 6408, 80 )
-
-[node name="CornMagic" parent="." index="538" instance=ExtResource( 28 )]
-position = Vector2( 5840, 136 )
 
 [editable path="LevelFinishMarker"]
