@@ -424,13 +424,11 @@ texture = ExtResource( 4 )
 offset = Vector2( 0, -8 )
 hframes = 8
 vframes = 8
-frame = 24
 region_rect = Rect2( 0, 0, 32, 48 )
 
 [node name="ItemPickUpArea" type="Area2D" parent="." groups=[
 "player",
 ]]
-visible = false
 monitoring = false
 collision_mask = 4
 script = ExtResource( 3 )
@@ -471,6 +469,7 @@ position = Vector2( 0, -4 )
 shape = SubResource( 23 )
 
 [node name="SlidingCollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
 position = Vector2( -4, 8 )
 shape = SubResource( 24 )
 disabled = true
