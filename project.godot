@@ -77,6 +77,7 @@ _global_script_class_icons={
 config/name="Kutaka Run"
 run/main_scene="res://scenes/story/TitleScreen.tscn"
 boot_splash/image="res://splash_screen.png"
+boot_splash/use_filter=false
 config/icon="res://icon.png"
 config/windows_native_icon="res://icon-export.ico"
 
