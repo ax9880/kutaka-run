@@ -4,13 +4,22 @@ class_name ItemPickUpArea
 
 const DEFAULT_PRIDE_TIME_WORD: String = "*********"
 
+## Export
+
 export(String) var pride_time_word: String = "PRIDETIME"
 
-var current_pride_time_word = DEFAULT_PRIDE_TIME_WORD
+## Private members
+
+var current_pride_time_word: String = DEFAULT_PRIDE_TIME_WORD
 
 # Dictionary of string - object pairs. The string is the power up type. The
 # object is the power up scene itself
 var attached_power_ups := {}
+
+## Onready
+
+onready var standing_shape_2d: CollisionShape2D = $StandingShape2D
+onready var sliding_shape_2d: CollisionShape2D = $SlidingShape2D
 
 ## Signals
 
@@ -75,34 +84,34 @@ func pick_up_speed_boost_power_up(speed_multiplier: float) -> void:
 
 
 func remove_speed_boost_power_up() -> void:
-	var speed_boost_power_up = attached_power_ups["SpeedBoost"]
+	var speed_boost_power_up = attached_power_ups.get("SpeedBoost", null)
 	
 	if speed_boost_power_up != null:
 		speed_boost_power_up.stop()
 
 
 func remove_extra_jump_power_up() -> void:
-	var extra_jump_power_up = attached_power_ups["ExtraJump"]
+	var extra_jump_power_up = attached_power_ups.get("ExtraJump", null)
 	
 	if extra_jump_power_up != null:
 		extra_jump_power_up.stop()
 
 
 func set_standing() -> void:
-	if $StandingShape2D.disabled:
-		Utils.enable_object($StandingShape2D)
-		Utils.disable_object($SlidingShape2D)
+	if standing_shape_2d.disabled:
+		Utils.enable_object(standing_shape_2d)
+		Utils.disable_object(sliding_shape_2d)
 
 
 func set_sliding() -> void:
-	if $SlidingShape2D.disabled:
-		Utils.disable_object($StandingShape2D)
-		Utils.enable_object($SlidingShape2D)
+	if sliding_shape_2d.disabled:
+		Utils.disable_object(standing_shape_2d)
+		Utils.enable_object(sliding_shape_2d)
 
 
 func disable_pick_up_area() -> void:
-	Utils.disable_object($StandingShape2D)
-	Utils.disable_object($SlidingShape2D)
+	Utils.disable_object(standing_shape_2d)
+	Utils.disable_object(sliding_shape_2d)
 
 
 # Attach a power up to this object and reparent it. This object will keep a reference to that 
@@ -123,7 +132,7 @@ func attach_power_up(power_up: PowerUp, power_up_type: String) -> bool:
 # This method is called by an attachable power up on the parent (this object)
 # in the AttachablePowerUp.stop() method
 func detach_power_up(power_up_type: String) -> void:
-	var is_present = attached_power_ups.erase(power_up_type)
+	var _is_present = attached_power_ups.erase(power_up_type)
 
 
 func on_detach_speed_boost_power_up() -> void:

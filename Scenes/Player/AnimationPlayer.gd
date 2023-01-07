@@ -7,6 +7,11 @@ var run_animations = ["run", "run", "run with blink", "run with bird jump"]
 # Random number generator
 var random: RandomNumberGenerator = RandomNumberGenerator.new()
 
+## On ready
+onready var jump_sound: AudioStreamPlayer = $JumpSound
+
+onready var hit_sound: AudioStreamPlayer = $HitSound
+
 
 func _ready():
 	random.randomize()
@@ -28,7 +33,7 @@ func play_slide_animation() -> void:
 
 
 func play_jump_animation() -> void:
-	$JumpSound.play()
+	jump_sound.play()
 	
 	if assigned_animation == "jump start":
 		seek(0)
@@ -37,7 +42,7 @@ func play_jump_animation() -> void:
 
 
 func play_double_jump_animation() -> void:
-	$JumpSound.play()
+	jump_sound.play()
 	
 	if assigned_animation == "double jump":
 		# TODO: Check if it feels/looks okay
@@ -52,13 +57,13 @@ func play_recovery_animation() -> void:
 
 
 func play_slide_hit_animation() -> void:
-	$HitSound.play()
+	hit_sound.play()
 	
 	play("slide hit")
 
 
 func play_hit_animation() -> void:
-	$HitSound.play()
+	hit_sound.play()
 	
 	play("hit")
 	
@@ -78,7 +83,7 @@ func play_pride_time_animation() -> void:
 
 
 func play_hit_sound() -> void:
-	$HitSound.play()
+	hit_sound.play()
 
 
 func on_jump_start_animation_finished() -> void:

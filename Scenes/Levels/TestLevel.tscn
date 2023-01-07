@@ -9,6 +9,7 @@ pride_time_level = ExtResource( 2 )
 next_scene = "res://scenes/levels/GenbuRavineLevel.tscn"
 
 [node name="LevelController" parent="." index="0"]
+segments_to_load = 2
 segments = [ "res://scenes/levels/level_segments/Floor2.tscn" ]
 
 [node name="Player" parent="." index="1"]

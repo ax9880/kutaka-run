@@ -6,9 +6,9 @@ export(int) var index: int = 0
 
 
 func play_default_animation() -> void:
-	$AnimatedSprite.play("default")
-	$AnimatedSprite.stop()
-	$AnimatedSprite.frame = index
+	animated_sprite.play("default")
+	animated_sprite.stop()
+	animated_sprite.frame = index
 
 
 func _on_Coin_area_entered(area: Area2D):

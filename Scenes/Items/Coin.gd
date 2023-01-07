@@ -21,6 +21,8 @@ export(float) var fade_out_time_seconds: float = 1
 ## Onready
 onready var tween := $Tween
 
+onready var animated_sprite := $AnimatedSprite
+
 ## Private members
 
 # Item to transform when transform() is called
@@ -37,11 +39,11 @@ func _ready() -> void:
 
 
 func play_default_animation() -> void:
-	$AnimatedSprite.play("default")
+	animated_sprite.play("default")
 
 
 func play_appear_animation() -> void:
-	$AnimatedSprite.play("appear")
+	animated_sprite.play("appear")
 
 
 # Get the extents of the collision shape
@@ -53,7 +55,7 @@ func get_extents() -> Vector2:
 
 func transform_into(scene: PackedScene) -> void:
 	if can_transform:
-		$AnimatedSprite.play("transform")
+		animated_sprite.play("transform")
 		item_to_transform_to = scene
 
 
@@ -68,9 +70,9 @@ func _on_Tween_tween_completed(_object, key):
 
 
 func _on_AnimatedSprite_animation_finished():
-	if $AnimatedSprite.animation == "appear":
+	if animated_sprite.animation == "appear":
 		play_default_animation()
-	elif $AnimatedSprite.animation == "transform":
+	elif animated_sprite.animation == "transform":
 		hide()
 		Utils.disable_object($CollisionShape2D)
 		
@@ -90,7 +92,7 @@ func _on_Coin_area_entered(area: Area2D):
 			
 			is_picked_up = true
 			
-			$AnimatedSprite.play("pick up")
+			animated_sprite.play("pick up")
 			$PickUpSound.play()
 			
 			# Fade out the sprite

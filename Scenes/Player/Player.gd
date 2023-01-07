@@ -124,6 +124,18 @@ onready var default_position := position
 onready var tween := $Tween
 
 onready var animation_player := $AnimationPlayer
+onready var flicker_animation_player := $FlickerAnimationPlayer
+
+onready var position_label := $PositionLabel
+onready var standing_collision_shape_2d := $CollisionShape2D
+onready var sliding_collision_shape_2d := $SlidingCollisionShape2D
+
+onready var item_pick_up_area := $ItemPickUpArea
+onready var hitbox_area_2d := $HitboxArea2D
+
+onready var hp_timer := $HpTimer
+
+onready var slide_sound := $AnimationPlayer/SlideSound
 
 ## Signals
 
@@ -157,7 +169,7 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
-	$PositionLabel.text = "(%.2f, %.2f)" % [position.x, position.y]
+	position_label.text = "(%.2f, %.2f)" % [position.x, position.y]
 
 
 func _physics_process(delta):
@@ -212,8 +224,8 @@ func _is_colliding_with_any_shape() -> bool:
 	var space_state := get_world_2d().direct_space_state
 	
 	var query_parameters := Physics2DShapeQueryParameters.new()
-	query_parameters.exclude = [$SlidingCollisionShape2D.shape.get_rid()]
-	query_parameters.shape_rid = $CollisionShape2D.shape.get_rid()
+	query_parameters.exclude = [sliding_collision_shape_2d.shape.get_rid()]
+	query_parameters.shape_rid = standing_collision_shape_2d.shape.get_rid()
 	query_parameters.transform = global_transform
 	
 	var intersections: Array = space_state.intersect_shape(query_parameters, 8)
@@ -254,7 +266,7 @@ func _jump():
 		extra_jumps -= 1
 		
 		if extra_jumps == 0:
-			$ItemPickUpArea.remove_extra_jump_power_up()
+			item_pick_up_area.remove_extra_jump_power_up()
 	else:
 		jumps += 1
 
@@ -266,7 +278,7 @@ func reduce_hp(damage: float) -> void:
 	
 	# Restart the timer
 	stop_hp_timer()
-	$HpTimer.start()
+	hp_timer.start()
 
 
 func is_dead() -> bool:
@@ -274,7 +286,7 @@ func is_dead() -> bool:
 
 
 func stop_hp_timer() -> void:
-	$HpTimer.stop()
+	hp_timer.stop()
 
 
 func on_obstacle_hit(damage: float) -> void:
@@ -300,7 +312,7 @@ func on_obstacle_hit(damage: float) -> void:
 		# Only if player has energy left:
 		_disable_obstacle_collisions()
 		
-		$FlickerAnimationPlayer.play("Flicker")
+		flicker_animation_player.play("Flicker")
 	
 	emit_signal("hit", is_dead)
 
@@ -329,7 +341,7 @@ func activate_invulnerability() -> void:
 	# Reset flicker count so that sprite keeps flickering even if the player
 	# had already hit an obstacle before falling
 	flicker_count = 0
-	$FlickerAnimationPlayer.play("Flicker")
+	flicker_animation_player.play("Flicker")
 
 
 func on_pride_time_ended() -> void:
@@ -337,48 +349,48 @@ func on_pride_time_ended() -> void:
 	
 	velocity.y = 0
 	
-	$HpTimer.start()
+	hp_timer.start()
 	
-	$ItemPickUpArea.reset_pride_time_letters()
+	item_pick_up_area.reset_pride_time_letters()
 	
-	$ItemPickUpArea.stop_all_power_ups()
+	item_pick_up_area.stop_all_power_ups()
 
 
 ## Sprites, collision shapes and animations
 
 func activate_standing_collisions() -> void:
 	# Note: when falling, keep the same running or sliding animation
-	if $CollisionShape2D.disabled:
-		Utils.enable_object($CollisionShape2D)
-		Utils.disable_object($SlidingCollisionShape2D)
+	if standing_collision_shape_2d.disabled:
+		Utils.enable_object(standing_collision_shape_2d)
+		Utils.disable_object(sliding_collision_shape_2d)
 		
-	$HitboxArea2D.set_standing()
+	hitbox_area_2d.set_standing()
 	
-	$ItemPickUpArea.set_standing()
+	item_pick_up_area.set_standing()
 
 
 func activate_slide_collisions() -> void:
-	if $SlidingCollisionShape2D.disabled:
-		Utils.disable_object($CollisionShape2D)
-		Utils.enable_object($SlidingCollisionShape2D)
+	if sliding_collision_shape_2d.disabled:
+		Utils.disable_object(standing_collision_shape_2d)
+		Utils.enable_object(sliding_collision_shape_2d)
 		
-	$HitboxArea2D.set_sliding()
+	hitbox_area_2d.set_sliding()
 	
-	$ItemPickUpArea.set_sliding()
+	item_pick_up_area.set_sliding()
 
 
 func _disable_physics_collisions() -> void:
-	Utils.disable_object($CollisionShape2D)
-	Utils.disable_object($SlidingCollisionShape2D)
+	Utils.disable_object(standing_collision_shape_2d)
+	Utils.disable_object(sliding_collision_shape_2d)
 
 
 func _disable_obstacle_collisions() -> void:
 	# TODO: Move layer bits to constants
-	$HitboxArea2D.disable_hitbox()
+	hitbox_area_2d.disable_hitbox()
 
 
 func _enable_obstacle_collisions() -> void:
-	$HitboxArea2D.enable_hitbox()
+	hitbox_area_2d.enable_hitbox()
 
 
 ## State management
@@ -395,7 +407,7 @@ func _pick_next_state():
 				self.current_state = STATE.JUMP
 			elif Input.is_action_pressed("ui_down"):
 				if Input.is_action_just_pressed("ui_down"):
-					$AnimationPlayer/SlideSound.play()
+					slide_sound.play()
 				
 				self.current_state = STATE.SLIDE
 			else:
@@ -452,8 +464,8 @@ func set_current_state(new_state) -> void:
 		STATE.DEAD:
 			animation_player.play_dead_animation()
 			
-			$ItemPickUpArea.disable_pick_up_area()
-			$ItemPickUpArea.stop_all_power_ups()
+			item_pick_up_area.disable_pick_up_area()
+			item_pick_up_area.stop_all_power_ups()
 			
 			velocity.x = 0
 			
@@ -478,7 +490,7 @@ func _on_Flicker_animation_completed() -> void:
 	flicker_count += 1
 	
 	if flicker_count >= max_flicker_count:
-		$FlickerAnimationPlayer.stop()
+		flicker_animation_player.stop()
 		flicker_count = 0
 		
 		_enable_obstacle_collisions()

@@ -6,6 +6,8 @@ export(String, FILE, "*.tscn") var next_scene: String
 # separated by newlines.
 export(String) var story_key := "STORY_TEXT"
 
+## Private members
+
 var story_sections := []
 
 var current_story_section: int = 0
@@ -14,6 +16,9 @@ var is_text_fully_visible = false
 
 var ratio: float = 4
 
+## Onready
+
+onready var label := $Label
 
 func _ready():
 	$Timer.start($AudioStreamPlayer.stream.get_length() * 2)
@@ -32,9 +37,9 @@ func _slowly_make_text_visible(delta: float) -> void:
 	if is_text_fully_visible:
 		return
 	
-	$Label.percent_visible += delta * ratio
+	label.percent_visible += delta * ratio
 	
-	if $Label.percent_visible >= 1:
+	if label.percent_visible >= 1:
 		is_text_fully_visible = true
 
 
@@ -43,7 +48,7 @@ func _input(event: InputEvent):
 		if is_text_fully_visible:
 			advance_to_next_story_section()
 		else:
-			$Label.percent_visible = 1
+			label.percent_visible = 1
 			is_text_fully_visible = true
 	elif event.is_action_pressed("ui_cancel"):
 		skip_dialogue()
@@ -59,10 +64,10 @@ func advance_to_next_story_section() -> void:
 
 
 func _reset_label() -> void:	
-	$Label.percent_visible = 0
-	$Label.text = tr(story_sections[current_story_section])
+	label.percent_visible = 0
+	label.text = tr(story_sections[current_story_section])
 	
-	ratio = 50.0/$Label.text.length()
+	ratio = 50.0/label.text.length()
 	
 	is_text_fully_visible = false
 
