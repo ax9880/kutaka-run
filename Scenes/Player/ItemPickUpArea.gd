@@ -82,7 +82,6 @@ func remove_speed_boost_power_up() -> void:
 
 
 func remove_extra_jump_power_up() -> void:
-	#var extra_jump_power_up = attached_power_ups[ExtraJump.power_up_type]
 	var extra_jump_power_up = attached_power_ups["ExtraJump"]
 	
 	if extra_jump_power_up != null:

@@ -4,7 +4,7 @@
 [ext_resource path="res://scenes/power_ups/Magnet.gd" type="Script" id=2]
 [ext_resource path="res://scenes/power_ups/power_up_attachments.png" type="Texture" id=3]
 
-[sub_resource type="AtlasTexture" id=3]
+[sub_resource type="AtlasTexture" id=1]
 atlas = ExtResource( 3 )
 region = Rect2( 16, 0, 16, 16 )
 
@@ -21,7 +21,7 @@ animation = "magnet"
 [node name="AttachableSprite" parent="." index="4"]
 position = Vector2( 24, 0 )
 rotation = 1.5708
-texture = SubResource( 3 )
+texture = SubResource( 1 )
 
 [node name="DetectionArea" type="Area2D" parent="." index="5"]
 visible = false
