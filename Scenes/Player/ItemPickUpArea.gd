@@ -20,8 +20,14 @@ signal item_picked_up(item_score)
 # Emitted when the player picks up a potion to restore their HP
 signal potion_picked_up(hp)
 
-# Emitted when the player picks up an extra jump power up.
+# Emitted when the player picks up an extra jump power up
 signal extra_jump_power_up_picked_up()
+
+# Emitted when the player picks up a speed boost power up
+signal speed_boost_power_up_picked_up(speed_multiplier)
+
+# Emitted when the speed boost power up is detached from this object
+signal speed_boost_power_up_detached
 
 # Emitted when the player picks a Pride Time letter
 signal letter_picked_up(index)
@@ -48,6 +54,8 @@ func pick_up_letter(letter: String, index: int) -> void:
 		current_pride_time_word = DEFAULT_PRIDE_TIME_WORD
 		
 		emit_signal("picked_up_all_pride_time_letters")
+		
+		remove_speed_boost_power_up()
 
 
 func reset_pride_time_letters() -> void:
@@ -62,7 +70,19 @@ func pick_up_extra_jump_power_up() -> void:
 	emit_signal("extra_jump_power_up_picked_up")
 
 
+func pick_up_speed_boost_power_up(speed_multiplier: float) -> void:
+	emit_signal("speed_boost_power_up_picked_up", speed_multiplier)
+
+
+func remove_speed_boost_power_up() -> void:
+	var speed_boost_power_up = attached_power_ups["SpeedBoost"]
+	
+	if speed_boost_power_up != null:
+		speed_boost_power_up.stop()
+
+
 func remove_extra_jump_power_up() -> void:
+	#var extra_jump_power_up = attached_power_ups[ExtraJump.power_up_type]
 	var extra_jump_power_up = attached_power_ups["ExtraJump"]
 	
 	if extra_jump_power_up != null:
@@ -101,8 +121,14 @@ func attach_power_up(power_up: PowerUp, power_up_type: String) -> bool:
 	return true
 
 
+# This method is called by an attachable power up on the parent (this object)
+# in the AttachablePowerUp.stop() method
 func detach_power_up(power_up_type: String) -> void:
-	var _is_present = attached_power_ups.erase(power_up_type)
+	var is_present = attached_power_ups.erase(power_up_type)
+
+
+func on_detach_speed_boost_power_up() -> void:
+	emit_signal("speed_boost_power_up_detached")
 
 
 func stop_all_power_ups() -> void:
