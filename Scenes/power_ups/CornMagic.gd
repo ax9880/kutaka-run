@@ -86,19 +86,20 @@ func _apply_chain_transform() -> void:
 		if is_equal_approx(first_item_to_transform.position.x, found_area.position.x):
 			items_to_transform.append(found_area)
 	
-	# Move the search area to the origin (relative to the parent)
-	# The power up will be moved with every chain transform, but its collision
-	# shape will be disabled after this call, so it doesn't matter if they overlap
-	search_area.position = Vector2.ZERO
-	
 	# TODO: Find and use extents of the largest found item
 	var extents: Vector2 = first_item_to_transform.get_extents()
 	
+	# Move the search area to the next search start position
+	#
+	# Don't move the power up. While the power up is hidden, the pick up animation is not,
+	# so you should leave the power up where it is or the pick up animation will
+	# move along with the power up as it searches for items to transform
+	# 
 	# Use the global position, because if the search finds an item from the next level
 	# segment, the latter's 'position' (relative to its parent) would actually place the search area
 	# behind the player
-	global_position.x = first_item_to_transform.global_position.x + extents.x + AREA_OFFSET
-	global_position.y = first_item_to_transform.global_position.y
+	search_area.global_position.x = first_item_to_transform.global_position.x + extents.x + AREA_OFFSET
+	search_area.global_position.y = first_item_to_transform.global_position.y
 	
 	for item_to_transform in items_to_transform:
 		item_to_transform.transform_into(item_to_transform_to)
