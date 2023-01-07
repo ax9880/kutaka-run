@@ -87,7 +87,7 @@ func skip_dialogue() -> void:
 
 
 func _update_count_label() -> void:
-	$CountLabel.text = "%02d/%02d" % [current_story_section + 1, story_sections.size() - 1]
+	$CountLabel.text = "%02d/%02d" % [current_story_section + 1, story_sections.size()]
 
 
 func _on_Timer_timeout():

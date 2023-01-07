@@ -37,7 +37,7 @@ func _on_StartButton_pressed():
 		print("Failed to load level")
 		
 		Global.update_current_level(next_scene)
-		get_tree().reload_current_scene()
+		error = get_tree().reload_current_scene()
 
 
 func _on_QuitButton_pressed():
