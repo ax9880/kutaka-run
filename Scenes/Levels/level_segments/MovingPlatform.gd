@@ -1,8 +1,6 @@
 #tool
 extends StaticBody2D
 
-class_name MovingPlatform
-
 export(float, -10, 10, 0.5) var velocity_tiles_per_second: float = 2
 
 export(float) var player_velocity_tiles_per_second: float = 3.5
