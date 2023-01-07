@@ -205,3 +205,19 @@ func _on_ContinueButton_pressed():
 		Global.update_current_level(next_scene)
 		
 		Global.save_configs()
+
+
+func _on_Player_speed_boost_power_up_picked_up(speed_multiplier):
+	if is_pride_time_active:
+		pride_time_level_controller.velocity_boost_multiplier = speed_multiplier
+	else:
+		$LevelController.velocity_boost_multiplier = speed_multiplier
+
+
+func _on_Player_speed_boost_power_up_ended():
+	if is_pride_time_active:
+		pride_time_level_controller.velocity_boost_multiplier = 1
+	else:
+		$LevelController.velocity_boost_multiplier = 1
+
+

@@ -2,7 +2,7 @@ extends PowerUp
 
 class_name AttachablePowerUp
 
-export(String, "ExtraJump", "Magnet") var power_up_type: String = "ExtraJump"
+export(String, "ExtraJump", "Magnet", "SpeedBoost") var power_up_type: String = "ExtraJump"
 
 
 func activate(area: Area2D) -> void:
@@ -25,4 +25,4 @@ func _attach_and_start_effect(area: Area2D) -> void:
 
 
 func start_effect(_item_pick_up_area: ItemPickUpArea) -> void:
-	print("Implement me!")
+	printerr("Implement me!")

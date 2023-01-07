@@ -39,6 +39,9 @@ var current_index: int = 0
 # Width of the front segment, to avoid getting its width every frame
 var front_segment_width: float = 0
 
+# Speed boost power up multiplier
+var velocity_boost_multiplier: float = 1
+
 # Emitted when the player finishes the level, if any of the segments has an active 
 # level finish marker
 signal on_player_finished_level
@@ -63,7 +66,7 @@ func _ready() -> void:
 
 func _physics_process(delta):
 	for segment in loaded_segments:
-		segment.position.x += -velocity * velocity_multiplier * delta
+		segment.position.x += -velocity * velocity_multiplier * velocity_boost_multiplier * delta
 	
 	var front_segment = loaded_segments.front() as LevelSegment
 	

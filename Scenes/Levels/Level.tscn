@@ -418,6 +418,8 @@ anims/default = SubResource( 6 )
 [connection signal="item_picked_up" from="Player" to="." method="_on_Player_item_picked_up"]
 [connection signal="lost_all_energy" from="Player" to="." method="_on_Player_lost_all_energy"]
 [connection signal="picked_up_all_pride_time_letters" from="Player" to="." method="_on_Player_picked_up_all_pride_time_letters"]
+[connection signal="speed_boost_power_up_ended" from="Player" to="." method="_on_Player_speed_boost_power_up_ended"]
+[connection signal="speed_boost_power_up_picked_up" from="Player" to="." method="_on_Player_speed_boost_power_up_picked_up"]
 [connection signal="letter_picked_up" from="Player/ItemPickUpArea" to="." method="_on_ItemPickUpArea_letter_picked_up"]
 [connection signal="body_entered" from="Bounds/LowerBound" to="." method="_on_LowerBound_body_entered"]
 [connection signal="body_entered" from="Bounds/LeftBound" to="." method="_on_LeftBound_body_entered"]

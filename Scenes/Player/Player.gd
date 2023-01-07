@@ -140,6 +140,10 @@ signal hit(is_player_dead)
 # Emitted when the player picks up all the pride time letters
 signal picked_up_all_pride_time_letters
 
+signal speed_boost_power_up_picked_up(speed_multiplier)
+
+signal speed_boost_power_up_ended
+
 ## Functions
 
 # Called when the node enters the scene tree for the first time.
@@ -336,6 +340,8 @@ func on_pride_time_ended() -> void:
 	$HpTimer.start()
 	
 	$ItemPickUpArea.reset_pride_time_letters()
+	
+	$ItemPickUpArea.stop_all_power_ups()
 
 
 ## Sprites, collision shapes and animations
@@ -502,3 +508,15 @@ func _on_ItemPickUpArea_picked_up_all_pride_time_letters():
 	stop_hp_timer()
 	
 	emit_signal("picked_up_all_pride_time_letters")
+
+
+func _on_ItemPickUpArea_speed_boost_power_up_picked_up(speed_multiplier):
+	emit_signal("speed_boost_power_up_picked_up", speed_multiplier)
+	
+	animation_player.on_speed_boost_start()
+
+
+func _on_ItemPickUpArea_speed_boost_power_up_detached():
+	emit_signal("speed_boost_power_up_ended")
+	
+	animation_player.on_speed_boost_end()

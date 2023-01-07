@@ -97,3 +97,14 @@ func on_run_animation_finished() -> void:
 
 func on_run_with_blink_animation_finished() -> void:
 	play("run")
+
+
+func on_speed_boost_start() -> void:
+	# Sets the speed for all the animations because, while using play() can set
+	# the speed for specific animations, queue() does not support this feature,
+	# so queued animations will run at normal speed
+	playback_speed = 1.5
+
+
+func on_speed_boost_end() -> void:
+	playback_speed = 1
