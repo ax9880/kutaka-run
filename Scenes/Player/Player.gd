@@ -249,7 +249,17 @@ func _control_x_position(delta: float) -> void:
 
 # Move and slide player.
 func _move_player():
-	velocity = move_and_slide(velocity, Vector2.UP)
+	for i in get_slide_count():
+		var collision: KinematicCollision2D = get_slide_collision(i)
+		
+		# Add the Y velocity of a vertically moving platform
+		# TODO: Only do this if player collided with a moving platform
+		
+		if is_on_floor():
+			velocity.y += collision.collider_velocity.y
+	
+	#velocity = move_and_slide(velocity, Vector2.UP)
+	velocity = move_and_slide_with_snap(velocity, Vector2.DOWN, Vector2.UP)
 
 
 # Applies gravity to the vertical velocity
@@ -348,6 +358,8 @@ func on_pride_time_ended() -> void:
 	activate_invulnerability()
 	
 	velocity.y = 0
+	
+	jumps = 0
 	
 	hp_timer.start()
 	
