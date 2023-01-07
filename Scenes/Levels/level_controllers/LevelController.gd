@@ -2,9 +2,6 @@ extends Node2D
 
 class_name LevelController
 
-# Tile size in pixels
-const TILE_SIZE_PIXELS: int = 32
-
 ## Exported members
 
 # Level horizontal velocity. 3.5 tiles per second (in tutorial)
@@ -26,7 +23,7 @@ export(int) var offset: int = 0
 onready var tween = $Tween
 
 # Velocity in pixels per second
-onready var velocity = velocity_tiles_per_second * TILE_SIZE_PIXELS
+onready var velocity = velocity_tiles_per_second * Utils.TILE_SIZE
 
 ## Private members
 
