@@ -18,3 +18,5 @@ Development/
 
 *.exe
 *.pck
+
+web_build/
