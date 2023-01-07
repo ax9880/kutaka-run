@@ -63,13 +63,15 @@ func advance_to_next_story_section() -> void:
 		_reset_label()
 
 
-func _reset_label() -> void:	
+func _reset_label() -> void:
 	label.percent_visible = 0
 	label.text = tr(story_sections[current_story_section])
 	
 	ratio = 50.0/label.text.length()
 	
 	is_text_fully_visible = false
+	
+	_update_count_label()
 
 
 func skip_dialogue() -> void:
@@ -82,6 +84,10 @@ func skip_dialogue() -> void:
 		Global.reset_current_player_score()
 		
 		Global.save_configs()
+
+
+func _update_count_label() -> void:
+	$CountLabel.text = "%02d/%02d" % [current_story_section + 1, story_sections.size() - 1]
 
 
 func _on_Timer_timeout():

@@ -49,6 +49,18 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
+[node name="CountLabel" type="Label" parent="."]
+margin_left = 272.0
+margin_top = 152.0
+margin_right = 304.0
+margin_bottom = 168.0
+theme = ExtResource( 1 )
+text = "99/99"
+autowrap = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 4 )
 autoplay = true
