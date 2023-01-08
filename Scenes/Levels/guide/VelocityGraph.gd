@@ -1,7 +1,7 @@
 extends Node2D
 
 # Level horizontal velocity. 3.5 tiles per second
-export(float, 0, 10, 0.5) var velocity_tiles_per_second: float = 3.5
+export(float, 0, 10, 0.5) var velocity_tiles_per_second: float = Utils.DEFAULT_PLAYER_VELOCITY
 
 export(float) var velocity_multiplier: float = 1
 

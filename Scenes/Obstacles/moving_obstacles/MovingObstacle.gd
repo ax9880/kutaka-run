@@ -4,7 +4,7 @@ class_name MovingObstacle
 
 
 # I don't know why it has to be twice this value. Relative velocity?
-export(float) var player_velocity_tiles_per_second: float = 3.5
+export(float) var player_velocity_tiles_per_second: float = Utils.DEFAULT_PLAYER_VELOCITY
 
 export(float) var velocity_tiles_per_second: float = -3.5
 

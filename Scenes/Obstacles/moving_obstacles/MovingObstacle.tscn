@@ -4,27 +4,27 @@
 [ext_resource path="res://scenes/obstacles/activated_obstacles/ActivatedObstacle.tscn" type="PackedScene" id=2]
 [ext_resource path="res://scenes/obstacles/moving_obstacles/MovingObstacle.gd" type="Script" id=3]
 
-[sub_resource type="AtlasTexture" id=1]
+[sub_resource type="AtlasTexture" id=7]
 atlas = ExtResource( 1 )
 region = Rect2( 0, 0, 32, 48 )
 
-[sub_resource type="AtlasTexture" id=2]
+[sub_resource type="AtlasTexture" id=8]
 atlas = ExtResource( 1 )
 region = Rect2( 32, 0, 32, 48 )
 
-[sub_resource type="AtlasTexture" id=3]
+[sub_resource type="AtlasTexture" id=9]
 atlas = ExtResource( 1 )
 region = Rect2( 0, 48, 32, 48 )
 
-[sub_resource type="SpriteFrames" id=4]
+[sub_resource type="SpriteFrames" id=10]
 animations = [ {
-"frames": [ SubResource( 1 ), SubResource( 2 ), SubResource( 3 ) ],
+"frames": [ SubResource( 7 ), SubResource( 8 ), SubResource( 9 ) ],
 "loop": true,
 "name": "default",
 "speed": 12.0
 } ]
 
-[sub_resource type="RectangleShape2D" id=5]
+[sub_resource type="RectangleShape2D" id=11]
 extents = Vector2( 8, 8 )
 
 [sub_resource type="RectangleShape2D" id=6]
@@ -32,16 +32,16 @@ extents = Vector2( 8, 320 )
 
 [node name="MovingObstacle" instance=ExtResource( 2 )]
 script = ExtResource( 3 )
-player_velocity_tiles_per_second = 7.0
+player_velocity_tiles_per_second = 7.6
 
 [node name="AnimatedSprite" parent="." index="0"]
-frames = SubResource( 4 )
-frame = 1
+frames = SubResource( 10 )
+frame = 2
 playing = true
 
 [node name="CollisionShape2D" parent="CollisionArea2D" index="0"]
 position = Vector2( 16, 24 )
-shape = SubResource( 5 )
+shape = SubResource( 11 )
 
 [node name="PlayerDetectionArea2D" type="Area2D" parent="." index="3"]
 position = Vector2( -320, 0 )
