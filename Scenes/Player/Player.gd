@@ -252,8 +252,10 @@ func _move_player():
 	for i in get_slide_count():
 		var collision: KinematicCollision2D = get_slide_collision(i)
 		
+		var collider = collision.collider
+		
 		# Add the Y velocity of a vertically moving platform
-		if collision.collider.is_in_group("moving_platforms") and is_on_floor():
+		if collider != null and collider.is_in_group("moving_platforms") and is_on_floor():
 			velocity.y += collision.collider_velocity.y
 			
 			# Do it only once
