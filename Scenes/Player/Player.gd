@@ -256,6 +256,11 @@ func _move_player():
 		
 		# Add the Y velocity of a vertically moving platform
 		if collider != null and collider.is_in_group("moving_platforms") and is_on_floor():
+			# TODO: Check if the platform is actually below the player
+			# This doesn't work because the y velocity is not applied correctly
+			# for some reason:
+			#	collider.global_position.y < (global_position.y - 24):
+			
 			velocity.y += collision.collider_velocity.y
 			
 			# Do it only once
@@ -449,9 +454,15 @@ func set_current_state(new_state) -> void:
 			
 			# TODO: Might have to move animation changes to other places
 			# because state changes to IDLE after every jump. Or add more state variables
-			animation_player.play_run_animation()
+			
+			# Falling and sliding, and player let go of the slide button
+			if not is_on_floor() and Input.is_action_just_released("ui_down"):
+				animation_player.play_jumping_animation()
+			else:
+				animation_player.play_run_animation()
 		STATE.JUMP:
 			activate_standing_collisions()
+			
 			animation_player.play_jump_animation()
 			
 			_jump()

@@ -50,7 +50,11 @@ func play_double_jump_animation() -> void:
 		seek(0)
 	else:
 		play("double jump")
-	
+
+
+func play_jumping_animation() -> void:
+	play("jumping")
+
 
 func play_recovery_animation() -> void:
 	play("recovery")
