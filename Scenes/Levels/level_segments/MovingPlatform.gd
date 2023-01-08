@@ -25,7 +25,11 @@ func _ready():
 	
 	var initial_obstacle_position = position - (constant_linear_velocity * time_to_encounter)
 	
+	var detection_area_global_position = $PlayerDetectionArea2D.global_position
+	
 	position = initial_obstacle_position
+	
+	$PlayerDetectionArea2D.global_position = detection_area_global_position
 	
 	for child in get_children():
 		if child.is_in_group("moving_platforms"):
@@ -40,8 +44,8 @@ func _physics_process(delta):
 	else:
 		if !player_detected or !is_enabled:
 			return
-	
-	position.y += constant_linear_velocity.y * delta
+		
+		position.y += constant_linear_velocity.y * delta
 
 
 func _on_PlayerDetectionArea2D_body_entered(body):
