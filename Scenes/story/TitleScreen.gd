@@ -16,6 +16,8 @@ func _ready():
 		$LanguageOptionButton.select(LANGUAGE_EN_INDEX)
 	elif locale == "es":
 		$LanguageOptionButton.select(LANGUAGE_ES_INDEX)
+	
+	$StartButton.grab_focus()
 
 
 func _update_labels() -> void:

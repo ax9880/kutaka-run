@@ -27,6 +27,20 @@ __meta__ = {
 stream = ExtResource( 3 )
 autoplay = true
 
+[node name="LanguageOptionButton" type="OptionButton" parent="."]
+margin_left = 232.0
+margin_top = 8.0
+margin_right = 312.0
+margin_bottom = 30.0
+focus_neighbour_bottom = NodePath("../StartButton")
+text = "English"
+align = 1
+items = [ "English", null, false, 0, false, "Español", null, false, 0, false ]
+selected = 0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
 [node name="StartButton" type="Button" parent="."]
 anchor_left = 0.5
 anchor_top = 1.0
@@ -36,6 +50,8 @@ margin_left = 56.0
 margin_top = -68.0
 margin_right = 128.0
 margin_bottom = -46.0
+focus_neighbour_top = NodePath("../LanguageOptionButton")
+focus_neighbour_bottom = NodePath("../QuitButton")
 text = "START"
 __meta__ = {
 "_edit_use_anchors_": false
@@ -50,20 +66,8 @@ margin_left = 56.0
 margin_top = -35.0
 margin_right = 128.0
 margin_bottom = -13.0
+focus_neighbour_top = NodePath("../StartButton")
 text = "QUIT"
-__meta__ = {
-"_edit_use_anchors_": false
-}
-
-[node name="LanguageOptionButton" type="OptionButton" parent="."]
-margin_left = 232.0
-margin_top = 8.0
-margin_right = 312.0
-margin_bottom = 30.0
-text = "English"
-align = 1
-items = [ "English", null, false, 0, false, "Español", null, false, 0, false ]
-selected = 0
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -93,6 +97,6 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
+[connection signal="item_selected" from="LanguageOptionButton" to="." method="_on_LanguageOptionButton_item_selected"]
 [connection signal="pressed" from="StartButton" to="." method="_on_StartButton_pressed"]
 [connection signal="pressed" from="QuitButton" to="." method="_on_QuitButton_pressed"]
-[connection signal="item_selected" from="LanguageOptionButton" to="." method="_on_LanguageOptionButton_item_selected"]

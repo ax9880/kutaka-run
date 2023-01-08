@@ -22,6 +22,10 @@ onready var level_controller := $LevelController
 
 onready var player := $Player
 
+onready var score_label := $CanvasLayer/UI/ScoreLabel
+
+onready var hp_bar := $CanvasLayer/UI/HpBar
+
 
 func _ready() -> void:
 	$CanvasLayer/UI/HpBar.max_value = player.max_hp
@@ -33,8 +37,8 @@ func _ready() -> void:
 
 
 func _process(_delta) -> void:
-	$CanvasLayer/UI/ScoreLabel.text = str(score)
-	$CanvasLayer/UI/HpBar.value = player.current_hp
+	score_label.text = str(score)
+	hp_bar.value = player.current_hp
 	
 	if Input.is_action_just_pressed("ui_home"):
 		if get_tree().reload_current_scene() != OK:
@@ -54,6 +58,8 @@ func show_menu_on_death() -> void:
 	yield(get_tree().create_timer(1), "timeout")
 	
 	$CanvasLayer/UI/DeadMenu/DeadPanel/ScoreLabel.text = "%s: %d" % [tr("SCORE"), score]
+	
+	$CanvasLayer/UI/DeadMenu/DeadPanel/TryAgain.grab_focus()
 	
 	$CanvasLayer/UI/DeadMenu.show()
 
@@ -77,6 +83,8 @@ func _on_RightBound_body_entered(body: Node) -> void:
 		player.propagate_call("set_physics_process", [false])
 		
 		$CanvasLayer/UI/FinishMenu/FinishPanel/ScoreLabel.text = "%s: %d" % [tr("SCORE"), score]
+		
+		$CanvasLayer/UI/FinishMenu/FinishPanel/ContinueButton.grab_focus()
 		
 		$CanvasLayer/UI/FinishMenu.show()
 
@@ -227,5 +235,4 @@ func _on_Player_speed_boost_power_up_ended():
 		pride_time_level_controller.velocity_boost_multiplier = 1
 	else:
 		level_controller.velocity_boost_multiplier = 1
-
 

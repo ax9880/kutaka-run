@@ -3,6 +3,7 @@ extends Node
 # Tile size in pixels
 const TILE_SIZE = 32
 
+# Velocity in tiles per second
 const DEFAULT_PLAYER_VELOCITY = 4.1
 
 
