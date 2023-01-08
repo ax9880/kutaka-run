@@ -116,6 +116,7 @@ position = Vector2( 160, -24 )
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/UpperBound"]
 rotation = -3.14159
 shape = SubResource( 1 )
+one_way_collision = true
 
 [node name="LowerBound" type="Area2D" parent="Bounds" groups=[
 "bounds",
