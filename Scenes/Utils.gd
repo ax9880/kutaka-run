@@ -1,7 +1,10 @@
 extends Node
 
-# In pixels
+# Tile size in pixels
 const TILE_SIZE = 32
+
+const DEFAULT_PLAYER_VELOCITY = 4.1
+
 
 static func disable_object(object: Object) -> void:
 	object.set_deferred("disabled", true)
