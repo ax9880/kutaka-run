@@ -116,6 +116,8 @@ var flicker_count: int = 0
 
 var previous_is_on_floor := false
 
+var in_water := false
+
 ## Onready
 
 # Default position to take the player to when they fall
@@ -244,7 +246,12 @@ func _get_controller_output(error: float, delta: float) -> float:
 
 func _control_x_position(delta: float) -> void:
 	var error = target_x - position.x
-	velocity.x = clamp(_get_controller_output(error, delta), -max_x_velocity, max_x_velocity)
+	
+	if in_water:
+		velocity.x = -max_x_velocity
+		pass
+	else:
+		velocity.x = clamp(_get_controller_output(error, delta), -max_x_velocity, max_x_velocity)
 
 
 # Move and slide player.
@@ -360,6 +367,19 @@ func activate_invulnerability() -> void:
 	# had already hit an obstacle before falling
 	flicker_count = 0
 	flicker_animation_player.play("Flicker")
+
+
+func on_enter_water() -> void:
+	in_water = true
+	
+	# FIXME: This conflicts with speed boost
+	animation_player.playback_speed = 0.75
+
+
+func on_exit_water() -> void:
+	in_water = false
+	
+	animation_player.playback_speed = 1
 
 
 func on_pride_time_ended() -> void:
