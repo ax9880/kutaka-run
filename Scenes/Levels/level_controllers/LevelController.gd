@@ -5,7 +5,7 @@ class_name LevelController
 ## Exported members
 
 # Level horizontal velocity. 3.5 tiles per second (in tutorial)
-export(float, 0, 10, 0.5) var velocity_tiles_per_second: float = Utils.DEFAULT_PLAYER_VELOCITY # 4
+export(float, 0, 10, 0.1) var velocity_tiles_per_second: float = Utils.DEFAULT_PLAYER_VELOCITY # 4
 
 export(float) var velocity_multiplier: float = 1
 
