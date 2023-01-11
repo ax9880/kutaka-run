@@ -90,11 +90,7 @@ func _physics_process(delta):
 			CONTROL_MODE.PROPORTIONAL:
 				var error: Vector2 = desired_player_global_position - global_position
 				
-				var current_velocity = constant_linear_velocity.y
-				
-				var velocity = clamp(error.y * kp, -abs(max_velocity), abs(max_velocity))
-				
-				constant_linear_velocity.y = velocity
+				constant_linear_velocity.y = clamp(error.y * kp, -abs(max_velocity), abs(max_velocity))
 				
 				position.y += constant_linear_velocity.y * delta
 				
