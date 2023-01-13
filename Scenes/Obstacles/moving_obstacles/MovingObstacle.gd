@@ -10,13 +10,25 @@ export(float) var velocity_tiles_per_second: float = -3.5
 
 onready var desired_player_position: Vector2 = $DesiredPlayerPosition.position
 
-onready var velocity_pixels_per_second = velocity_tiles_per_second * Utils.TILE_SIZE
+onready var velocity_pixels_per_second: float = velocity_tiles_per_second * Utils.TILE_SIZE
 
+onready var player_velocity_pixels_per_second: float = player_velocity_tiles_per_second * Utils.TILE_SIZE
 
 var player_detected := false
 
 
 func _ready():
+	initialize()
+
+
+func _physics_process(delta):
+	if !player_detected:
+		return
+	
+	update_position(delta)
+
+
+func initialize() -> void:
 	# Only considering the horizontal (X) axis
 	# To compare distances with children node, assume self.position.x = 0
 	# Otherwise you'll be comparing a global position with a relative position and
@@ -29,17 +41,17 @@ func _ready():
 	
 	var player_position_on_encounter: float = -desired_distance_to_player_on_encounter
 	
-	var time_to_encounter: float = (player_position_on_encounter - player_position_on_detection) / (player_velocity_tiles_per_second * Utils.TILE_SIZE)
+	var time_to_encounter: float = (player_position_on_encounter - player_position_on_detection) / (player_velocity_pixels_per_second)
 	
 	var initial_obstacle_position: float = position.x - (velocity_pixels_per_second * time_to_encounter)
 	
 	self.position.x = initial_obstacle_position
-
-
-func _physics_process(delta):
-	if !player_detected:
-		return
 	
+	# FIXME: Move $PlayerDetectionArea2D
+	# Do the same in moving platform
+
+
+func update_position(delta: float) -> void:
 	position.x += velocity_pixels_per_second * delta
 
 
