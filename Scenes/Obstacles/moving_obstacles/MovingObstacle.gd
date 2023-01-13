@@ -3,7 +3,6 @@ extends ActivatedObstacle
 class_name MovingObstacle
 
 
-# I don't know why it has to be twice this value. Relative velocity?
 export(float) var player_velocity_tiles_per_second: float = Utils.DEFAULT_PLAYER_VELOCITY
 
 export(float) var velocity_tiles_per_second: float = -3.5
@@ -43,12 +42,11 @@ func initialize() -> void:
 	
 	var time_to_encounter: float = (player_position_on_encounter - player_position_on_detection) / (player_velocity_pixels_per_second)
 	
-	var initial_obstacle_position: float = position.x - (velocity_pixels_per_second * time_to_encounter)
+	var obstacle_offset = velocity_pixels_per_second * time_to_encounter
 	
-	self.position.x = initial_obstacle_position
+	position.x -= obstacle_offset
 	
-	# FIXME: Move $PlayerDetectionArea2D
-	# Do the same in moving platform
+	$PlayerDetectionArea2D.position.x += obstacle_offset
 
 
 func update_position(delta: float) -> void:

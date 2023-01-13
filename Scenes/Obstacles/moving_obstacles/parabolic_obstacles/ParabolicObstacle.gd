@@ -23,7 +23,7 @@ func initialize() -> void:
 	# segments are offset in the Level scene
 	position.y = start_y
 	
-	# Move the area according to how much you moved to the left
+	# Move the area according to how much you moved to the right
 	# You have to account for the offset you include when you move to the start 
 	# position
 	$PlayerDetectionArea2D.position = Vector2(-time_to_mid_point * player_velocity_pixels_per_second - $StartPosition2D.position.x, 0)

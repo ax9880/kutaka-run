@@ -5,11 +5,10 @@
 
 [node name="ParabolicObstacle" instance=ExtResource( 1 )]
 script = ExtResource( 2 )
-player_velocity_tiles_per_second = 4.1
 
 [node name="AnimatedSprite" parent="." index="0"]
 position = Vector2( -16, -24 )
-frame = 2
+frame = 1
 
 [node name="CollisionShape2D" parent="CollisionArea2D" index="0"]
 position = Vector2( 0, 0 )

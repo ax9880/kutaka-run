@@ -32,11 +32,9 @@ extents = Vector2( 8, 320 )
 
 [node name="MovingObstacle" instance=ExtResource( 2 )]
 script = ExtResource( 3 )
-player_velocity_tiles_per_second = 7.6
 
 [node name="AnimatedSprite" parent="." index="0"]
 frames = SubResource( 4 )
-frame = 1
 playing = true
 
 [node name="CollisionShape2D" parent="CollisionArea2D" index="0"]
