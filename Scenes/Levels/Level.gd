@@ -109,6 +109,8 @@ func _on_Player_lost_all_energy():
 
 func _on_Player_hit(is_player_dead: bool) -> void:
 	level_controller.lower_speed(is_player_dead)
+	
+	$Camera2D/ScreenShake.start()
 
 
 func _on_Player_picked_up_all_pride_time_letters():
