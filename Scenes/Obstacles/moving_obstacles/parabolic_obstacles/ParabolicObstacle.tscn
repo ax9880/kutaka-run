@@ -21,4 +21,4 @@ visible = false
 position = Vector2( 0, 56 )
 
 [node name="StartPosition2D" type="Position2D" parent="." index="5"]
-position = Vector2( 64, 0 )
+position = Vector2( 96, 0 )
