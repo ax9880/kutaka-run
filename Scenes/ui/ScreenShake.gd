@@ -10,7 +10,7 @@ var priority: int = 0
 # https://www.codingkaiju.com/tutorials/screen-shake-in-godot-the-best-way/
 # https://www.youtube.com/watch?v=_DAvzzJMko8
 # TODO: Use OpenSimplexNoise?
-func start(duration_seconds: float = 0.2, frequency_hz: float = 15.0, shake_amplitude: int = 4, shake_priority: int = 0) -> void:
+func start(duration_seconds: float = 0.2, frequency_hz: float = 15.0, shake_amplitude: int = 2, shake_priority: int = 0) -> void:
 	if shake_priority >= priority:
 		amplitude = shake_amplitude
 		
@@ -19,6 +19,8 @@ func start(duration_seconds: float = 0.2, frequency_hz: float = 15.0, shake_ampl
 		
 		$Duration.start()
 		$Frequency.start()
+		
+		_new_shake()
 
 
 func _new_shake():
@@ -38,7 +40,7 @@ func _new_shake():
 func _reset() -> void:
 	$ShakeTween.interpolate_property(camera,
 		"offset", camera.offset,
-		Vector2(), $Frequency.wait_time,
+		Vector2.ZERO, $Frequency.wait_time,
 		Tween.TRANS_SINE, Tween.EASE_IN_OUT)
 	
 	$ShakeTween.start()
@@ -52,4 +54,5 @@ func _on_Frequency_timeout():
 
 func _on_Duration_timeout():
 	_reset()
+	
 	$Frequency.stop()
