@@ -12,13 +12,14 @@ onready var jump_sound: AudioStreamPlayer = $JumpSound
 
 onready var hit_sound: AudioStreamPlayer = $HitSound
 
+onready var default_playback_speed = playback_speed
 
 func _ready():
 	random.randomize()
 
 
 func play_run_animation() -> void:
-	if assigned_animation == "hit":
+	if assigned_animation == "hit" or assigned_animation == "landing":
 		queue("run")
 	else:
 		if not assigned_animation in run_animations:
@@ -86,6 +87,10 @@ func play_pride_time_animation() -> void:
 	play("pride time")
 
 
+func play_landing_animation() -> void:
+	play("landing")
+
+
 func play_hit_sound() -> void:
 	hit_sound.play()
 
@@ -112,8 +117,8 @@ func on_speed_boost_start() -> void:
 	# Sets the speed for all the animations because, while using play() can set
 	# the speed for specific animations, queue() does not support this feature,
 	# so queued animations will run at normal speed
-	playback_speed = 1.5
+	playback_speed *= 1.5
 
 
 func on_speed_boost_end() -> void:
-	playback_speed = 1
+	playback_speed = default_playback_speed

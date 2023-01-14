@@ -32,7 +32,7 @@ animations = [ {
 "frames": [ SubResource( 1 ), SubResource( 2 ) ],
 "loop": true,
 "name": "default",
-"speed": 5.0
+"speed": 6.0
 }, {
 "frames": [ SubResource( 3 ) ],
 "loop": false,
@@ -54,7 +54,7 @@ can_transform = false
 
 [node name="AnimatedSprite" parent="." index="0"]
 frames = SubResource( 7 )
-frame = 1
+frame = 0
 
 [node name="CollisionShape2D" parent="." index="1"]
 shape = SubResource( 8 )
