@@ -32,8 +32,7 @@ var is_picked_up := false
 
 
 func _ready() -> void:
-	#if not can_transform:
-	#	monitorable = false
+	_disable_object()
 	
 	play_appear_animation()
 
@@ -102,3 +101,23 @@ func _on_Coin_area_entered(area: Area2D):
 				Tween.TRANS_LINEAR, Tween.EASE_IN_OUT)
 			
 			tween.start()
+
+
+func _on_VisibilityEnabler2D_screen_entered():
+	Utils.enable_object($CollisionShape2D)
+	
+	play_appear_animation()
+	
+	monitorable = true
+
+
+func _on_VisibilityEnabler2D_screen_exited():
+	_disable_object()
+
+
+func _disable_object() -> void:
+	Utils.disable_object($CollisionShape2D)
+	
+	$AnimatedSprite.stop()
+	
+	monitorable = false

@@ -7,12 +7,14 @@ export(int) var damage = 40
 export(bool) var can_transform_into_coins := true
 
 onready var coins = $Coins
-onready var obstacle = $Obstacle
+onready var obstacle := $Obstacle
 
 var transformed_into_coins := false
 
 
 func _ready():
+	$Obstacle/CollisionArea2D.monitoring = false
+	
 	if can_transform_into_coins:
 		remove_child(coins)
 
@@ -42,3 +44,12 @@ func _on_Obstacle_tree_exiting():
 func _on_CollisionArea2D_area_entered(area):
 	if area.is_in_group("hitbox"):
 		area.on_obstacle_hit(damage)
+
+
+func _on_VisibilityNotifier2D_screen_entered():
+	$Obstacle/CollisionArea2D.monitoring = true
+
+
+func _on_VisibilityNotifier2D_screen_exited():
+	if not transformed_into_coins:
+		$Obstacle/CollisionArea2D.monitoring = false

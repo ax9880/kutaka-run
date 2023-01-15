@@ -63,5 +63,10 @@ __meta__ = {
 "_gizmo_extents_": 32.0
 }
 
+[node name="VisibilityNotifier2D" parent="." index="5"]
+visible = true
+position = Vector2( -129, 0 )
+scale = Vector2( 25.7, 32 )
+
 [connection signal="area_entered" from="PlayerDetectionArea2D" to="." method="_on_PlayerDetectionArea2D_area_entered"]
 [connection signal="body_entered" from="PlayerDetectionArea2D" to="." method="_on_PlayerDetectionArea2D_body_entered"]

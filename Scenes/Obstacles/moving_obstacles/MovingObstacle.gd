@@ -66,3 +66,15 @@ func _on_PlayerDetectionArea2D_body_entered(body):
 func _on_PlayerDetectionArea2D_area_entered(area):
 	if area.is_in_group("player"):
 		player_detected = true
+
+
+func on_screen_enter() -> void:
+	.on_screen_enter()
+	
+	$PlayerDetectionArea2D.monitoring = true
+
+
+func on_screen_exit() -> void:
+	.on_screen_exit()
+	
+	$PlayerDetectionArea2D.monitoring = false

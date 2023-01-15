@@ -22,8 +22,11 @@ func _on_Area2D_area_entered(area: Area2D):
 		
 		$PickUpSound.play()
 		
+		$PickUpAnimatedSprite.show()
+		
 		# Note: Can't queue_free() nodes with children (e.g. when transforming obstacles into coins)
 		$AnimatedSprite.hide()
+		
 		Utils.disable_object($CollisionShape2D)
 		
 		_play_pick_up_animation()
@@ -38,3 +41,15 @@ func _play_pick_up_animation() -> void:
 	pick_up_animated_sprite.position = position
 	pick_up_animated_sprite.show()
 	pick_up_animated_sprite.play("default")
+
+
+func _on_VisibilityNotifier2D_screen_entered():
+	monitoring = true
+	
+	$AnimatedSprite.play()
+
+
+func _on_VisibilityNotifier2D_screen_exited():
+	monitoring = false
+	
+	$AnimatedSprite.stop()
