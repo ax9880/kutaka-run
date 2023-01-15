@@ -42,19 +42,19 @@ var platform_children := []
 var max_velocity = velocity_tiles_per_second * Utils.TILE_SIZE
 
 
-func _ready():
+func _ready() -> void:
 	match(control_mode):
 		CONTROL_MODE.DISTANCE_BASED:
 			if $StartPosition.position.y > 0:
 				max_velocity = -max_velocity
 			
-			constant_linear_velocity = Vector2(0, max_velocity * Utils.TILE_SIZE)
+			constant_linear_velocity = Vector2(0, max_velocity)
 			
 			var player_velocity = player_velocity_tiles_per_second * Utils.TILE_SIZE
 			
 			var time_to_encounter = ($DesiredPlayerPosition.position.x - $PlayerDetectionArea2D.position.x) / player_velocity
 			
-			var initial_obstacle_position = position - (constant_linear_velocity * time_to_encounter)
+			var initial_obstacle_position = position - (time_to_encounter * constant_linear_velocity)
 			
 			position = initial_obstacle_position
 			
@@ -77,7 +77,7 @@ func _ready():
 	_set_children_velocity()
 
 
-func _physics_process(delta):
+func _physics_process(delta) -> void:
 	if Engine.editor_hint:
 		pass
 	else:
