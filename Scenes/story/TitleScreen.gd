@@ -29,17 +29,18 @@ func _on_StartButton_pressed():
 	
 	var current_level: String = Global.current_level
 	
-	if current_level == null or current_level.empty() or current_level == get_tree().current_scene.filename:
+	if current_level == null or current_level.empty() or current_level == filename:
 		# Load default next scene, which should be the story scene
-		error = get_tree().change_scene(next_scene)
+		error = Loader.change_scene(next_scene)
 	else:
-		error = get_tree().change_scene(current_level)
+		error = Loader.change_scene(next_scene)
 	
 	if error != OK:
 		print("Failed to load level")
 		
 		Global.update_current_level(next_scene)
-		error = get_tree().reload_current_scene()
+		
+		error = Loader.change_scene(filename)
 
 
 func _on_QuitButton_pressed():

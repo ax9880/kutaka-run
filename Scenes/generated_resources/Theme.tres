@@ -3,6 +3,9 @@
 [ext_resource path="res://fonts/TallFont.ttf" type="DynamicFontData" id=1]
 [ext_resource path="res://scenes/generated_resources/ui_elements.png" type="Texture" id=2]
 
+[sub_resource type="DynamicFont" id=12]
+font_data = ExtResource( 1 )
+
 [sub_resource type="StyleBoxFlat" id=1]
 content_margin_left = 3.0
 content_margin_right = 3.0
@@ -104,9 +107,6 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 anti_aliasing = false
 
-[sub_resource type="DynamicFont" id=12]
-font_data = ExtResource( 1 )
-
 [resource]
 default_font = SubResource( 12 )
 Button/colors/font_color = Color( 0.956863, 0.960784, 0.937255, 1 )
@@ -114,7 +114,7 @@ Button/colors/font_color_disabled = Color( 0.9, 0.9, 0.9, 0.2 )
 Button/colors/font_color_hover = Color( 0.956863, 0.960784, 0.937255, 1 )
 Button/colors/font_color_pressed = Color( 0.972549, 0.780392, 0.643137, 1 )
 Button/constants/hseparation = 2
-Button/fonts/font = null
+Button/fonts/font = SubResource( 12 )
 Button/styles/disabled = SubResource( 1 )
 Button/styles/focus = SubResource( 2 )
 Button/styles/hover = SubResource( 3 )
@@ -127,7 +127,7 @@ CheckButton/colors/font_color_hover_pressed = Color( 1, 1, 1, 1 )
 CheckButton/colors/font_color_pressed = Color( 1, 1, 1, 1 )
 CheckButton/constants/check_vadjust = 0
 CheckButton/constants/hseparation = 4
-CheckButton/fonts/font = null
+CheckButton/fonts/font = SubResource( 12 )
 CheckButton/icons/off = null
 CheckButton/icons/off_disabled = null
 CheckButton/icons/on = null
@@ -145,7 +145,7 @@ Label/constants/line_spacing = 3
 Label/constants/shadow_as_outline = 0
 Label/constants/shadow_offset_x = 1
 Label/constants/shadow_offset_y = 1
-Label/fonts/font = null
+Label/fonts/font = SubResource( 12 )
 Label/styles/normal = null
 OptionButton/colors/font_color = Color( 0.88, 0.88, 0.88, 1 )
 OptionButton/colors/font_color_disabled = Color( 0.9, 0.9, 0.9, 0.2 )
@@ -153,7 +153,7 @@ OptionButton/colors/font_color_hover = Color( 0.94, 0.94, 0.94, 1 )
 OptionButton/colors/font_color_pressed = Color( 1, 1, 1, 1 )
 OptionButton/constants/arrow_margin = 2
 OptionButton/constants/hseparation = 2
-OptionButton/fonts/font = null
+OptionButton/fonts/font = SubResource( 12 )
 OptionButton/icons/arrow = SubResource( 6 )
 OptionButton/styles/disabled = SubResource( 1 )
 OptionButton/styles/focus = SubResource( 2 )
@@ -168,7 +168,7 @@ PopupMenu/colors/font_color_hover = Color( 0.956863, 0.960784, 0.937255, 1 )
 PopupMenu/colors/font_color_separator = Color( 0.956863, 0.960784, 0.937255, 1 )
 PopupMenu/constants/hseparation = 4
 PopupMenu/constants/vseparation = 4
-PopupMenu/fonts/font = null
+PopupMenu/fonts/font = SubResource( 12 )
 PopupMenu/icons/checked = null
 PopupMenu/icons/radio_checked = SubResource( 8 )
 PopupMenu/icons/radio_unchecked = SubResource( 9 )
@@ -190,10 +190,10 @@ RichTextLabel/constants/shadow_offset_x = 1
 RichTextLabel/constants/shadow_offset_y = 1
 RichTextLabel/constants/table_hseparation = 3
 RichTextLabel/constants/table_vseparation = 3
-RichTextLabel/fonts/bold_font = null
-RichTextLabel/fonts/bold_italics_font = null
-RichTextLabel/fonts/italics_font = null
-RichTextLabel/fonts/mono_font = null
-RichTextLabel/fonts/normal_font = null
+RichTextLabel/fonts/bold_font = SubResource( 12 )
+RichTextLabel/fonts/bold_italics_font = SubResource( 12 )
+RichTextLabel/fonts/italics_font = SubResource( 12 )
+RichTextLabel/fonts/mono_font = SubResource( 12 )
+RichTextLabel/fonts/normal_font = SubResource( 12 )
 RichTextLabel/styles/focus = null
 RichTextLabel/styles/normal = null

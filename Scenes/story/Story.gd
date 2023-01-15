@@ -75,8 +75,8 @@ func _reset_label() -> void:
 
 
 func skip_dialogue() -> void:
-	if get_tree().change_scene(next_scene) != OK:
-		print("Failed to load scene!")
+	if Loader.change_scene(next_scene) != OK:
+		printerr("Failed to load scene!")
 		# TODO: reset current level in configs file
 	else:
 		Global.update_current_level(next_scene)

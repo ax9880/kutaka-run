@@ -26,6 +26,12 @@ onready var score_label := $CanvasLayer/UI/ScoreLabel
 
 onready var hp_bar := $CanvasLayer/UI/HpBar
 
+# Timestamps of frames rendered in the last second
+var times := []
+
+# Frames per second
+var fps := 0
+
 
 func _ready() -> void:
 	$CanvasLayer/UI/HpBar.max_value = player.max_hp
@@ -37,12 +43,13 @@ func _ready() -> void:
 
 
 func _process(_delta) -> void:
-	score_label.text = str(score)
+	#score_label.text = str(score)
+	_show_fps(_delta)
+	
 	hp_bar.value = player.current_hp
 	
 	if Input.is_action_just_pressed("ui_home"):
-		if get_tree().reload_current_scene() != OK:
-			print("Failed to reload scene")
+		_reload_scene()
 
 
 func game_over() -> void:
@@ -190,17 +197,21 @@ func end_pride_time() -> void:
 	yield(animation_player, "animation_finished")
 
 
+func _reload_scene() -> void:
+	if Loader.change_scene(filename) != OK:
+		print("Failed to reload scene")
+
+
 func _on_ItemPickUpArea_letter_picked_up(index: int):
 	$CanvasLayer/UI/PrideTimeUi.on_letter_picked_up(index)
 
 
 func _on_BackToMainMenu_pressed():
-	var _result = get_tree().change_scene(title_screen)
+	var _result = Loader.change_scene(title_screen)
 
 
 func _on_TryAgain_pressed():
-	if get_tree().reload_current_scene() != OK:
-			print("Failed to reload scene")
+	_reload_scene()
 
 
 func _on_LevelController_on_player_finished_level():
@@ -215,9 +226,10 @@ func _on_LevelController_on_player_finished_level():
 
 
 func _on_ContinueButton_pressed():
-	if get_tree().change_scene(next_scene) != OK:
-		print("Failed to load scene!")
-		var _error = get_tree().change_scene("res://scenes/story/TitleScreen.tscn")
+	if Loader.change_scene(next_scene) != OK:
+		printerr("Failed to load scene!")
+		
+		var _error = Loader.change_scene("res://scenes/story/TitleScreen.tscn")
 	else:
 		Global.update_score(score)
 		Global.update_current_level(next_scene)
@@ -238,3 +250,17 @@ func _on_Player_speed_boost_power_up_ended():
 	else:
 		level_controller.velocity_boost_multiplier = 1
 
+
+# https://github.com/Calinou/godot-sponza/blob/master/scripts/fps_counter.gd
+func _show_fps(_delta: float) -> void:
+	var now := OS.get_ticks_msec()
+
+	# Remove frames older than 1 second in the `times` array
+	while times.size() > 0 and times[0] <= now - 1000:
+		times.pop_front()
+
+	times.append(now)
+	fps = times.size()
+
+	# Display FPS in the label
+	score_label.text = str(fps) + " FPS"

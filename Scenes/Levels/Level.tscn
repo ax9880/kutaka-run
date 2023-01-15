@@ -102,7 +102,7 @@ pride_time_level = ExtResource( 2 )
 title_screen = "res://scenes/story/TitleScreen.tscn"
 
 [node name="LevelController" parent="." instance=ExtResource( 1 )]
-segments = [ "res://scenes/levels/level_segments/Ropeway.tscn" ]
+segments = [ "res://scenes/levels/level_segments/Floor3.tscn" ]
 
 [node name="Player" parent="." instance=ExtResource( 4 )]
 position = Vector2( 75, 96 )
@@ -118,9 +118,7 @@ rotation = -3.14159
 shape = SubResource( 1 )
 one_way_collision = true
 
-[node name="LowerBound" type="Area2D" parent="Bounds" groups=[
-"bounds",
-]]
+[node name="LowerBound" type="Area2D" parent="Bounds" groups=["bounds"]]
 position = Vector2( 0, 232 )
 monitorable = false
 
@@ -128,9 +126,7 @@ monitorable = false
 position = Vector2( 160, 16 )
 shape = SubResource( 1 )
 
-[node name="LeftBound" type="Area2D" parent="Bounds" groups=[
-"bounds",
-]]
+[node name="LeftBound" type="Area2D" parent="Bounds" groups=["bounds"]]
 position = Vector2( -48, 120 )
 monitorable = false
 
