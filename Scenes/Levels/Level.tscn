@@ -122,6 +122,7 @@ one_way_collision = true
 "bounds",
 ]]
 position = Vector2( 0, 232 )
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/LowerBound"]
 position = Vector2( 160, 16 )
@@ -131,12 +132,14 @@ shape = SubResource( 1 )
 "bounds",
 ]]
 position = Vector2( -48, 120 )
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/LeftBound"]
 shape = SubResource( 2 )
 
 [node name="RightBound" type="Area2D" parent="Bounds"]
 position = Vector2( 368, 120 )
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/RightBound"]
 shape = SubResource( 2 )
