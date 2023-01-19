@@ -7,6 +7,7 @@ export(int) var index: int = 0
 
 func play_default_animation() -> void:
 	animated_sprite.play("default")
+	
 	animated_sprite.stop()
 	animated_sprite.frame = index
 

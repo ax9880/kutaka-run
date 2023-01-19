@@ -103,23 +103,19 @@ func _on_Coin_area_entered(area: Area2D):
 			tween.start()
 
 
-func _on_VisibilityEnabler2D_screen_entered():
-	Utils.enable_object($CollisionShape2D)
+func _disable_object() -> void:
+	Utils.disable_object($CollisionShape2D)
 	
-	play_appear_animation()
+	monitoring = false
+	monitorable = false
+
+
+func _on_VisibilityNotifier2D_screen_entered():
+	Utils.enable_object($CollisionShape2D)
 	
 	monitoring = true
 	monitorable = true
 
 
-func _on_VisibilityEnabler2D_screen_exited():
+func _on_VisibilityNotifier2D_screen_exited():
 	_disable_object()
-
-
-func _disable_object() -> void:
-	Utils.disable_object($CollisionShape2D)
-	
-	$AnimatedSprite.stop()
-	
-	monitoring = false
-	monitorable = false
