@@ -86,7 +86,6 @@ func _physics_process(delta):
 
 func resume() -> void:
 	$ParallaxBackground.resume()
-	Utils.enable_object($ItemActivationArea2D/CollisionShape2D)
 	
 	tween.interpolate_property(self, "velocity_multiplier",
 			velocity_multiplier, 1,
