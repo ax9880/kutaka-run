@@ -11,7 +11,7 @@
 [ext_resource path="res://scenes/items/letters/TLetter.tscn" type="PackedScene" id=9]
 [ext_resource path="res://scenes/items/CornKernel.tscn" type="PackedScene" id=10]
 [ext_resource path="res://scenes/items/letters/RLetter.tscn" type="PackedScene" id=11]
-[ext_resource path="res://scenes/MovingPlatform.tscn" type="PackedScene" id=12]
+[ext_resource path="res://scenes/platforms/MovingPlatform.tscn" type="PackedScene" id=12]
 [ext_resource path="res://scenes/levels/foreground_tileset.tres" type="TileSet" id=13]
 [ext_resource path="res://scenes/levels/level_segments/WaterArea2D.gd" type="Script" id=14]
 
