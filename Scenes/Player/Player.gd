@@ -65,12 +65,6 @@ export(float) var max_x_velocity: float = 50
 # Controller proportional gain
 export(float) var kp: float = 1
 
-# Integral gain
-export(float) var ki: float = 0
-
-# Derivative gain
-export(float) var kd: float = 0
-
 # Max HP/energy
 export(float, 0, 300, 1) var max_hp: int = 100
 
@@ -100,12 +94,6 @@ var current_max_jumps: int = 0
 
 # Number of extra jumps. TODO: Check if this can replace the use of current_max_jumps
 var extra_jumps: int = 0
-
-# Previous error for the PID controller
-var previous_error: float = 0
-
-# Cumulative integral term for the PID controller
-var integral_term: float = 0
 
 # Current HP
 var current_hp: float = 0
@@ -169,12 +157,9 @@ func _ready():
 	animation_player.play_run_animation()
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta):
+func _physics_process(delta: float) -> void:
 	position_label.text = "(%.2f, %.2f)" % [position.x, position.y]
-
-
-func _physics_process(delta):
+	
 	match(current_state):
 		STATE.IDLE, STATE.JUMP, STATE.DOUBLE_JUMP, STATE.SLIDE:
 			previous_is_on_floor = is_on_floor()
@@ -235,13 +220,8 @@ func _is_colliding_with_any_shape() -> bool:
 	return intersections.size() > 0
 
 
-func _get_controller_output(error: float, delta: float) -> float:
-	integral_term += error * delta
-	var derivative = (error - previous_error) / delta
-	
-	previous_error = error
-	
-	return kp * error + ki * integral_term + kd * derivative
+func _get_controller_output(error: float, _delta: float) -> float:
+	return kp * error
 
 
 func _control_x_position(delta: float) -> void:
@@ -249,7 +229,6 @@ func _control_x_position(delta: float) -> void:
 	
 	if in_water:
 		velocity.x = -max_x_velocity
-		pass
 	else:
 		velocity.x = clamp(_get_controller_output(error, delta), -max_x_velocity, max_x_velocity)
 
@@ -273,7 +252,7 @@ func _move_player():
 			# Do it only once
 			break
 	
-	#velocity = move_and_slide(velocity, Vector2.UP)
+	#velocity = move_and_slide_with_snap(velocity, Vector2(0, 32), Vector2.UP)
 	velocity = move_and_slide_with_snap(velocity, Vector2.DOWN, Vector2.UP)
 
 
@@ -441,6 +420,10 @@ func _pick_next_state():
 		if is_dead():
 			self.current_state = STATE.DEAD
 		else:
+			if not previous_is_on_floor:
+				# Landed
+				animation_player.play_landing_animation()
+		
 			jumps = 0
 			
 			if Input.is_action_just_pressed("ui_select"):
@@ -486,6 +469,8 @@ func set_current_state(new_state) -> void:
 			animation_player.play_jump_animation()
 			
 			_jump()
+			
+			# First jump
 		STATE.DOUBLE_JUMP:
 			activate_standing_collisions()
 			animation_player.play_double_jump_animation()
