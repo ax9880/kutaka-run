@@ -87,6 +87,10 @@ Utils="*res://scenes/Utils.gd"
 Global="*res://scenes/Global.gd"
 Loader="*res://scenes/Loader.gd"
 
+[debug]
+
+gdscript/warnings/unused_class_variable=true
+
 [display]
 
 window/size/width=320
@@ -121,6 +125,10 @@ ui_down={
  ]
 }
 
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
 [layer_names]
 
 2d_physics/layer_1="players"
@@ -138,7 +146,10 @@ common/enable_pause_aware_picking=true
 
 [rendering]
 
+quality/driver/driver_name="GLES2"
+quality/intended_usage/framebuffer_allocation.mobile=0
 2d/snapping/use_gpu_pixel_snap=true
+quality/shadows/filter_mode=0
 quality/filters/anisotropic_filter_level=1
 environment/default_environment="res://default_env.tres"
 quality/dynamic_fonts/use_oversampling=false
