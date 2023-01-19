@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=2]
+[gd_scene load_steps=6 format=2]
 
 [ext_resource path="res://scenes/levels/level_controllers/LevelController.gd" type="Script" id=1]
 [ext_resource path="res://scenes/levels/level_controllers/ParallaxBackground.gd" type="Script" id=2]
@@ -18,9 +18,6 @@ tracks/0/keys = {
 "update": 0,
 "values": [ 1.0, 0.75, 1.0 ]
 }
-
-[sub_resource type="RectangleShape2D" id=2]
-extents = Vector2( 288, 176 )
 
 [node name="LevelController" type="Node2D"]
 script = ExtResource( 1 )
@@ -51,17 +48,3 @@ centered = false
 "anims/Decrease then increase level speed" = SubResource( 1 )
 
 [node name="Tween" type="Tween" parent="."]
-
-[node name="ItemActivationArea2D" type="Area2D" parent="."]
-visible = false
-input_pickable = false
-monitorable = false
-collision_layer = 0
-collision_mask = 4
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ItemActivationArea2D"]
-position = Vector2( 240, 128 )
-shape = SubResource( 2 )
-
-[connection signal="area_entered" from="ItemActivationArea2D" to="." method="_on_ItemActivationArea2D_area_entered"]
-[connection signal="area_exited" from="ItemActivationArea2D" to="." method="_on_ItemActivationArea2D_area_exited"]

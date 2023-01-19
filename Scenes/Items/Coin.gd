@@ -108,6 +108,7 @@ func _on_VisibilityEnabler2D_screen_entered():
 	
 	play_appear_animation()
 	
+	monitoring = true
 	monitorable = true
 
 
@@ -120,4 +121,5 @@ func _disable_object() -> void:
 	
 	$AnimatedSprite.stop()
 	
+	monitoring = false
 	monitorable = false

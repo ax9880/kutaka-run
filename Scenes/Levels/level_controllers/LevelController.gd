@@ -62,10 +62,12 @@ func _ready() -> void:
 
 
 func _physics_process(delta):
-	for segment in loaded_segments:
-		segment.position.x += -velocity * velocity_multiplier * velocity_boost_multiplier * delta
+	var displacement = -velocity * velocity_multiplier * velocity_boost_multiplier * delta
 	
-	var front_segment = loaded_segments.front() as LevelSegment
+	for segment in loaded_segments:
+		segment.position.x += displacement
+	
+	var front_segment: LevelSegment = loaded_segments.front()
 	
 	# If node is beyond the screen
 	if (front_segment.position.x + front_segment_width) < 0:
@@ -104,8 +106,6 @@ func stop(stop_time_seconds: float = 0.5) -> void:
 			Tween.TRANS_SINE, Tween.EASE_IN_OUT)
 		
 	tween.start()
-	
-	Utils.disable_object($ItemActivationArea2D/CollisionShape2D)
 
 
 func show_background() -> void:
@@ -153,14 +153,3 @@ func lower_speed(is_player_dead: bool) -> void:
 
 func on_player_finished_level() -> void:
 	emit_signal("on_player_finished_level")
-
-
-func _on_ItemActivationArea2D_area_entered(area: Area2D):
-	if not area.is_in_group("player"):
-		area.set_deferred("monitoring", true)
-		area.set_deferred("monitorable", true)
-
-
-func _on_ItemActivationArea2D_area_exited(area: Area2D):
-	if not area.is_in_group("player"):
-		area.set_deferred("monitoring", false)
