@@ -43,21 +43,25 @@ func _play_pick_up_animation() -> void:
 	pick_up_animated_sprite.play("default")
 
 
-func _on_VisibilityNotifier2D_screen_entered():
+func on_screen_enter():
 	Utils.enable_object($CollisionShape2D)
-	
-	monitoring = true
 	
 	$AnimatedSprite.play()
 	
 	show()
 
 
-func _on_VisibilityNotifier2D_screen_exited():
+func on_screen_exit():
 	Utils.disable_object($CollisionShape2D)
-	
-	monitoring = false
 	
 	$AnimatedSprite.stop()
 	
 	hide()
+
+
+func _on_VisibilityNotifier2D_screen_entered():
+	on_screen_enter()
+
+
+func _on_VisibilityNotifier2D_screen_exited():
+	on_screen_exit()

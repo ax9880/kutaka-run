@@ -10,15 +10,14 @@ export(float) var magnet_speed_y: float = 400
 # so it may contain invalid instances or object queued for deletion
 var controlled_items := []
 
-var active := false
-
 var is_queued_to_stop := false
 
 
+func _ready():
+	set_physics_process(false)
+
+
 func _physics_process(delta):
-	if !active:
-		return
-	
 	var items_controlled_this_frame := []
 	
 	for item in controlled_items:
@@ -30,13 +29,18 @@ func _physics_process(delta):
 	if items_controlled_this_frame.empty() and is_queued_to_stop:
 		stop()
 	else:
+		var magnet_speed_x_delta = magnet_speed_x * delta
+		var magnet_speed_y_delta = magnet_speed_y * delta
+		
 		for item in items_controlled_this_frame:
 			var error: Vector2 = global_position - item.global_position
-			var error_normalized := error.normalized()
+			var error_normalized := error.normalized() # Use sign instead of normalizing every frame?
 			
-			var correction := Vector2(error_normalized.x * magnet_speed_x * delta, error_normalized.y * magnet_speed_y * delta)
+			var correction := Vector2(error_normalized.x * magnet_speed_x_delta, error_normalized.y * magnet_speed_y_delta)
 			
 			item.position += correction
+		
+		controlled_items = items_controlled_this_frame
 
 
 func _is_item_valid(item: Coin) -> bool:
@@ -46,12 +50,13 @@ func _is_item_valid(item: Coin) -> bool:
 func start_effect(_item_pick_up_area: ItemPickUpArea) -> void:
 	Utils.enable_object($DetectionArea/CollisionShape2D)
 	
+	set_physics_process(true)
+	
 	$Timer.start()
-	active = true
 
 
 func stop() -> void:
-	active = false
+	set_physics_process(false)
 	
 	.stop()
 

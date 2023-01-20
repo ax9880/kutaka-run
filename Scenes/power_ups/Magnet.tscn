@@ -14,6 +14,8 @@ extents = Vector2( 8, 120 )
 [node name="Magnet" instance=ExtResource( 1 )]
 script = ExtResource( 2 )
 power_up_type = "Magnet"
+magnet_speed_x = 30.0
+magnet_speed_y = 400.0
 
 [node name="AnimatedSprite" parent="." index="0"]
 animation = "magnet"
@@ -26,9 +28,9 @@ texture = SubResource( 1 )
 [node name="DetectionArea" type="Area2D" parent="." index="5"]
 visible = false
 position = Vector2( 24, 0 )
-monitorable = false
 collision_layer = 0
 collision_mask = 4
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" index="0"]
 position = Vector2( 24, 0 )
