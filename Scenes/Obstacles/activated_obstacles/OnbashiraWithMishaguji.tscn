@@ -3,10 +3,6 @@
 [ext_resource path="res://scenes/obstacles/activated_obstacles/onbashira_with_mishaguji.png" type="Texture" id=1]
 [ext_resource path="res://scenes/obstacles/activated_obstacles/ActivatedObstacle.tscn" type="PackedScene" id=2]
 
-[sub_resource type="AtlasTexture" id=1]
-atlas = ExtResource( 1 )
-region = Rect2( 0, 0, 96, 162 )
-
 [sub_resource type="AtlasTexture" id=2]
 atlas = ExtResource( 1 )
 region = Rect2( 96, 0, 96, 162 )
@@ -23,17 +19,21 @@ region = Rect2( 96, 162, 96, 162 )
 atlas = ExtResource( 1 )
 region = Rect2( 0, 324, 96, 162 )
 
+[sub_resource type="AtlasTexture" id=1]
+atlas = ExtResource( 1 )
+region = Rect2( 0, 0, 96, 162 )
+
 [sub_resource type="SpriteFrames" id=6]
 animations = [ {
-"frames": [ SubResource( 1 ) ],
-"loop": false,
-"name": "default",
-"speed": 5.0
-}, {
 "frames": [ SubResource( 2 ), SubResource( 3 ), SubResource( 4 ), SubResource( 5 ) ],
 "loop": false,
 "name": "activation",
 "speed": 12.0
+}, {
+"frames": [ SubResource( 1 ) ],
+"loop": false,
+"name": "default",
+"speed": 5.0
 } ]
 
 [sub_resource type="RectangleShape2D" id=7]
@@ -49,9 +49,5 @@ animation = "activation"
 position = Vector2( 48, 80 )
 shape = SubResource( 7 )
 
-[node name="DetectionArea2D" parent="." index="2"]
-visible = true
-
 [node name="CollisionShape2D" parent="DetectionArea2D" index="0"]
-visible = false
-position = Vector2( -104, 112 )
+position = Vector2( -104, 64 )

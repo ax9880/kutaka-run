@@ -48,8 +48,12 @@ func _on_CollisionArea2D_area_entered(area):
 
 func _on_VisibilityNotifier2D_screen_entered():
 	$Obstacle/CollisionArea2D.monitoring = true
+	
+	show()
 
 
 func _on_VisibilityNotifier2D_screen_exited():
 	if not transformed_into_coins:
 		$Obstacle/CollisionArea2D.monitoring = false
+		
+		hide()

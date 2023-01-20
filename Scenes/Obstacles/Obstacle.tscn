@@ -21,9 +21,9 @@ centered = false
 region_rect = Rect2( 544, 32, 32, 32 )
 
 [node name="CollisionArea2D" type="Area2D" parent="Obstacle"]
+collision_layer = 8
 input_pickable = false
 monitorable = false
-collision_layer = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacle/CollisionArea2D"]
 position = Vector2( 16, 20 )

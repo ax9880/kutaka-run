@@ -102,7 +102,8 @@ pride_time_level = ExtResource( 2 )
 title_screen = "res://scenes/story/TitleScreen.tscn"
 
 [node name="LevelController" parent="." instance=ExtResource( 1 )]
-segments = [ "res://scenes/levels/level_segments/Floor3.tscn" ]
+segments_to_load = 2
+segments = [ "res://scenes/levels/level_segments/MoriyaTemple.tscn" ]
 
 [node name="Player" parent="." instance=ExtResource( 4 )]
 position = Vector2( 75, 96 )
@@ -120,6 +121,7 @@ one_way_collision = true
 
 [node name="LowerBound" type="Area2D" parent="Bounds" groups=["bounds"]]
 position = Vector2( 0, 232 )
+input_pickable = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/LowerBound"]
@@ -128,6 +130,7 @@ shape = SubResource( 1 )
 
 [node name="LeftBound" type="Area2D" parent="Bounds" groups=["bounds"]]
 position = Vector2( -48, 120 )
+input_pickable = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/LeftBound"]
@@ -135,6 +138,7 @@ shape = SubResource( 2 )
 
 [node name="RightBound" type="Area2D" parent="Bounds"]
 position = Vector2( 368, 120 )
+input_pickable = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/RightBound"]
@@ -164,9 +168,6 @@ __meta__ = {
 anchor_right = 1.0
 anchor_bottom = 1.0
 theme = ExtResource( 6 )
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="ScoreLabel" type="RichTextLabel" parent="CanvasLayer/UI"]
 margin_left = 16.0
@@ -213,9 +214,6 @@ stretch_margin_left = 8
 stretch_margin_top = 8
 stretch_margin_right = 8
 stretch_margin_bottom = 8
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer/UI"]
 visible = false

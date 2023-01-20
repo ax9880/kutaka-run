@@ -29,12 +29,14 @@ func _on_VisibilityNotifier2D_screen_exited() -> void:
 
 
 func on_screen_enter() -> void:
-	$AnimatedSprite.play()
+	$AnimatedSprite.play("default")
 	
 	$CollisionArea2D.monitoring = true
 	$DetectionArea2D.monitoring = true
 	
 	set_physics_process(true)
+	
+	show()
 
 
 func on_screen_exit() -> void:
@@ -44,3 +46,5 @@ func on_screen_exit() -> void:
 	$DetectionArea2D.monitoring = false
 	
 	set_physics_process(false)
+	
+	hide()

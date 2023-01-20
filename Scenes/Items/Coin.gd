@@ -115,7 +115,11 @@ func _on_VisibilityNotifier2D_screen_entered():
 	
 	monitoring = true
 	monitorable = true
+	
+	show()
 
 
 func _on_VisibilityNotifier2D_screen_exited():
 	_disable_object()
+	
+	hide()

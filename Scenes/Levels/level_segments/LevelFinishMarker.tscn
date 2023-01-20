@@ -16,8 +16,8 @@ centered = false
 script = ExtResource( 2 )
 
 [node name="DetectionArea2D" type="Area2D" parent="."]
+input_pickable = false
 monitorable = false
-collision_layer = 5
 __meta__ = {
 "_edit_lock_": true
 }

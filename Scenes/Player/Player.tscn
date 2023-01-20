@@ -428,6 +428,7 @@ region_rect = Rect2( 0, 0, 32, 48 )
 
 [node name="ItemPickUpArea" type="Area2D" parent="." groups=["player"]]
 collision_mask = 4
+input_pickable = false
 monitoring = false
 script = ExtResource( 3 )
 
@@ -443,6 +444,7 @@ disabled = true
 [node name="HitboxArea2D" type="Area2D" parent="." groups=["hitbox"]]
 visible = false
 collision_mask = 8
+input_pickable = false
 monitoring = false
 script = ExtResource( 9 )
 
