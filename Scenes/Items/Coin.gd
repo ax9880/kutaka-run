@@ -23,6 +23,10 @@ onready var tween := $Tween
 
 onready var animated_sprite := $AnimatedSprite
 
+onready var shape := $CollisionShape2D
+
+onready var pick_up_sound: AudioStreamPlayer = $PickUpSound
+
 ## Private members
 
 # Item to transform when transform() is called
@@ -47,8 +51,7 @@ func play_appear_animation() -> void:
 
 # Get the extents of the collision shape
 func get_extents() -> Vector2:
-	var shape = ($CollisionShape2D.shape as RectangleShape2D)
-	
+	# shape as as RectangleShape2D
 	return shape.extents
 
 
@@ -73,7 +76,8 @@ func _on_AnimatedSprite_animation_finished():
 		play_default_animation()
 	elif animated_sprite.animation == "transform":
 		hide()
-		Utils.disable_object($CollisionShape2D)
+		
+		Utils.disable_object(shape)
 		
 		# Add the new scene to the parent
 		var scene = item_to_transform_to.instance() as Node2D
@@ -86,35 +90,30 @@ func _on_AnimatedSprite_animation_finished():
 
 func _on_Coin_area_entered(area: Area2D):
 	if area.is_in_group("player"):
-		if area.has_method(PICK_UP_ITEM_METHOD_NAME):
-			area.call(PICK_UP_ITEM_METHOD_NAME, score)
-			
-			is_picked_up = true
-			
-			animated_sprite.play("pick up")
-			$PickUpSound.play()
-			
-			# Fade out the sprite
-			tween.interpolate_property(self, "modulate",
-				modulate, TRANSPARENT_MODULATE_COLOR,
-				fade_out_time_seconds,
-				Tween.TRANS_LINEAR, Tween.EASE_IN_OUT)
-			
-			tween.start()
+		# Watch out, not checking if area has method. Area must have method
+		# or it will raise an error
+		area.pick_up_item(score)
+		
+		is_picked_up = true
+		
+		animated_sprite.play("pick up")
+		pick_up_sound.play()
+		
+		# Fade out the sprite
+		tween.interpolate_property(self, "modulate",
+			modulate, TRANSPARENT_MODULATE_COLOR,
+			fade_out_time_seconds,
+			Tween.TRANS_LINEAR, Tween.EASE_IN_OUT)
+		
+		tween.start()
 
 
 func _disable_object() -> void:
-	Utils.disable_object($CollisionShape2D)
-	
-	monitoring = false
-	monitorable = false
+	Utils.disable_object(shape)
 
 
 func _on_VisibilityNotifier2D_screen_entered():
-	Utils.enable_object($CollisionShape2D)
-	
-	monitoring = true
-	monitorable = true
+	Utils.enable_object(shape)
 	
 	show()
 
