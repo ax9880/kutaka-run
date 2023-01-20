@@ -27,7 +27,6 @@ func set_sliding() -> void:
 
 func disable_hitbox() -> void:
 	set_collision_layer_bit(0, false)
-	set_collision_mask_bit(3, false)
 	
 	Utils.disable_object(standing_shape_2d)
 	Utils.disable_object(sliding_shape_2d)
@@ -35,4 +34,3 @@ func disable_hitbox() -> void:
 
 func enable_hitbox() -> void:
 	set_collision_layer_bit(0, true)
-	set_collision_mask_bit(3, true)
