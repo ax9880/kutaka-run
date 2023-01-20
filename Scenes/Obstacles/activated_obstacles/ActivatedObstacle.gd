@@ -31,6 +31,9 @@ func _on_VisibilityNotifier2D_screen_exited() -> void:
 func on_screen_enter() -> void:
 	$AnimatedSprite.play("default")
 	
+	Utils.enable_object($CollisionArea2D/CollisionShape2D)
+	Utils.enable_object($DetectionArea2D/CollisionShape2D)
+	
 	$CollisionArea2D.monitoring = true
 	$DetectionArea2D.monitoring = true
 	
@@ -41,6 +44,9 @@ func on_screen_enter() -> void:
 
 func on_screen_exit() -> void:
 	$AnimatedSprite.stop()
+	
+	Utils.disable_object($CollisionArea2D/CollisionShape2D)
+	Utils.disable_object($DetectionArea2D/CollisionShape2D)
 	
 	$CollisionArea2D.monitoring = false
 	$DetectionArea2D.monitoring = false

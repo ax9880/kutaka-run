@@ -66,7 +66,8 @@ frames = SubResource( 10 )
 centered = false
 
 [node name="CollisionArea2D" type="Area2D" parent="."]
-collision_layer = 8
+collision_layer = 0
+input_pickable = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionArea2D"]
@@ -75,6 +76,7 @@ shape = SubResource( 11 )
 
 [node name="DetectionArea2D" type="Area2D" parent="."]
 collision_layer = 8
+input_pickable = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea2D"]
@@ -82,6 +84,7 @@ position = Vector2( -104, 8 )
 shape = SubResource( 12 )
 
 [node name="VisibilityNotifier2D" type="VisibilityNotifier2D" parent="."]
+visible = false
 position = Vector2( -28, 91 )
 scale = Vector2( 10.8, 10.1 )
 

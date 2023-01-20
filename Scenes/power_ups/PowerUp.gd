@@ -44,12 +44,20 @@ func _play_pick_up_animation() -> void:
 
 
 func _on_VisibilityNotifier2D_screen_entered():
+	Utils.enable_object($CollisionShape2D)
+	
 	monitoring = true
 	
 	$AnimatedSprite.play()
+	
+	show()
 
 
 func _on_VisibilityNotifier2D_screen_exited():
+	Utils.disable_object($CollisionShape2D)
+	
 	monitoring = false
 	
 	$AnimatedSprite.stop()
+	
+	hide()

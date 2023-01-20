@@ -71,10 +71,14 @@ func _on_PlayerDetectionArea2D_area_entered(area):
 func on_screen_enter() -> void:
 	.on_screen_enter()
 	
+	Utils.enable_object($PlayerDetectionArea2D/CollisionShape2D)
+	
 	$PlayerDetectionArea2D.monitoring = true
 
 
 func on_screen_exit() -> void:
 	.on_screen_exit()
+	
+	Utils.disable_object($PlayerDetectionArea2D/CollisionShape2D)
 	
 	$PlayerDetectionArea2D.monitoring = false

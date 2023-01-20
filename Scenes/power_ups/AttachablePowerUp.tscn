@@ -10,6 +10,7 @@ region = Rect2( 0, 0, 16, 16 )
 
 [node name="AttachablePowerUp" instance=ExtResource( 1 )]
 script = ExtResource( 2 )
+power_up_type = "ExtraJump"
 
 [node name="AttachableSprite" type="Sprite" parent="." index="4"]
 visible = false

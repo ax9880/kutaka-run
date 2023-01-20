@@ -378,7 +378,7 @@ extents = Vector2( 8, 20 )
 extents = Vector2( 12, 8 )
 
 [node name="Player" type="KinematicBody2D" groups=["player"]]
-collision_mask = 15
+collision_mask = 14
 script = ExtResource( 2 )
 target_x = 75
 kp = 25.0
@@ -443,7 +443,7 @@ disabled = true
 
 [node name="HitboxArea2D" type="Area2D" parent="." groups=["hitbox"]]
 visible = false
-collision_mask = 8
+collision_mask = 0
 input_pickable = false
 monitoring = false
 script = ExtResource( 9 )

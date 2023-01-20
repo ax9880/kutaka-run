@@ -6,9 +6,17 @@
 [ext_resource path="res://scenes/power_ups/chicken_food.png" type="Texture" id=4]
 [ext_resource path="res://scenes/power_ups/power_up_pick_up.png" type="Texture" id=5]
 
+[sub_resource type="AtlasTexture" id=7]
+atlas = ExtResource( 1 )
+region = Rect2( 24, 0, 24, 24 )
+
 [sub_resource type="AtlasTexture" id=1]
 atlas = ExtResource( 1 )
 region = Rect2( 0, 0, 24, 24 )
+
+[sub_resource type="AtlasTexture" id=11]
+atlas = ExtResource( 1 )
+region = Rect2( 0, 24, 24, 24 )
 
 [sub_resource type="AtlasTexture" id=2]
 atlas = ExtResource( 1 )
@@ -30,10 +38,6 @@ region = Rect2( 0, 24, 24, 24 )
 atlas = ExtResource( 5 )
 region = Rect2( 24, 24, 24, 24 )
 
-[sub_resource type="AtlasTexture" id=7]
-atlas = ExtResource( 1 )
-region = Rect2( 24, 0, 24, 24 )
-
 [sub_resource type="AtlasTexture" id=8]
 atlas = ExtResource( 4 )
 region = Rect2( 0, 0, 32, 32 )
@@ -46,15 +50,21 @@ region = Rect2( 32, 0, 32, 32 )
 atlas = ExtResource( 4 )
 region = Rect2( 0, 32, 32, 32 )
 
-[sub_resource type="AtlasTexture" id=11]
-atlas = ExtResource( 1 )
-region = Rect2( 0, 24, 24, 24 )
-
 [sub_resource type="SpriteFrames" id=12]
 animations = [ {
+"frames": [ SubResource( 7 ) ],
+"loop": false,
+"name": "corn",
+"speed": 5.0
+}, {
 "frames": [ SubResource( 1 ) ],
 "loop": false,
 "name": "default",
+"speed": 5.0
+}, {
+"frames": [ SubResource( 11 ) ],
+"loop": false,
+"name": "extra jump",
 "speed": 5.0
 }, {
 "frames": [ SubResource( 2 ) ],
@@ -67,20 +77,10 @@ animations = [ {
 "name": "pick up",
 "speed": 12.0
 }, {
-"frames": [ SubResource( 7 ) ],
-"loop": false,
-"name": "corn",
-"speed": 5.0
-}, {
 "frames": [ SubResource( 8 ), SubResource( 9 ), SubResource( 10 ) ],
 "loop": true,
 "name": "potion",
 "speed": 12.0
-}, {
-"frames": [ SubResource( 11 ) ],
-"loop": false,
-"name": "extra jump",
-"speed": 5.0
 } ]
 
 [sub_resource type="RectangleShape2D" id=13]
@@ -126,8 +126,8 @@ tracks/0/keys = {
 }
 
 [node name="PowerUp" type="Area2D"]
+collision_layer = 0
 monitorable = false
-collision_layer = 4
 script = ExtResource( 2 )
 
 [node name="AnimatedSprite" type="AnimatedSprite" parent="."]

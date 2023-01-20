@@ -52,7 +52,7 @@ input_pickable = false
 
 [node name="PlayerDetectionArea2D" type="Area2D" parent="." index="3"]
 position = Vector2( -320, 0 )
-collision_layer = 8
+collision_layer = 0
 input_pickable = false
 monitorable = false
 __meta__ = {
@@ -74,7 +74,6 @@ __meta__ = {
 }
 
 [node name="VisibilityNotifier2D" parent="." index="5"]
-visible = false
 position = Vector2( -129, 0 )
 scale = Vector2( 25.7, 32 )
 

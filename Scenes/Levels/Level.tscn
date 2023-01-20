@@ -102,7 +102,6 @@ pride_time_level = ExtResource( 2 )
 title_screen = "res://scenes/story/TitleScreen.tscn"
 
 [node name="LevelController" parent="." instance=ExtResource( 1 )]
-segments_to_load = 2
 segments = [ "res://scenes/levels/level_segments/MoriyaTemple.tscn" ]
 
 [node name="Player" parent="." instance=ExtResource( 4 )]
