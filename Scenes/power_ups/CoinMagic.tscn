@@ -5,3 +5,7 @@
 
 [node name="CoinMagic" instance=ExtResource( 1 )]
 script = ExtResource( 2 )
+
+[node name="VisibilityNotifier2D" parent="." index="4"]
+position = Vector2( 120, 0 )
+scale = Vector2( 13.6, 1.6 )
