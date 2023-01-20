@@ -46,7 +46,6 @@ func _process(_delta: float) -> void:
 				
 				pass
 			else:
-				# show error
 				printerr("Error loading scene")
 				
 				loader = null
