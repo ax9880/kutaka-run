@@ -7,7 +7,7 @@ class_name LevelController
 # Level horizontal velocity. 3.5 tiles per second (in tutorial)
 export(float, 0, 10, 0.1) var velocity_tiles_per_second: float = Utils.DEFAULT_PLAYER_VELOCITY # 4
 
-export(float) var velocity_multiplier: float = 1
+export(float) var velocity_multiplier: float = 1.0
 
 # Amount of scenes to load when the level is instantiated
 export(int) var segments_to_load: int = 1
@@ -70,7 +70,7 @@ func _physics_process(delta):
 	var front_segment: LevelSegment = loaded_segments.front()
 	
 	# If node is beyond the screen
-	if (front_segment.position.x + front_segment_width) < 0:
+	if (front_segment.position.x + front_segment_width) < 0.0:
 		# Remove and delete old scene
 		loaded_segments.pop_front()
 		
@@ -88,7 +88,7 @@ func resume() -> void:
 	$ParallaxBackground.resume()
 	
 	tween.interpolate_property(self, "velocity_multiplier",
-			velocity_multiplier, 1,
+			velocity_multiplier, 1.0,
 			0.5,
 			Tween.TRANS_SINE, Tween.EASE_IN_OUT)
 		
@@ -100,7 +100,7 @@ func stop(stop_time_seconds: float = 0.5) -> void:
 	$ParallaxBackground.stop()
 	
 	tween.interpolate_property(self, "velocity_multiplier",
-			velocity_multiplier, 0,
+			velocity_multiplier, 0.0,
 			stop_time_seconds,
 			Tween.TRANS_SINE, Tween.EASE_IN_OUT)
 		
