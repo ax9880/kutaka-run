@@ -158,7 +158,8 @@ func _ready():
 
 
 func _physics_process(delta: float) -> void:
-	position_label.text = "(%.2f, %.2f)" % [position.x, position.y]
+	if position_label.visible:
+		position_label.text = "(%.2f, %.2f)" % [position.x, position.y]
 	
 	match(current_state):
 		STATE.IDLE, STATE.JUMP, STATE.DOUBLE_JUMP, STATE.SLIDE:
@@ -225,7 +226,7 @@ func _get_controller_output(error: float, _delta: float) -> float:
 
 
 func _control_x_position(delta: float) -> void:
-	var error = target_x - position.x
+	var error: float = target_x - position.x
 	
 	if in_water:
 		velocity.x = -max_x_velocity
@@ -294,6 +295,9 @@ func stop_hp_timer() -> void:
 
 
 func on_obstacle_hit(damage: float) -> void:
+	if is_dead():
+		return
+	
 	reduce_hp(damage)
 	
 	var is_dead = is_dead()
@@ -307,6 +311,8 @@ func on_obstacle_hit(damage: float) -> void:
 		animation_player.play_dead_animation()
 		
 		_disable_obstacle_collisions()
+		
+		hitbox_area_2d.disable_hitbox()
 	else:
 		if current_state == STATE.SLIDE:
 			animation_player.play_slide_hit_animation()
@@ -497,6 +503,8 @@ func set_current_state(new_state) -> void:
 			
 			item_pick_up_area.disable_pick_up_area()
 			item_pick_up_area.stop_all_power_ups()
+			
+			hitbox_area_2d.disable_hitbox()
 			
 			velocity.x = 0
 			
