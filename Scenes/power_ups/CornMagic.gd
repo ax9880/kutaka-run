@@ -37,6 +37,7 @@ onready var timer: Timer = $Timer
 
 var timeout: bool = false
 
+
 # Inherited from PowerUp. Activates the transform effect on all the items
 # found within the search area.
 func activate(_area: Area2D) -> void:
@@ -111,5 +112,13 @@ func _apply_chain_transform() -> void:
 		print("Failed to start tween to chain transformations")
 
 
+func on_screen_enter():
+	.on_screen_enter()
+	
+	Utils.enable_object($SearchArea/SearchShape)
+
+
 func _on_Timer_timeout():
 	timeout = true
+	
+	Utils.disable_object($SearchArea/SearchShape)
