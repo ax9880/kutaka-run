@@ -445,7 +445,9 @@ func _pick_next_state():
 		self.current_state = STATE.DOUBLE_JUMP
 	elif not Input.is_action_pressed("ui_down"):
 		# If falling and sliding, keep sliding, unless the player lets go of the slide button
-		if Input.is_action_just_released("ui_down"):
+		# If you die while jumping and let go of the slide button, the idle state animation will
+		# play. So we check that the player is alive before changing the state
+		if Input.is_action_just_released("ui_down") and not is_dead():
 			self.current_state = STATE.IDLE
 	else:
 		pass
