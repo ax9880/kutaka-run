@@ -51,8 +51,9 @@ func play_appear_animation() -> void:
 
 # Get the extents of the collision shape
 func get_extents() -> Vector2:
-	# shape as as RectangleShape2D
-	return shape.extents
+	var rectangle_shape = (shape.shape as RectangleShape2D)
+	
+	return rectangle_shape.extents
 
 
 func transform_into(scene: PackedScene) -> void:
