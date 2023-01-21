@@ -402,6 +402,22 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
+[node name="JumpButton" type="Button" parent="CanvasLayer/UI"]
+modulate = Color( 1, 1, 1, 0.501961 )
+margin_left = 8.0
+margin_top = 136.0
+margin_right = 72.0
+margin_bottom = 174.0
+text = "JUMP"
+
+[node name="SlideButton" type="Button" parent="CanvasLayer/UI"]
+modulate = Color( 1, 1, 1, 0.501961 )
+margin_left = 248.0
+margin_top = 136.0
+margin_right = 312.0
+margin_bottom = 174.0
+text = "SLIDE"
+
 [node name="Timer" type="Timer" parent="."]
 
 [node name="LevelMusic" type="AudioStreamPlayer" parent="."]
@@ -443,6 +459,10 @@ one_shot = true
 [connection signal="pressed" from="CanvasLayer/UI/DeadMenu/DeadPanel/TryAgain" to="." method="_on_TryAgain_pressed"]
 [connection signal="pressed" from="CanvasLayer/UI/FinishMenu/FinishPanel/BackToMainMenu" to="." method="_on_BackToMainMenu_pressed"]
 [connection signal="pressed" from="CanvasLayer/UI/FinishMenu/FinishPanel/ContinueButton" to="." method="_on_ContinueButton_pressed"]
+[connection signal="button_down" from="CanvasLayer/UI/JumpButton" to="." method="_on_JumpButton_button_down"]
+[connection signal="button_up" from="CanvasLayer/UI/JumpButton" to="." method="_on_JumpButton_button_up"]
+[connection signal="button_down" from="CanvasLayer/UI/SlideButton" to="." method="_on_SlideButton_button_down"]
+[connection signal="button_up" from="CanvasLayer/UI/SlideButton" to="." method="_on_SlideButton_button_up"]
 [connection signal="timeout" from="Camera2D/ScreenShake/Frequency" to="Camera2D/ScreenShake" method="_on_Frequency_timeout"]
 [connection signal="timeout" from="Camera2D/ScreenShake/Duration" to="Camera2D/ScreenShake" method="_on_Duration_timeout"]
 

@@ -264,3 +264,19 @@ func _show_fps(_delta: float) -> void:
 
 	# Display FPS in the label
 	score_label.text = str(fps) + " FPS"
+
+
+func _on_SlideButton_button_up():
+	Input.action_release("ui_down")
+
+
+func _on_SlideButton_button_down():
+	Input.action_press("ui_down")
+
+
+func _on_JumpButton_button_down():
+	Input.action_press("ui_select")
+
+
+func _on_JumpButton_button_up():
+	Input.action_release("ui_select")
