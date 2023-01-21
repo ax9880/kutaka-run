@@ -45,15 +45,6 @@ signal letter_picked_up(index)
 signal picked_up_all_pride_time_letters
 
 
-func on_obstacle_hit(damage: int) -> void:
-	print("Hit!")
-	get_parent().on_obstacle_hit(damage)
-
-
-func pick_up_item(score: int) -> void:
-	emit_signal("item_picked_up", score)
-
-
 func pick_up_letter(letter: String, index: int) -> void:
 	current_pride_time_word[index] = letter
 	
@@ -144,3 +135,18 @@ func stop_all_power_ups() -> void:
 		attached_power_ups[power_up_type].stop()
 	
 	attached_power_ups.clear()
+
+
+# While normally each node contains the logic it should execute when the player
+# enters, in this case, we can move the logic into this area so that items
+# can be only monitorable and they don't have to be monitoring
+func _on_ItemPickUpArea_area_entered(area):
+	if area.is_in_group("items"):
+		# Watch out, not checking if area has method. Area must have method
+		# or it will raise an error
+		area.pick_up()
+		
+		emit_signal("item_picked_up", area.score)
+		
+		if area.is_in_group("letters"):
+			pick_up_letter(area.letter, area.index)

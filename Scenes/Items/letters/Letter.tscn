@@ -87,7 +87,7 @@ animations = [ {
 "speed": 12.0
 } ]
 
-[node name="Letter" instance=ExtResource( 3 )]
+[node name="Letter" groups=["letters"] instance=ExtResource( 3 )]
 script = ExtResource( 1 )
 score = 140
 can_transform = false

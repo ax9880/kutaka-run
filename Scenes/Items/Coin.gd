@@ -49,6 +49,21 @@ func play_appear_animation() -> void:
 	animated_sprite.play("appear")
 
 
+func pick_up() -> void:
+	is_picked_up = true
+	
+	animated_sprite.play("pick up")
+	pick_up_sound.play()
+	
+	# Fade out the sprite
+	tween.interpolate_property(self, "modulate",
+		modulate, TRANSPARENT_MODULATE_COLOR,
+		fade_out_time_seconds,
+		Tween.TRANS_LINEAR, Tween.EASE_IN_OUT)
+	
+	tween.start()
+
+
 # Get the extents of the collision shape
 func get_extents() -> Vector2:
 	var rectangle_shape = (shape.shape as RectangleShape2D)
@@ -89,26 +104,6 @@ func _on_AnimatedSprite_animation_finished():
 		queue_free()
 
 
-func _on_Coin_area_entered(area: Area2D):
-	if area.is_in_group("player"):
-		# Watch out, not checking if area has method. Area must have method
-		# or it will raise an error
-		area.pick_up_item(score)
-		
-		is_picked_up = true
-		
-		animated_sprite.play("pick up")
-		pick_up_sound.play()
-		
-		# Fade out the sprite
-		tween.interpolate_property(self, "modulate",
-			modulate, TRANSPARENT_MODULATE_COLOR,
-			fade_out_time_seconds,
-			Tween.TRANS_LINEAR, Tween.EASE_IN_OUT)
-		
-		tween.start()
-
-
 func _disable_object() -> void:
 	Utils.disable_object(shape)
 
@@ -116,10 +111,14 @@ func _disable_object() -> void:
 func _on_VisibilityNotifier2D_screen_entered():
 	Utils.enable_object(shape)
 	
+	monitorable = true
+	
 	show()
 
 
 func _on_VisibilityNotifier2D_screen_exited():
 	_disable_object()
+	
+	monitoring = false
 	
 	hide()
