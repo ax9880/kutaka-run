@@ -364,7 +364,7 @@ func on_enter_water() -> void:
 func on_exit_water() -> void:
 	in_water = false
 	
-	animation_player.playback_speed = 1
+	animation_player.playback_speed = animation_player.default_playback_speed
 
 
 func on_pride_time_ended() -> void:
