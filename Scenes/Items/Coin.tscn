@@ -115,7 +115,6 @@ bus = "SoundEffects"
 
 [node name="VisibilityNotifier2D" type="VisibilityNotifier2D" parent="."]
 visible = false
-scale = Vector2( 3.2, 2.4 )
 rect = Rect2( -16, -16, 32, 32 )
 
 [connection signal="animation_finished" from="AnimatedSprite" to="." method="_on_AnimatedSprite_animation_finished"]
