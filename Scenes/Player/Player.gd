@@ -127,6 +127,8 @@ onready var hp_timer := $HpTimer
 
 onready var slide_sound := $AnimationPlayer/SlideSound
 
+onready var slide_dust_animated_sprite := $SlideDustAnimatedSprite
+
 ## Signals
 
 # Signal emitted when the player picks up an item with a given score
@@ -426,10 +428,6 @@ func _pick_next_state():
 		if is_dead():
 			self.current_state = STATE.DEAD
 		else:
-			if not previous_is_on_floor:
-				# Landed
-				animation_player.play_landing_animation()
-		
 			jumps = 0
 			
 			if Input.is_action_just_pressed("ui_select"):
@@ -438,8 +436,20 @@ func _pick_next_state():
 				if Input.is_action_just_pressed("ui_down"):
 					slide_sound.play()
 				
+				if not previous_is_on_floor:
+					animation_player.play_slide_landing_animation()
+				else:
+					animation_player.play_slide_animation()
+				
 				self.current_state = STATE.SLIDE
 			else:
+				# Check if the player just landed
+				if not previous_is_on_floor:
+					if current_state == STATE.DOUBLE_JUMP:
+						animation_player.play_landing_animation()
+					else:
+						animation_player.play_simple_landing_animation()
+				
 				self.current_state = STATE.IDLE
 	elif Input.is_action_just_pressed("ui_select") and (jumps < current_max_jumps or extra_jumps > 0):
 		self.current_state = STATE.DOUBLE_JUMP
@@ -450,8 +460,8 @@ func _pick_next_state():
 		if Input.is_action_just_released("ui_down") and not is_dead():
 			self.current_state = STATE.IDLE
 	else:
-		pass
 		# Not on floor, down is pressed
+		slide_dust_animated_sprite.hide()
 
 
 # Setter function for current_state.
@@ -462,6 +472,8 @@ func set_current_state(new_state) -> void:
 	match(new_state):
 		STATE.IDLE:
 			activate_standing_collisions()
+			
+			slide_dust_animated_sprite.hide()
 			
 			# TODO: Might have to move animation changes to other places
 			# because state changes to IDLE after every jump. Or add more state variables
@@ -487,6 +499,11 @@ func set_current_state(new_state) -> void:
 		STATE.SLIDE:
 			activate_slide_collisions()
 			animation_player.play_slide_animation()
+			
+			if is_on_floor():
+				slide_dust_animated_sprite.show()
+			else:
+				slide_dust_animated_sprite.hide()
 		STATE.RECOVERY:
 			activate_standing_collisions()
 			animation_player.play_recovery_animation()

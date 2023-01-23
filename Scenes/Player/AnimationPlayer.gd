@@ -19,7 +19,9 @@ func _ready():
 
 
 func play_run_animation() -> void:
-	if assigned_animation == "hit" or assigned_animation == "landing":
+	if assigned_animation == "hit" \
+		or assigned_animation == "landing" \
+		or assigned_animation == "simple landing":
 		queue("run")
 	else:
 		if not assigned_animation in run_animations:
@@ -27,7 +29,8 @@ func play_run_animation() -> void:
 
 
 func play_slide_animation() -> void:
-	if assigned_animation == "slide hit":
+	if assigned_animation == "slide hit" \
+		or assigned_animation == "slide landing":
 		queue("slide")
 	else:
 		play("slide")
@@ -91,6 +94,14 @@ func play_landing_animation() -> void:
 	play("landing")
 
 
+func play_simple_landing_animation() -> void:
+	play("simple landing")
+
+
+func play_slide_landing_animation() -> void:
+	play("slide landing")
+
+
 func play_hit_sound() -> void:
 	hit_sound.play()
 
@@ -111,6 +122,11 @@ func on_run_animation_finished() -> void:
 
 func on_run_with_blink_animation_finished() -> void:
 	play("run")
+
+
+func on_slide_landing_animation_finished() -> void:
+	
+	pass
 
 
 func on_speed_boost_start() -> void:
