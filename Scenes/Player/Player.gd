@@ -111,23 +111,25 @@ var in_water := false
 # Default position to take the player to when they fall
 onready var default_position := position
 
-onready var tween := $Tween
-
-onready var animation_player := $AnimationPlayer
-onready var flicker_animation_player := $FlickerAnimationPlayer
-
-onready var position_label := $PositionLabel
 onready var standing_collision_shape_2d := $CollisionShape2D
 onready var sliding_collision_shape_2d := $SlidingCollisionShape2D
+
+onready var animation_player := $AnimationPlayer
+onready var slide_sound := $AnimationPlayer/SlideSound
+
+onready var flicker_animation_player := $FlickerAnimationPlayer
+
+onready var slide_dust_animated_sprite := $SlideDustAnimatedSprite
 
 onready var item_pick_up_area := $ItemPickUpArea
 onready var hitbox_area_2d := $HitboxArea2D
 
+onready var position_label := $PositionLabel
+
+onready var tween := $Tween
+
 onready var hp_timer := $HpTimer
 
-onready var slide_sound := $AnimationPlayer/SlideSound
-
-onready var slide_dust_animated_sprite := $SlideDustAnimatedSprite
 
 ## Signals
 

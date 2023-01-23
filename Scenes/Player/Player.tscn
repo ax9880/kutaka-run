@@ -11,6 +11,12 @@
 [ext_resource path="res://scenes/player/HitboxArea2D.gd" type="Script" id=9]
 [ext_resource path="res://scenes/player/dust.png" type="Texture" id=10]
 
+[sub_resource type="RectangleShape2D" id=23]
+extents = Vector2( 8, 20 )
+
+[sub_resource type="RectangleShape2D" id=24]
+extents = Vector2( 12, 8 )
+
 [sub_resource type="Animation" id=27]
 length = 0.001
 tracks/0/type = "value"
@@ -407,24 +413,6 @@ tracks/1/keys = {
 } ]
 }
 
-[sub_resource type="RectangleShape2D" id=19]
-extents = Vector2( 12, 8 )
-
-[sub_resource type="RectangleShape2D" id=20]
-extents = Vector2( 12, 6 )
-
-[sub_resource type="RectangleShape2D" id=21]
-extents = Vector2( 8, 16 )
-
-[sub_resource type="RectangleShape2D" id=22]
-extents = Vector2( 16, 8 )
-
-[sub_resource type="RectangleShape2D" id=23]
-extents = Vector2( 8, 20 )
-
-[sub_resource type="RectangleShape2D" id=24]
-extents = Vector2( 12, 8 )
-
 [sub_resource type="AtlasTexture" id=28]
 atlas = ExtResource( 10 )
 region = Rect2( 64, 32, 64, 32 )
@@ -449,11 +437,34 @@ animations = [ {
 "speed": 12.0
 } ]
 
+[sub_resource type="RectangleShape2D" id=19]
+extents = Vector2( 12, 8 )
+
+[sub_resource type="RectangleShape2D" id=20]
+extents = Vector2( 12, 6 )
+
+[sub_resource type="RectangleShape2D" id=21]
+extents = Vector2( 8, 16 )
+
+[sub_resource type="RectangleShape2D" id=22]
+extents = Vector2( 16, 8 )
+
 [node name="Player" type="KinematicBody2D" groups=["player"]]
 collision_mask = 0
 script = ExtResource( 2 )
 target_x = 75
 kp = 25.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2( 0, -4 )
+shape = SubResource( 23 )
+
+[node name="SlidingCollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2( -4, 8 )
+shape = SubResource( 24 )
+disabled = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 playback_speed = 1.2
@@ -501,6 +512,13 @@ vframes = 8
 frame = 52
 region_rect = Rect2( 0, 0, 32, 48 )
 
+[node name="SlideDustAnimatedSprite" type="AnimatedSprite" parent="."]
+visible = false
+position = Vector2( -8, 0 )
+frames = SubResource( 32 )
+frame = 2
+playing = true
+
 [node name="ItemPickUpArea" type="Area2D" parent="." groups=["player"]]
 collision_mask = 4
 input_pickable = false
@@ -531,17 +549,6 @@ position = Vector2( -4, 8 )
 shape = SubResource( 22 )
 disabled = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-visible = false
-position = Vector2( 0, -4 )
-shape = SubResource( 23 )
-
-[node name="SlidingCollisionShape2D" type="CollisionShape2D" parent="."]
-visible = false
-position = Vector2( -4, 8 )
-shape = SubResource( 24 )
-disabled = true
-
 [node name="PositionLabel" type="RichTextLabel" parent="."]
 visible = false
 margin_left = -56.0
@@ -559,13 +566,6 @@ __meta__ = {
 
 [node name="HpTimer" type="Timer" parent="."]
 autostart = true
-
-[node name="SlideDustAnimatedSprite" type="AnimatedSprite" parent="."]
-visible = false
-position = Vector2( -8, 0 )
-frames = SubResource( 32 )
-frame = 1
-playing = true
 
 [connection signal="area_entered" from="ItemPickUpArea" to="ItemPickUpArea" method="_on_ItemPickUpArea_area_entered"]
 [connection signal="extra_jump_power_up_picked_up" from="ItemPickUpArea" to="." method="_on_ItemPickUpArea_extra_jump_power_up_picked_up"]
