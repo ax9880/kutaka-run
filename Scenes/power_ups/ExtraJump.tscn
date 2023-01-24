@@ -10,4 +10,5 @@ script = ExtResource( 2 )
 animation = "extra jump"
 
 [node name="AttachableSprite" parent="." index="4"]
+visible = true
 position = Vector2( -16, -16 )

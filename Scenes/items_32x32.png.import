@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/power_up_attachments.png-f5635ec691530b4b458a12d552816202.stex"
+path="res://.import/items_32x32.png-3eb11f87852c4869a201615947104ff6.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/power_ups/power_up_attachments.png"
-dest_files=[ "res://.import/power_up_attachments.png-f5635ec691530b4b458a12d552816202.stex" ]
+source_file="res://scenes/items_32x32.png"
+dest_files=[ "res://.import/items_32x32.png-3eb11f87852c4869a201615947104ff6.stex" ]
 
 [params]
 
@@ -28,6 +28,7 @@ process/fix_alpha_border=true
 process/premult_alpha=false
 process/HDR_as_SRGB=false
 process/invert_color=false
+process/normal_map_invert_y=false
 stream=false
 size_limit=0
 detect_3d=true

@@ -10,7 +10,7 @@
 [ext_resource path="res://scenes/levels/texture_progress2.png" type="Texture" id=8]
 [ext_resource path="res://scenes/levels/texture_progress.png" type="Texture" id=9]
 [ext_resource path="res://scenes/levels/texture_progress3.png" type="Texture" id=10]
-[ext_resource path="res://scenes/items/food.png" type="Texture" id=11]
+[ext_resource path="res://scenes/items_16x16.png" type="Texture" id=11]
 [ext_resource path="res://sounds/music/Kutaka_Pride_Time.mp3" type="AudioStream" id=12]
 [ext_resource path="res://sounds/music/Kutaka_Main_Stage.mp3" type="AudioStream" id=13]
 [ext_resource path="res://scenes/ui/ScreenShake.gd" type="Script" id=14]
@@ -23,7 +23,7 @@ extents = Vector2( 8, 136 )
 
 [sub_resource type="AtlasTexture" id=3]
 atlas = ExtResource( 11 )
-region = Rect2( 32, 64, 16, 16 )
+region = Rect2( 32, 32, 16, 16 )
 
 [sub_resource type="Animation" id=4]
 length = 1.1
@@ -108,6 +108,9 @@ segments = [ "res://scenes/levels/level_segments/MoriyaTemple.tscn" ]
 position = Vector2( 75, 96 )
 fall_damage = 20.0
 
+[node name="SlideDustAnimatedSprite" parent="Player" index="5"]
+frame = 1
+
 [node name="Bounds" type="Node2D" parent="."]
 
 [node name="UpperBound" type="StaticBody2D" parent="Bounds"]
@@ -178,9 +181,6 @@ theme = ExtResource( 6 )
 custom_fonts/normal_font = ExtResource( 7 )
 text = "0"
 scroll_active = false
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="Sprite" type="Sprite" parent="CanvasLayer/UI/ScoreLabel"]
 position = Vector2( -16, -2 )

@@ -1,84 +1,91 @@
-[gd_scene load_steps=3 format=2]
+[gd_scene load_steps=12 format=2]
 
-[ext_resource path="res://scenes/items/letters/pridetime.png" type="Texture" id=1]
 [ext_resource path="res://scenes/ui/PrideTimeUi.gd" type="Script" id=2]
+[ext_resource path="res://scenes/items_16x16.png" type="Texture" id=3]
+
+[sub_resource type="AtlasTexture" id=1]
+atlas = ExtResource( 3 )
+region = Rect2( 112, 48, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=2]
+atlas = ExtResource( 3 )
+region = Rect2( 128, 48, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=3]
+atlas = ExtResource( 3 )
+region = Rect2( 144, 48, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=4]
+atlas = ExtResource( 3 )
+region = Rect2( 160, 48, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=5]
+atlas = ExtResource( 3 )
+region = Rect2( 176, 48, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=6]
+atlas = ExtResource( 3 )
+region = Rect2( 192, 48, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=7]
+atlas = ExtResource( 3 )
+region = Rect2( 208, 48, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=8]
+atlas = ExtResource( 3 )
+region = Rect2( 224, 48, 16, 16 )
+
+[sub_resource type="AtlasTexture" id=9]
+atlas = ExtResource( 3 )
+region = Rect2( 240, 48, 16, 16 )
 
 [node name="PrideTimeUi" type="Control"]
 margin_right = 88.0
 margin_bottom = 16.0
 script = ExtResource( 2 )
-__meta__ = {
-"_edit_use_anchors_": false
-}
 gray_color = Color( 0.266667, 0.266667, 0.266667, 0.501961 )
 
 [node name="P" type="Sprite" parent="."]
-texture = ExtResource( 1 )
+texture = SubResource( 1 )
 centered = false
-hframes = 8
-vframes = 4
-frame = 9
+region_rect = Rect2( 112, 48, 16, 16 )
 
 [node name="P2" type="Sprite" parent="."]
 position = Vector2( 10, 0 )
-texture = ExtResource( 1 )
+texture = SubResource( 2 )
 centered = false
-hframes = 8
-vframes = 4
-frame = 10
 
 [node name="P3" type="Sprite" parent="."]
 position = Vector2( 18, 0 )
-texture = ExtResource( 1 )
+texture = SubResource( 3 )
 centered = false
-hframes = 8
-vframes = 4
-frame = 11
 
 [node name="P4" type="Sprite" parent="."]
 position = Vector2( 25, 0 )
-texture = ExtResource( 1 )
+texture = SubResource( 4 )
 centered = false
-hframes = 8
-vframes = 4
-frame = 12
 
 [node name="P5" type="Sprite" parent="."]
 position = Vector2( 34, 0 )
-texture = ExtResource( 1 )
+texture = SubResource( 5 )
 centered = false
-hframes = 8
-vframes = 4
-frame = 13
 
 [node name="P6" type="Sprite" parent="."]
 position = Vector2( 43, 0 )
-texture = ExtResource( 1 )
+texture = SubResource( 6 )
 centered = false
-hframes = 8
-vframes = 4
-frame = 14
 
 [node name="P7" type="Sprite" parent="."]
 position = Vector2( 53, 0 )
-texture = ExtResource( 1 )
+texture = SubResource( 7 )
 centered = false
-hframes = 8
-vframes = 4
-frame = 15
 
 [node name="P8" type="Sprite" parent="."]
 position = Vector2( 60, 0 )
-texture = ExtResource( 1 )
+texture = SubResource( 8 )
 centered = false
-hframes = 8
-vframes = 4
-frame = 16
 
 [node name="P9" type="Sprite" parent="."]
 position = Vector2( 70, 0 )
-texture = ExtResource( 1 )
+texture = SubResource( 9 )
 centered = false
-hframes = 8
-vframes = 4
-frame = 17

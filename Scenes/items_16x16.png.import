@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/caterpillar.png-181b4df4003be9ff7ef441a38dda762d.stex"
+path="res://.import/items_16x16.png-0a7624b5465faea2a95b7fb46b4098e0.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/items/caterpillar.png"
-dest_files=[ "res://.import/caterpillar.png-181b4df4003be9ff7ef441a38dda762d.stex" ]
+source_file="res://scenes/items_16x16.png"
+dest_files=[ "res://.import/items_16x16.png-0a7624b5465faea2a95b7fb46b4098e0.stex" ]
 
 [params]
 
@@ -28,6 +28,7 @@ process/fix_alpha_border=true
 process/premult_alpha=false
 process/HDR_as_SRGB=false
 process/invert_color=false
+process/normal_map_invert_y=false
 stream=false
 size_limit=0
 detect_3d=true

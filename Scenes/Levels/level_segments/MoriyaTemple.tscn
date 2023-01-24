@@ -240,9 +240,11 @@ position = Vector2( 504, 136 )
 
 [node name="Potion" parent="." index="67" instance=ExtResource( 10 )]
 position = Vector2( 3552, 96 )
+hp = 40
 
 [node name="Potion2" parent="." index="68" instance=ExtResource( 10 )]
 position = Vector2( 5936, 128 )
+hp = 40
 
 [node name="Frog" parent="." index="69" instance=ExtResource( 9 )]
 position = Vector2( 4000, 112 )
