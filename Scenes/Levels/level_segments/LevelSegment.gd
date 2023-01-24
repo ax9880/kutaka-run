@@ -9,6 +9,8 @@ signal on_player_entered_level_finish_area
 func _ready():
 	$Guide.hide()
 	
+	$Guide.queue_free()
+	
 	if $LevelFinishMarker/DetectionArea2D/CollisionShape2D.disabled:
 		$LevelFinishMarker.hide()
 
