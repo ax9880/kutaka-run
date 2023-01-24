@@ -174,6 +174,11 @@ func _physics_process(delta: float) -> void:
 			_apply_gravity(delta)
 			_control_x_position(delta)
 			
+			if current_state == STATE.SLIDE and is_on_floor():
+				slide_dust_animated_sprite.show()
+			else:
+				slide_dust_animated_sprite.hide()
+			
 			_pick_next_state()
 		STATE.RECOVERY:
 			# State is handled by tween. Simply wait until the tween is over
@@ -463,7 +468,7 @@ func _pick_next_state():
 			self.current_state = STATE.IDLE
 	else:
 		# Not on floor, down is pressed
-		slide_dust_animated_sprite.hide()
+		pass
 
 
 # Setter function for current_state.
@@ -474,8 +479,6 @@ func set_current_state(new_state) -> void:
 	match(new_state):
 		STATE.IDLE:
 			activate_standing_collisions()
-			
-			slide_dust_animated_sprite.hide()
 			
 			# TODO: Might have to move animation changes to other places
 			# because state changes to IDLE after every jump. Or add more state variables
@@ -500,12 +503,8 @@ func set_current_state(new_state) -> void:
 			_jump()
 		STATE.SLIDE:
 			activate_slide_collisions()
-			animation_player.play_slide_animation()
 			
-			if is_on_floor():
-				slide_dust_animated_sprite.show()
-			else:
-				slide_dust_animated_sprite.hide()
+			animation_player.play_slide_animation()
 		STATE.RECOVERY:
 			activate_standing_collisions()
 			animation_player.play_recovery_animation()
