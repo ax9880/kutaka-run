@@ -174,7 +174,7 @@ func _physics_process(delta: float) -> void:
 		STATE.IDLE, STATE.JUMP, STATE.DOUBLE_JUMP, STATE.SLIDE:
 			previous_is_on_floor = is_on_floor()
 			
-			_move_player()
+			_move_player(delta)
 			
 			_apply_gravity(delta)
 			_control_x_position(delta)
@@ -206,7 +206,7 @@ func _physics_process(delta: float) -> void:
 				# FIXME: Feels hacky because it duplicates the code from above,
 				# will have to revise later
 				
-				_move_player()
+				_move_player(delta)
 				_apply_gravity(delta)
 				_control_x_position(delta)
 				
@@ -215,7 +215,7 @@ func _physics_process(delta: float) -> void:
 		STATE.DEAD:
 			# Move the player but don't allow any input. Let them fall to the
 			# ground like normal
-			_move_player()
+			_move_player(delta)
 			
 			_apply_gravity(delta)
 
@@ -259,7 +259,7 @@ func _control_x_position(delta: float) -> void:
 
 
 # Move and slide player.
-func _move_player():
+func _move_player(delta):
 	for i in get_slide_count():
 		var collision: KinematicCollision2D = get_slide_collision(i)
 		
@@ -277,8 +277,17 @@ func _move_player():
 			# Do it only once
 			break
 	
+	var last_collision: KinematicCollision2D = get_last_slide_collision()
+	
+	if is_on_wall() and last_collision.normal.y > 0:
+		#velocity.slide(Vector2.DOWN)
+		velocity.y *= 0.8
+	
+	print("Velocity: ", velocity)
+	
 	#velocity = move_and_slide_with_snap(velocity, Vector2(0, 32), Vector2.UP)
-	velocity = move_and_slide_with_snap(velocity, Vector2.DOWN, Vector2.UP, true)
+	#velocity = move_and_slide_with_snap(velocity, Vector2.DOWN, Vector2.UP, false, 4, 0.25)
+	velocity = move_and_slide(velocity, Vector2.UP)
 
 
 # Applies gravity to the vertical velocity
