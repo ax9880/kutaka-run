@@ -26,6 +26,13 @@ onready var score_label := $CanvasLayer/UI/ScoreLabel
 
 onready var hp_bar := $CanvasLayer/UI/HpBar
 
+onready var camera := $Camera2D
+onready var screen_shake := $Camera2D/ScreenShake
+
+onready var target_position_2d := $TargetPosition2D
+
+onready var target_position_velocity: float = Utils.DEFAULT_PLAYER_VELOCITY * Utils.TILE_SIZE
+
 # Timestamps of frames rendered in the last second
 var times := []
 
@@ -42,14 +49,22 @@ func _ready() -> void:
 	$LevelMusic.play()
 
 
-func _process(_delta) -> void:
+func _process(_delta: float) -> void:
 	#score_label.text = str(score)
 	_show_fps(_delta)
 	
 	hp_bar.value = player.current_hp
 	
+	camera.position = target_position_2d.position - Vector2(75, 0)
+	
 	if Input.is_action_just_pressed("ui_home"):
 		_reload_scene()
+
+
+func _physics_process(delta: float) -> void:
+	target_position_2d.position.x += target_position_velocity * delta
+	
+	player.target_x = target_position_2d.position.x
 
 
 func game_over() -> void:
@@ -117,7 +132,7 @@ func _on_Player_lost_all_energy():
 func _on_Player_hit(is_player_dead: bool) -> void:
 	level_controller.lower_speed(is_player_dead)
 	
-	$Camera2D/ScreenShake.start()
+	screen_shake.start()
 
 
 func _on_Player_picked_up_all_pride_time_letters():

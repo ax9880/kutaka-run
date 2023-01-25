@@ -11,12 +11,6 @@
 [ext_resource path="res://scenes/player/HitboxArea2D.gd" type="Script" id=9]
 [ext_resource path="res://scenes/player/dust.png" type="Texture" id=10]
 
-[sub_resource type="RectangleShape2D" id=23]
-extents = Vector2( 8, 20 )
-
-[sub_resource type="RectangleShape2D" id=24]
-extents = Vector2( 12, 8 )
-
 [sub_resource type="Animation" id=27]
 length = 0.001
 tracks/0/type = "value"
@@ -437,6 +431,12 @@ animations = [ {
 "speed": 12.0
 } ]
 
+[sub_resource type="RectangleShape2D" id=23]
+extents = Vector2( 8, 20 )
+
+[sub_resource type="RectangleShape2D" id=24]
+extents = Vector2( 12, 8 )
+
 [sub_resource type="RectangleShape2D" id=19]
 extents = Vector2( 12, 8 )
 
@@ -454,17 +454,6 @@ collision_mask = 0
 script = ExtResource( 2 )
 target_x = 75
 kp = 25.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-visible = false
-position = Vector2( 0, -4 )
-shape = SubResource( 23 )
-
-[node name="SlidingCollisionShape2D" type="CollisionShape2D" parent="."]
-visible = false
-position = Vector2( -4, 8 )
-shape = SubResource( 24 )
-disabled = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 playback_speed = 1.2
@@ -516,10 +505,20 @@ region_rect = Rect2( 0, 0, 32, 48 )
 visible = false
 position = Vector2( -8, 0 )
 frames = SubResource( 32 )
-frame = 2
 playing = true
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2( 0, -4 )
+shape = SubResource( 23 )
+
+[node name="SlidingCollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2( -4, 8 )
+shape = SubResource( 24 )
+disabled = true
+
 [node name="ItemPickUpArea" type="Area2D" parent="." groups=["player"]]
+visible = false
 collision_mask = 4
 input_pickable = false
 script = ExtResource( 3 )
@@ -550,7 +549,6 @@ shape = SubResource( 22 )
 disabled = true
 
 [node name="PositionLabel" type="RichTextLabel" parent="."]
-visible = false
 margin_left = -56.0
 margin_top = -44.0
 margin_right = 54.0

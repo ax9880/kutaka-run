@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=2]
+[gd_scene load_steps=23 format=2]
 
 [ext_resource path="res://scenes/levels/level_controllers/LevelController.tscn" type="PackedScene" id=1]
 [ext_resource path="res://scenes/levels/level_controllers/PrideTimeLevelController.tscn" type="PackedScene" id=2]
@@ -17,6 +17,9 @@
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 200, 8 )
+
+[sub_resource type="RectangleShape2D" id=9]
+extents = Vector2( 4, 128 )
 
 [sub_resource type="RectangleShape2D" id=2]
 extents = Vector2( 8, 136 )
@@ -102,49 +105,102 @@ pride_time_level = ExtResource( 2 )
 title_screen = "res://scenes/story/TitleScreen.tscn"
 
 [node name="LevelController" parent="." instance=ExtResource( 1 )]
-segments = [ "res://scenes/levels/level_segments/MoriyaTemple.tscn" ]
+segments = [ "res://scenes/levels/level_segments/Ropeway.tscn" ]
 
 [node name="Player" parent="." instance=ExtResource( 4 )]
 position = Vector2( 75, 96 )
+kp = 50.0
+ki = 200.0
+kd = 0.1
 fall_damage = 20.0
 
-[node name="SlideDustAnimatedSprite" parent="Player" index="5"]
-frame = 1
+[node name="SlideDustAnimatedSprite" parent="Player" index="3"]
+frame = 2
 
-[node name="Bounds" type="Node2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
+current = true
+smoothing_enabled = true
+editor_draw_drag_margin = true
+__meta__ = {
+"_edit_lock_": true
+}
 
-[node name="UpperBound" type="StaticBody2D" parent="Bounds"]
+[node name="ScreenShake" type="Node" parent="Camera2D"]
+script = ExtResource( 14 )
+
+[node name="ShakeTween" type="Tween" parent="Camera2D/ScreenShake"]
+
+[node name="Frequency" type="Timer" parent="Camera2D/ScreenShake"]
+
+[node name="Duration" type="Timer" parent="Camera2D/ScreenShake"]
+one_shot = true
+
+[node name="TargetPosition2D" type="Position2D" parent="."]
+position = Vector2( 75, 0 )
+
+[node name="Bounds" type="Node2D" parent="TargetPosition2D"]
+position = Vector2( -75, 0 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="UpperBound" type="StaticBody2D" parent="TargetPosition2D/Bounds"]
 position = Vector2( 160, -24 )
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/UpperBound"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TargetPosition2D/Bounds/UpperBound"]
 rotation = -3.14159
 shape = SubResource( 1 )
 one_way_collision = true
+__meta__ = {
+"_edit_lock_": true
+}
 
-[node name="LowerBound" type="Area2D" parent="Bounds" groups=["bounds"]]
+[node name="PlayerBound" type="StaticBody2D" parent="TargetPosition2D/Bounds"]
+position = Vector2( 87, 96 )
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TargetPosition2D/Bounds/PlayerBound"]
+shape = SubResource( 9 )
+disabled = true
+one_way_collision_margin = 0.0
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="LowerBound" type="Area2D" parent="TargetPosition2D/Bounds" groups=["bounds"]]
 position = Vector2( 0, 232 )
 input_pickable = false
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/LowerBound"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TargetPosition2D/Bounds/LowerBound"]
 position = Vector2( 160, 16 )
 shape = SubResource( 1 )
+__meta__ = {
+"_edit_lock_": true
+}
 
-[node name="LeftBound" type="Area2D" parent="Bounds" groups=["bounds"]]
+[node name="LeftBound" type="Area2D" parent="TargetPosition2D/Bounds" groups=["bounds"]]
 position = Vector2( -48, 120 )
 input_pickable = false
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/LeftBound"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TargetPosition2D/Bounds/LeftBound"]
 shape = SubResource( 2 )
+__meta__ = {
+"_edit_lock_": true
+}
 
-[node name="RightBound" type="Area2D" parent="Bounds"]
+[node name="RightBound" type="Area2D" parent="TargetPosition2D/Bounds"]
 position = Vector2( 368, 120 )
 input_pickable = false
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/RightBound"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TargetPosition2D/Bounds/RightBound"]
 shape = SubResource( 2 )
+__meta__ = {
+"_edit_lock_": true
+}
 
 [node name="PlayerPositionAfterPrideTime" type="Position2D" parent="."]
 position = Vector2( 48, 16 )
@@ -159,7 +215,7 @@ __meta__ = {
 }
 
 [node name="PlayerPositionAfterLevelFinish" type="Position2D" parent="."]
-position = Vector2( 456, 176 )
+position = Vector2( 456, 0 )
 __meta__ = {
 "_edit_lock_": true
 }
@@ -430,20 +486,6 @@ stream = ExtResource( 12 )
 anims/default = SubResource( 6 )
 "anims/fade out music" = SubResource( 7 )
 
-[node name="Camera2D" type="Camera2D" parent="."]
-anchor_mode = 0
-current = true
-
-[node name="ScreenShake" type="Node" parent="Camera2D"]
-script = ExtResource( 14 )
-
-[node name="ShakeTween" type="Tween" parent="Camera2D/ScreenShake"]
-
-[node name="Frequency" type="Timer" parent="Camera2D/ScreenShake"]
-
-[node name="Duration" type="Timer" parent="Camera2D/ScreenShake"]
-one_shot = true
-
 [connection signal="on_player_finished_level" from="LevelController" to="." method="_on_LevelController_on_player_finished_level"]
 [connection signal="hit" from="Player" to="." method="_on_Player_hit"]
 [connection signal="item_picked_up" from="Player" to="." method="_on_Player_item_picked_up"]
@@ -452,9 +494,11 @@ one_shot = true
 [connection signal="speed_boost_power_up_ended" from="Player" to="." method="_on_Player_speed_boost_power_up_ended"]
 [connection signal="speed_boost_power_up_picked_up" from="Player" to="." method="_on_Player_speed_boost_power_up_picked_up"]
 [connection signal="letter_picked_up" from="Player/ItemPickUpArea" to="." method="_on_ItemPickUpArea_letter_picked_up"]
-[connection signal="body_entered" from="Bounds/LowerBound" to="." method="_on_LowerBound_body_entered"]
-[connection signal="body_entered" from="Bounds/LeftBound" to="." method="_on_LeftBound_body_entered"]
-[connection signal="body_entered" from="Bounds/RightBound" to="." method="_on_RightBound_body_entered"]
+[connection signal="timeout" from="Camera2D/ScreenShake/Frequency" to="Camera2D/ScreenShake" method="_on_Frequency_timeout"]
+[connection signal="timeout" from="Camera2D/ScreenShake/Duration" to="Camera2D/ScreenShake" method="_on_Duration_timeout"]
+[connection signal="body_entered" from="TargetPosition2D/Bounds/LowerBound" to="." method="_on_LowerBound_body_entered"]
+[connection signal="body_entered" from="TargetPosition2D/Bounds/LeftBound" to="." method="_on_LeftBound_body_entered"]
+[connection signal="body_entered" from="TargetPosition2D/Bounds/RightBound" to="." method="_on_RightBound_body_entered"]
 [connection signal="pressed" from="CanvasLayer/UI/DeadMenu/DeadPanel/BackToMainMenu" to="." method="_on_BackToMainMenu_pressed"]
 [connection signal="pressed" from="CanvasLayer/UI/DeadMenu/DeadPanel/TryAgain" to="." method="_on_TryAgain_pressed"]
 [connection signal="pressed" from="CanvasLayer/UI/FinishMenu/FinishPanel/BackToMainMenu" to="." method="_on_BackToMainMenu_pressed"]
@@ -463,7 +507,5 @@ one_shot = true
 [connection signal="button_up" from="CanvasLayer/UI/JumpButton" to="." method="_on_JumpButton_button_up"]
 [connection signal="button_down" from="CanvasLayer/UI/SlideButton" to="." method="_on_SlideButton_button_down"]
 [connection signal="button_up" from="CanvasLayer/UI/SlideButton" to="." method="_on_SlideButton_button_up"]
-[connection signal="timeout" from="Camera2D/ScreenShake/Frequency" to="Camera2D/ScreenShake" method="_on_Frequency_timeout"]
-[connection signal="timeout" from="Camera2D/ScreenShake/Duration" to="Camera2D/ScreenShake" method="_on_Duration_timeout"]
 
 [editable path="Player"]

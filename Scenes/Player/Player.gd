@@ -60,10 +60,15 @@ export(float) var terminal_velocity: float = 1000
 export(int) var target_x: int = 100
 
 # Max X velocity when controlling the X position
-export(float) var max_x_velocity: float = 50
+export(float) var max_x_velocity: float = Utils.DEFAULT_PLAYER_VELOCITY * Utils.TILE_SIZE + 50
 
 # Controller proportional gain
 export(float) var kp: float = 1
+export(float) var ki: float = 1
+export(float) var kd: float = 1
+
+var integral_term = 0
+var previous_error = 0
 
 # Max HP/energy
 export(float, 0, 300, 1) var max_hp: int = 100
@@ -230,17 +235,27 @@ func _is_colliding_with_any_shape() -> bool:
 	return intersections.size() > 0
 
 
-func _get_controller_output(error: float, _delta: float) -> float:
-	return kp * error
+func _get_controller_output(error: float, delta: float) -> float:
+	integral_term += error * delta
+	var derivative = (error - previous_error) / delta
+	
+	previous_error = error
+	
+	print(error)
+	
+	return kp * error + ki * integral_term + kd * derivative
 
 
 func _control_x_position(delta: float) -> void:
 	var error: float = target_x - position.x
+	#var error: float = lerp(position.x, target_x, 0.1)
 	
 	if in_water:
 		velocity.x = -max_x_velocity
 	else:
-		velocity.x = clamp(_get_controller_output(error, delta), -max_x_velocity, max_x_velocity)
+		#velocity.x = clamp(_get_controller_output(error, delta), -max_x_velocity, max_x_velocity)
+		#velocity.x = clamp((target_x - position.x) * max_x_velocity, -max_x_velocity, max_x_velocity)
+		velocity.x = Utils.TILE_SIZE * Utils.DEFAULT_PLAYER_VELOCITY
 
 
 # Move and slide player.
@@ -263,7 +278,7 @@ func _move_player():
 			break
 	
 	#velocity = move_and_slide_with_snap(velocity, Vector2(0, 32), Vector2.UP)
-	velocity = move_and_slide_with_snap(velocity, Vector2.DOWN, Vector2.UP)
+	velocity = move_and_slide_with_snap(velocity, Vector2.DOWN, Vector2.UP, true)
 
 
 # Applies gravity to the vertical velocity

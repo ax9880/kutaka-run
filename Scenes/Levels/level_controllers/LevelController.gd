@@ -65,7 +65,9 @@ func _physics_process(delta):
 	var displacement = -velocity * velocity_multiplier * velocity_boost_multiplier * delta
 	
 	for segment in loaded_segments:
-		segment.position.x += displacement
+		#segment.position.x += displacement
+		# TODO: Remove movement code from here
+		pass
 	
 	var front_segment: LevelSegment = loaded_segments.front()
 	
