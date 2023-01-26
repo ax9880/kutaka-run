@@ -55,7 +55,7 @@ func _process(_delta: float) -> void:
 	
 	hp_bar.value = player.current_hp
 	
-	camera.position = target_position_2d.position - Vector2(75, 0)
+	camera.position.x = target_position_2d.position.x - 75
 	
 	if Input.is_action_just_pressed("ui_home"):
 		_reload_scene()
@@ -287,6 +287,7 @@ func _on_SlideButton_button_up():
 
 func _on_SlideButton_button_down():
 	Input.action_press("ui_down")
+	#_reload_scene()
 
 
 func _on_JumpButton_button_down():

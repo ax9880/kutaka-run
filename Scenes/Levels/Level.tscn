@@ -113,9 +113,6 @@ ki = 0.0
 kd = 0.0
 fall_damage = 20.0
 
-[node name="SlideDustAnimatedSprite" parent="Player" index="3"]
-frame = 2
-
 [node name="Camera2D" type="Camera2D" parent="."]
 anchor_mode = 0
 current = true
