@@ -168,7 +168,8 @@ func _ready():
 
 func _physics_process(delta: float) -> void:
 	if position_label.visible:
-		position_label.text = "(%.2f, %.2f)" % [position.x, position.y]
+		#position_label.text = "(%.2f, %.2f)" % [position.x, position.y]
+		position_label.text = "%.3f" % [target_x - position.x]
 	
 	match(current_state):
 		STATE.IDLE, STATE.JUMP, STATE.DOUBLE_JUMP, STATE.SLIDE:
@@ -253,9 +254,10 @@ func _control_x_position(delta: float) -> void:
 	if in_water:
 		velocity.x = -max_x_velocity
 	else:
-		#velocity.x = clamp(_get_controller_output(error, delta), -max_x_velocity, max_x_velocity)
+		velocity.x = clamp(_get_controller_output(error, delta), -max_x_velocity, max_x_velocity)
+		
 		#velocity.x = clamp((target_x - position.x) * max_x_velocity, -max_x_velocity, max_x_velocity)
-		velocity.x = Utils.TILE_SIZE * Utils.DEFAULT_PLAYER_VELOCITY
+		#velocity.x = Utils.TILE_SIZE * Utils.DEFAULT_PLAYER_VELOCITY
 
 
 # Move and slide player.
@@ -264,6 +266,9 @@ func _move_player(delta):
 		var collision: KinematicCollision2D = get_slide_collision(i)
 		
 		var collider = collision.collider
+		
+		if collider != null and collider.is_in_group("right_limit"):
+			pass
 		
 		# Add the Y velocity of a vertically moving platform
 		if collider != null and collider.is_in_group("moving_platforms") and is_on_floor():
@@ -279,15 +284,12 @@ func _move_player(delta):
 	
 	var last_collision: KinematicCollision2D = get_last_slide_collision()
 	
-	if is_on_wall() and last_collision.normal.y > 0:
-		#velocity.slide(Vector2.DOWN)
-		velocity.y *= 0.8
-	
-	print("Velocity: ", velocity)
-	
 	#velocity = move_and_slide_with_snap(velocity, Vector2(0, 32), Vector2.UP)
 	#velocity = move_and_slide_with_snap(velocity, Vector2.DOWN, Vector2.UP, false, 4, 0.25)
 	velocity = move_and_slide(velocity, Vector2.UP)
+	
+	if not is_on_floor():
+		print("Velocity: ", velocity)
 
 
 # Applies gravity to the vertical velocity

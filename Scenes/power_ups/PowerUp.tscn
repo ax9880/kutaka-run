@@ -124,6 +124,7 @@ tracks/0/keys = {
 }
 
 [node name="PowerUp" type="Area2D"]
+z_index = 2
 collision_layer = 0
 monitorable = false
 script = ExtResource( 2 )
