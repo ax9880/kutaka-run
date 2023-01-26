@@ -95,8 +95,6 @@ func _physics_process(delta):
 
 
 func resume() -> void:
-	$ParallaxBackground.resume()
-	
 	tween.interpolate_property(self, "velocity_multiplier",
 			velocity_multiplier, 1.0,
 			0.5,
@@ -107,8 +105,6 @@ func resume() -> void:
 
 # Stops moving the level
 func stop(stop_time_seconds: float = 0.5) -> void:
-	$ParallaxBackground.stop()
-	
 	tween.interpolate_property(self, "velocity_multiplier",
 			velocity_multiplier, 0.0,
 			stop_time_seconds,

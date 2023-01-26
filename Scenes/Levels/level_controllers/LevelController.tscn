@@ -1,7 +1,6 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene load_steps=5 format=2]
 
 [ext_resource path="res://scenes/levels/level_controllers/LevelController.gd" type="Script" id=1]
-[ext_resource path="res://scenes/levels/level_controllers/ParallaxBackground.gd" type="Script" id=2]
 [ext_resource path="res://scenes/levels/level_controllers/bg_layer1.png" type="Texture" id=3]
 [ext_resource path="res://scenes/levels/level_controllers/bg_layer2.png" type="Texture" id=4]
 
@@ -25,7 +24,6 @@ segments = [ "res://Scenes/Levels/Floor2.tscn", "res://Scenes/Levels/Floor1.tscn
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
 scroll_base_scale = Vector2( 0.244, 1 )
-script = ExtResource( 2 )
 
 [node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
 motion_mirroring = Vector2( 500, 0 )
