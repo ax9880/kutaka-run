@@ -59,6 +59,7 @@ extents = Vector2( 8, 24 )
 extents = Vector2( 8, 152 )
 
 [node name="ActivatedObstacle" type="Node2D"]
+z_index = 2
 script = ExtResource( 2 )
 
 [node name="AnimatedSprite" type="AnimatedSprite" parent="."]
