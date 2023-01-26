@@ -27,6 +27,11 @@ onready var velocity = velocity_tiles_per_second * Utils.TILE_SIZE
 
 ## Private members
 
+# TODO: Pre-instance segments and store that in an array,
+# and add them to the tree when the player is approaching the end
+# of the current segment
+var loaded_scenes: Array = []
+
 # Currently loaded segments or scenes
 var loaded_segments : Array = []
 
@@ -47,9 +52,12 @@ signal on_player_finished_level
 
 
 func _ready() -> void:
+	for scene_name in segments:
+		loaded_scenes.append(load(scene_name))
+	
 	for i in range(segments_to_load):
 		current_index = i % segments.size() # Wrap around if it goes beyond the array
-		_load_next_segment(segments[current_index])
+		_load_next_segment(segments[current_index], current_index)
 	
 	front_segment_width = (loaded_segments.front() as LevelSegment).get_scene_width()
 	
@@ -81,7 +89,7 @@ func _physics_process(delta):
 		
 		# Load the next scene
 		current_index = (current_index + 1) % segments.size()
-		_load_next_segment(segments[current_index])
+		_load_next_segment(segments[current_index], current_index)
 		
 		front_segment_width = (loaded_segments.front() as LevelSegment).get_scene_width()
 
@@ -119,9 +127,10 @@ func hide_background() -> void:
 
 ## Private methods
 
-func _load_next_segment(scene_name: String) -> void:
+func _load_next_segment(scene_name: String, index: int) -> void:
 	# Load and instance the scene
-	var scene = load(scene_name) as PackedScene
+	var scene = loaded_scenes[index]
+	
 	var level_segment = scene.instance() as LevelSegment
 	
 	# Position the scene
