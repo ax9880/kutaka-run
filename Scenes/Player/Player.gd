@@ -6,9 +6,6 @@ class_name Player
 # https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/static_typing.html
 # https://godotengine.org/qa/25897/2d-platformer-how-to-control-jump-height-mario-like-jumps
 
-## Constants
-# const MY_CONSTANT = 0
-
 # Player movement states
 enum STATE {
 	# Idle
@@ -65,9 +62,6 @@ export(float) var max_x_velocity: float = Utils.DEFAULT_PLAYER_VELOCITY * Utils.
 # Controller proportional gain
 export(float) var kp: float = 25
 
-var integral_term = 0
-var previous_error = 0
-
 # Max HP/energy
 export(float, 0, 300, 1) var max_hp: int = 100
 
@@ -111,9 +105,6 @@ var in_water := false
 
 ## Onready
 
-# Default position to take the player to when they fall
-onready var default_position := position
-
 onready var standing_collision_shape_2d := $CollisionShape2D
 onready var sliding_collision_shape_2d := $SlidingCollisionShape2D
 
@@ -156,7 +147,7 @@ signal speed_boost_power_up_ended
 ## Functions
 
 # Called when the node enters the scene tree for the first time.
-func _ready():
+func _ready() -> void:
 	current_hp = max_hp
 	current_max_jumps = max_jumps
 	
@@ -185,12 +176,17 @@ func _physics_process(delta: float) -> void:
 			
 			_pick_next_state()
 		STATE.RECOVERY:
-			# State is handled by tween. Simply wait until the tween is over
-			# Don't apply gravity or any state changes here
-			pass
+			# Y position is handled by the tween, but we must control for the
+			# X position because it's moving constantly. Don't apply gravity
+			# here
+			_move_player()
+			_control_x_position(delta)
 		STATE.CHECK_FOR_SAFE_DROP:
 			# Note: Colliders must remain disabled while in this state
 			if not _is_colliding_with_any_shape():
+				_move_player()
+				_control_x_position(delta)
+			
 				# TODO: Set 1 jump because starting from zero it feels like the player
 				# gets a triple jump instead, but only if the player hasn't collided with
 				# anything while in this state
@@ -248,7 +244,7 @@ func _control_x_position(delta: float) -> void:
 
 
 # Move and slide player.
-func _move_player():
+func _move_player() -> void:
 	for i in get_slide_count():
 		var collision: KinematicCollision2D = get_slide_collision(i)
 		
@@ -277,7 +273,7 @@ func _apply_gravity(delta: float) -> void:
 
 
 # Sets velocity to the jump speed and increments the number of jumps.
-func _jump():
+func _jump() -> void:
 	velocity.y = jump_speed
 	
 	if extra_jumps > 0:
@@ -341,7 +337,7 @@ func on_obstacle_hit(damage: float) -> void:
 	emit_signal("hit", is_dead)
 
 
-func on_exit_level_bounds():
+func on_exit_level_bounds() -> void:
 	velocity = Vector2.ZERO
 	
 	reduce_hp(fall_damage)
@@ -351,8 +347,10 @@ func on_exit_level_bounds():
 	else:
 		self.current_state = STATE.RECOVERY
 		
-		tween.interpolate_property(self, "position",
-			position, default_position,
+		velocity = Vector2.ZERO
+		
+		tween.interpolate_method(self, "control_y_position_during_recovery",
+			position.y, 96,
 			1,
 			Tween.TRANS_SINE, Tween.EASE_IN_OUT)
 		
@@ -435,7 +433,7 @@ func _enable_obstacle_collisions() -> void:
 ## State management
 
 # Chooses the next state depending on player input and the state of the kinematic body.
-func _pick_next_state():
+func _pick_next_state() -> void:
 	if is_on_floor():
 		if is_dead():
 			self.current_state = STATE.DEAD
@@ -517,6 +515,9 @@ func set_current_state(new_state) -> void:
 			activate_invulnerability()
 			
 			_disable_physics_collisions()
+			
+			# TODO: Calculate max velocity to reach the target position
+			# in 1 second
 		STATE.CHECK_FOR_SAFE_DROP:
 			# Reset jumps and change the max
 			jumps = 0
@@ -541,7 +542,7 @@ func set_current_state(new_state) -> void:
 ## Signals
 
 func _on_Tween_tween_completed(_object: Object, key: NodePath) -> void:
-	if key == ":position":
+	if key == ":control_y_position_during_recovery":
 		tween.interpolate_callback(self, 0.5, "set_current_state", STATE.CHECK_FOR_SAFE_DROP)
 		tween.start()
 
@@ -560,7 +561,7 @@ func _on_Flicker_animation_completed() -> void:
 		_enable_obstacle_collisions()
 
 
-func _on_ItemPickUpArea_item_picked_up(item_score: int):
+func _on_ItemPickUpArea_item_picked_up(item_score: int) -> void:
 	emit_signal("item_picked_up", item_score)
 
 
@@ -569,16 +570,16 @@ func _on_ItemPickUpArea_potion_picked_up(hp: float) -> void:
 	current_hp = min(current_hp + hp, max_hp)
 
 
-func _on_ItemPickUpArea_extra_jump_power_up_picked_up():
+func _on_ItemPickUpArea_extra_jump_power_up_picked_up() -> void:
 	# Give an extra jump
 	extra_jumps += 1
 
 
-func _on_HpTimer_timeout():
+func _on_HpTimer_timeout() -> void:
 	reduce_hp(hp_loss_rate)
 
 
-func _on_ItemPickUpArea_picked_up_all_pride_time_letters():
+func _on_ItemPickUpArea_picked_up_all_pride_time_letters() -> void:
 	animation_player.play_pride_time_animation()
 	
 	stop_hp_timer()
@@ -586,13 +587,17 @@ func _on_ItemPickUpArea_picked_up_all_pride_time_letters():
 	emit_signal("picked_up_all_pride_time_letters")
 
 
-func _on_ItemPickUpArea_speed_boost_power_up_picked_up(speed_multiplier):
+func _on_ItemPickUpArea_speed_boost_power_up_picked_up(speed_multiplier) -> void:
 	emit_signal("speed_boost_power_up_picked_up", speed_multiplier)
 	
 	animation_player.on_speed_boost_start()
 
 
-func _on_ItemPickUpArea_speed_boost_power_up_detached():
+func _on_ItemPickUpArea_speed_boost_power_up_detached() -> void:
 	emit_signal("speed_boost_power_up_ended")
 	
 	animation_player.on_speed_boost_end()
+
+
+func control_y_position_during_recovery(current_y: float) -> void:
+	position.y = current_y
