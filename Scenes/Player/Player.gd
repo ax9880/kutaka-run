@@ -63,9 +63,7 @@ export(int) var target_x: int = 100
 export(float) var max_x_velocity: float = Utils.DEFAULT_PLAYER_VELOCITY * Utils.TILE_SIZE + 50
 
 # Controller proportional gain
-export(float) var kp: float = 1
-export(float) var ki: float = 1
-export(float) var kd: float = 1
+export(float) var kp: float = 25
 
 var integral_term = 0
 var previous_error = 0
@@ -175,7 +173,7 @@ func _physics_process(delta: float) -> void:
 		STATE.IDLE, STATE.JUMP, STATE.DOUBLE_JUMP, STATE.SLIDE:
 			previous_is_on_floor = is_on_floor()
 			
-			_move_player(delta)
+			_move_player()
 			
 			_apply_gravity(delta)
 			_control_x_position(delta)
@@ -207,7 +205,7 @@ func _physics_process(delta: float) -> void:
 				# FIXME: Feels hacky because it duplicates the code from above,
 				# will have to revise later
 				
-				_move_player(delta)
+				_move_player()
 				_apply_gravity(delta)
 				_control_x_position(delta)
 				
@@ -216,7 +214,7 @@ func _physics_process(delta: float) -> void:
 		STATE.DEAD:
 			# Move the player but don't allow any input. Let them fall to the
 			# ground like normal
-			_move_player(delta)
+			_move_player()
 			
 			_apply_gravity(delta)
 
@@ -236,39 +234,25 @@ func _is_colliding_with_any_shape() -> bool:
 	return intersections.size() > 0
 
 
-func _get_controller_output(error: float, delta: float) -> float:
-	integral_term += error * delta
-	var derivative = (error - previous_error) / delta
-	
-	previous_error = error
-	
-	print(error)
-	
-	return kp * error + ki * integral_term + kd * derivative
+func _get_controller_output(error: float, _delta: float) -> float:
+	return kp * error
 
 
 func _control_x_position(delta: float) -> void:
 	var error: float = target_x - position.x
-	#var error: float = lerp(position.x, target_x, 0.1)
 	
 	if in_water:
 		velocity.x = -max_x_velocity
 	else:
 		velocity.x = clamp(_get_controller_output(error, delta), -max_x_velocity, max_x_velocity)
-		
-		#velocity.x = clamp((target_x - position.x) * max_x_velocity, -max_x_velocity, max_x_velocity)
-		#velocity.x = Utils.TILE_SIZE * Utils.DEFAULT_PLAYER_VELOCITY
 
 
 # Move and slide player.
-func _move_player(delta):
+func _move_player():
 	for i in get_slide_count():
 		var collision: KinematicCollision2D = get_slide_collision(i)
 		
 		var collider = collision.collider
-		
-		if collider != null and collider.is_in_group("right_limit"):
-			pass
 		
 		# Add the Y velocity of a vertically moving platform
 		if collider != null and collider.is_in_group("moving_platforms") and is_on_floor():
@@ -282,14 +266,9 @@ func _move_player(delta):
 			# Do it only once
 			break
 	
-	var last_collision: KinematicCollision2D = get_last_slide_collision()
-	
-	#velocity = move_and_slide_with_snap(velocity, Vector2(0, 32), Vector2.UP)
 	#velocity = move_and_slide_with_snap(velocity, Vector2.DOWN, Vector2.UP, false, 4, 0.25)
-	velocity = move_and_slide(velocity, Vector2.UP)
-	
-	if not is_on_floor():
-		print("Velocity: ", velocity)
+	#velocity = move_and_slide(velocity, Vector2.UP)
+	velocity = move_and_slide_with_snap(velocity, Vector2(0, 1), Vector2.UP)
 
 
 # Applies gravity to the vertical velocity
