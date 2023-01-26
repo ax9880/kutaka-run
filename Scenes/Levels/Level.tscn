@@ -105,13 +105,12 @@ pride_time_level = ExtResource( 2 )
 title_screen = "res://scenes/story/TitleScreen.tscn"
 
 [node name="LevelController" parent="." instance=ExtResource( 1 )]
-segments = [ "res://scenes/levels/level_segments/Ropeway.tscn" ]
+segments = [ "res://scenes/levels/level_segments/MoriyaTemple2.tscn" ]
 
 [node name="Player" parent="." instance=ExtResource( 4 )]
 position = Vector2( 75, 96 )
-kp = 50.0
-ki = 200.0
-kd = 0.1
+ki = 0.0
+kd = 0.0
 fall_damage = 20.0
 
 [node name="SlideDustAnimatedSprite" parent="Player" index="3"]
@@ -120,7 +119,6 @@ frame = 2
 [node name="Camera2D" type="Camera2D" parent="."]
 anchor_mode = 0
 current = true
-smoothing_enabled = true
 editor_draw_drag_margin = true
 __meta__ = {
 "_edit_lock_": true
@@ -156,14 +154,14 @@ __meta__ = {
 "_edit_lock_": true
 }
 
-[node name="PlayerBound" type="StaticBody2D" parent="TargetPosition2D/Bounds"]
+[node name="PlayerBound" type="StaticBody2D" parent="TargetPosition2D/Bounds" groups=["right_limit"]]
+visible = false
 position = Vector2( 87, 96 )
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TargetPosition2D/Bounds/PlayerBound"]
 shape = SubResource( 9 )
 disabled = true
-one_way_collision_margin = 0.0
 __meta__ = {
 "_edit_lock_": true
 }
@@ -226,6 +224,9 @@ __meta__ = {
 anchor_right = 1.0
 anchor_bottom = 1.0
 theme = ExtResource( 6 )
+__meta__ = {
+"_edit_lock_": true
+}
 
 [node name="ScoreLabel" type="RichTextLabel" parent="CanvasLayer/UI"]
 margin_left = 16.0
