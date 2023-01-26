@@ -24,6 +24,7 @@ script = ExtResource( 1 )
 segments = [ "res://Scenes/Levels/Floor2.tscn", "res://Scenes/Levels/Floor1.tscn" ]
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+scroll_base_scale = Vector2( 0.244, 1 )
 script = ExtResource( 2 )
 
 [node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
