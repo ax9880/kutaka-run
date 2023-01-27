@@ -69,14 +69,23 @@ func _ready() -> void:
 		pass
 
 
-func _physics_process(delta):
+func _physics_process(delta: float):
+	#_move_level_segments(delta)
+	#_load_next_level_segment()
+	
+	pass
+
+
+# Moves the level segment and all its children
+func _move_level_segments(delta: float) -> void:
 	var displacement = -velocity * velocity_multiplier * velocity_boost_multiplier * delta
 	
 	for segment in loaded_segments:
-		#segment.position.x += displacement
+		segment.position.x += displacement
 		# TODO: Remove movement code from here
-		pass
-	
+
+
+func _load_next_level_segment() -> void:
 	var front_segment: LevelSegment = loaded_segments.front()
 	
 	# If node is beyond the screen
