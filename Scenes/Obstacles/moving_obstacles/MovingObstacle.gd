@@ -47,6 +47,7 @@ func initialize() -> void:
 	position.x -= obstacle_offset
 	
 	$PlayerDetectionArea2D.position.x += obstacle_offset
+	$PlayerDetectionArea2D.global_position.y = 0
 
 
 func update_position(delta: float) -> void:
@@ -58,14 +59,19 @@ func activate() -> void:
 	pass
 
 
-func _on_PlayerDetectionArea2D_body_entered(body):
+func _on_player_detected() -> void:
+	player_detected = true
+	Utils.disable_object($PlayerDetectionArea2D/CollisionShape2D)
+
+
+func _on_PlayerDetectionArea2D_body_entered(body) -> void:
 	if body.is_in_group("player"):
-		player_detected = true
+		_on_player_detected()
 
 
-func _on_PlayerDetectionArea2D_area_entered(area):
+func _on_PlayerDetectionArea2D_area_entered(area) -> void:
 	if area.is_in_group("player"):
-		player_detected = true
+		_on_player_detected()
 
 
 func on_screen_enter() -> void:

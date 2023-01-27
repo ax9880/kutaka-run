@@ -28,7 +28,7 @@ animations = [ {
 extents = Vector2( 8, 8 )
 
 [sub_resource type="RectangleShape2D" id=6]
-extents = Vector2( 8, 320 )
+extents = Vector2( 8, 240 )
 
 [node name="MovingObstacle" instance=ExtResource( 2 )]
 script = ExtResource( 3 )
@@ -37,10 +37,8 @@ velocity_tiles_per_second = -3.5
 
 [node name="AnimatedSprite" parent="." index="0"]
 frames = SubResource( 4 )
+frame = 2
 playing = true
-
-[node name="CollisionArea2D" parent="." index="1"]
-input_pickable = false
 
 [node name="CollisionShape2D" parent="CollisionArea2D" index="0"]
 position = Vector2( 16, 24 )
@@ -48,7 +46,6 @@ shape = SubResource( 5 )
 
 [node name="DetectionArea2D" parent="." index="2"]
 visible = false
-input_pickable = false
 
 [node name="PlayerDetectionArea2D" type="Area2D" parent="." index="3"]
 position = Vector2( -320, 0 )

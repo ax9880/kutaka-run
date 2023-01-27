@@ -19,6 +19,7 @@ animations = [ {
 extents = Vector2( 16, 16 )
 
 [node name="Marisa" instance=ExtResource( 1 )]
+is_activated = false
 
 [node name="AnimatedSprite" parent="." index="0"]
 frames = SubResource( 2 )
@@ -27,3 +28,6 @@ frame = 0
 [node name="CollisionShape2D" parent="CollisionArea2D" index="0"]
 position = Vector2( 32, 32 )
 shape = SubResource( 3 )
+
+[node name="CollisionShape2D" parent="DetectionArea2D" index="0"]
+disabled = true

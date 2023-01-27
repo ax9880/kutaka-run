@@ -5,10 +5,13 @@
 
 [node name="ParabolicObstacle" instance=ExtResource( 1 )]
 script = ExtResource( 2 )
+is_activated = false
+gravity = 813.0
+start_y = 300.0
 
 [node name="AnimatedSprite" parent="." index="0"]
 position = Vector2( -16, -24 )
-frame = 1
+frame = 0
 
 [node name="CollisionShape2D" parent="CollisionArea2D" index="0"]
 position = Vector2( 0, 0 )
