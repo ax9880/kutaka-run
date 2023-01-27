@@ -69,7 +69,7 @@ func _ready() -> void:
 		pass
 
 
-func _physics_process(delta: float):
+func _physics_process(_delta: float):
 	#_move_level_segments(delta)
 	#_load_next_level_segment()
 	
