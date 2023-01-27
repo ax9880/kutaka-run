@@ -18,6 +18,10 @@ export(bool) var can_transform := true
 
 export(float) var fade_out_time_seconds: float = 1
 
+# True if this object should be freed after being picked up
+# or after transforming into another object
+export(bool) var can_free := false
+
 ## Onready
 onready var tween := $Tween
 
@@ -84,16 +88,16 @@ func is_item_picked_up() -> bool:
 # Free the object after the fade out is complete
 func _on_Tween_tween_completed(_object, key):
 	if key == ":modulate":
-		queue_free()
+		_disable_object()
+		
+		_free()
 
 
 func _on_AnimatedSprite_animation_finished():
 	if animated_sprite.animation == "appear":
 		play_default_animation()
 	elif animated_sprite.animation == "transform":
-		hide()
-		
-		Utils.disable_object(shape)
+		_disable_object()
 		
 		# Add the new scene to the parent
 		var scene = item_to_transform_to.instance() as Node2D
@@ -101,11 +105,22 @@ func _on_AnimatedSprite_animation_finished():
 		
 		scene.position = position
 		
-		queue_free()
+		animated_sprite.stop()
+		
+		_free()
 
 
 func _disable_object() -> void:
+	hide()
+	
 	Utils.disable_object(shape)
+	
+	monitorable = false
+
+
+func _free() -> void:
+	if can_free:
+		queue_free()
 
 
 func _on_VisibilityNotifier2D_screen_entered():
@@ -118,7 +133,3 @@ func _on_VisibilityNotifier2D_screen_entered():
 
 func _on_VisibilityNotifier2D_screen_exited():
 	_disable_object()
-	
-	monitorable = false
-	
-	hide()
