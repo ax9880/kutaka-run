@@ -20,7 +20,7 @@ func _ready():
 	initialize()
 
 
-func _physics_process(delta):
+func _physics_process(delta: float) -> void:
 	if !player_detected:
 		return
 	
