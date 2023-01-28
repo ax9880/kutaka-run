@@ -54,7 +54,7 @@ func _physics_process(delta):
 
 
 func _is_item_valid(item: Coin) -> bool:
-	return is_instance_valid(item) and item.is_inside_tree() and not item.is_queued_for_deletion() and not item.is_item_picked_up()
+	return is_instance_valid(item) and item.is_inside_tree() and not item.is_queued_for_deletion() and not item.is_picked_up
 
 
 func start_effect(_item_pick_up_area: ItemPickUpArea) -> void:

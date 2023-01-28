@@ -83,10 +83,6 @@ func transform_into(scene: PackedScene) -> void:
 		animated_sprite.connect("animation_finished", self, "_on_AnimatedSprite_animation_finished")
 
 
-func is_item_picked_up() -> bool:
-	return is_picked_up
-
-
 # Free the object after the fade out is complete
 func _on_Tween_tween_completed(_object, key):
 	if key == ":modulate":
