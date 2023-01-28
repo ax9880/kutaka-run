@@ -245,23 +245,6 @@ func _control_x_position(delta: float) -> void:
 
 # Move and slide player.
 func _move_player() -> void:
-	for i in get_slide_count():
-		var collision: KinematicCollision2D = get_slide_collision(i)
-		
-		var collider = collision.collider
-		
-		# Add the Y velocity of a vertically moving platform
-		if collider != null and collider.is_in_group("moving_platforms") and is_on_floor():
-			# TODO: Check if the platform is actually below the player
-			# This doesn't work because the y velocity is not applied correctly
-			# for some reason:
-			#	collider.global_position.y < (global_position.y - 24):
-			
-			velocity.y += collision.collider_velocity.y
-			
-			# Do it only once
-			break
-	
 	#velocity = move_and_slide_with_snap(velocity, Vector2.DOWN, Vector2.UP, false, 4, 0.25)
 	#velocity = move_and_slide(velocity, Vector2.UP)
 	velocity = move_and_slide_with_snap(velocity, Vector2(0, 1), Vector2.UP)
