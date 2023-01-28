@@ -79,6 +79,8 @@ func transform_into(scene: PackedScene) -> void:
 	if can_transform:
 		animated_sprite.play("transform")
 		item_to_transform_to = scene
+		
+		animated_sprite.connect("animation_finished", self, "_on_AnimatedSprite_animation_finished")
 
 
 func is_item_picked_up() -> bool:
@@ -108,6 +110,8 @@ func _on_AnimatedSprite_animation_finished():
 		animated_sprite.stop()
 		
 		_free()
+	
+	animated_sprite.disconnect("animation_finished", self, "_on_AnimatedSprite_animation_finished")
 
 
 func _disable_object() -> void:
@@ -129,10 +133,14 @@ func _on_VisibilityNotifier2D_screen_entered():
 	monitorable = true
 	
 	show()
+	
+	animated_sprite.play()
 
 
 func _on_VisibilityNotifier2D_screen_exited():
 	_disable_object()
+	
+	animated_sprite.stop()
 
 
 func disable_shape() -> void:
