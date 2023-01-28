@@ -23,34 +23,32 @@ func _ready():
 	set_physics_process(false)
 
 
-func _physics_process(delta):
+func _physics_process(delta: float) -> void:
 	var items_controlled_this_frame := []
+	
+	var magnet_speed_x_delta: float = magnet_speed_x * delta
+	var magnet_speed_y_delta: float = magnet_speed_y * delta
 	
 	for item in controlled_items:
 		if _is_item_valid(item):
 			items_controlled_this_frame.append(item)
-	
-	# Only stop until there are no more items to control (so that the pwoer up doesn't
-	# leave items floating mid-way when it ends)
-	if items_controlled_this_frame.empty() and is_queued_to_stop:
-		stop()
-	else:
-		var magnet_speed_x_delta = magnet_speed_x * delta
-		var magnet_speed_y_delta = magnet_speed_y * delta
-		
-		for item in items_controlled_this_frame:
-			var error: Vector2 = global_position - item.global_position
-			var error_normalized := error.normalized() # Use sign instead of normalizing every frame?
 			
-			var correction := Vector2(error_normalized.x * magnet_speed_x_delta, error_normalized.y * magnet_speed_y_delta)
+			# Use sign instead of normalizing every frame?
+			var error_normalized: Vector2 = (global_position - item.global_position).normalized()
 			
-			item.position += correction
+			# Apply correction
+			item.position += Vector2(error_normalized.x * magnet_speed_x_delta, error_normalized.y * magnet_speed_y_delta)
 			
 			if can_disable_item_collisions:
 				if global_position.distance_squared_to(item.global_position) < distance_to_pick_up_area_squared:
 					get_parent().pick_up_item(item)
-		
-		controlled_items = items_controlled_this_frame
+	
+	controlled_items = items_controlled_this_frame
+	
+	# Only stop until there are no more items to control (so that the power up doesn't
+	# leave items floating mid-way when it ends)
+	if items_controlled_this_frame.empty() and is_queued_to_stop:
+		stop()
 
 
 func _is_item_valid(item: Coin) -> bool:
