@@ -45,6 +45,18 @@ signal letter_picked_up(index)
 signal picked_up_all_pride_time_letters
 
 
+func pick_up_item(item: Area2D) -> void:
+	if item.is_in_group("items"):
+		# Watch out, not checking if area has method. Area must have method
+		# or it will raise an error
+		item.pick_up()
+		
+		emit_signal("item_picked_up", item.score)
+		
+		if item.is_in_group("letters"):
+			pick_up_letter(item.letter, item.index)
+
+
 func pick_up_letter(letter: String, index: int) -> void:
 	current_pride_time_word[index] = letter
 	
@@ -141,12 +153,4 @@ func stop_all_power_ups() -> void:
 # enters, in this case, we can move the logic into this area so that items
 # can be only monitorable and they don't have to be monitoring
 func _on_ItemPickUpArea_area_entered(area):
-	if area.is_in_group("items"):
-		# Watch out, not checking if area has method. Area must have method
-		# or it will raise an error
-		area.pick_up()
-		
-		emit_signal("item_picked_up", area.score)
-		
-		if area.is_in_group("letters"):
-			pick_up_letter(area.letter, area.index)
+	pick_up_item(area)

@@ -6,6 +6,12 @@ export(float) var magnet_speed_x: float = 30
 # Magnet speed in the vertical direction (how fast it reaches the player's level)
 export(float) var magnet_speed_y: float = 400
 
+# True if the magnet effect disables item collisions and checks if the item can
+# be picked up using a simpler distance check
+export(bool) var can_disable_item_collisions: bool = true
+
+export(float) var distance_to_pick_up_area_squared: float = 64
+
 # Array of Coin objects. Array of detected and controlled items. This array is not purged,
 # so it may contain invalid instances or object queued for deletion
 var controlled_items := []
@@ -39,6 +45,10 @@ func _physics_process(delta):
 			var correction := Vector2(error_normalized.x * magnet_speed_x_delta, error_normalized.y * magnet_speed_y_delta)
 			
 			item.position += correction
+			
+			if can_disable_item_collisions:
+				if global_position.distance_squared_to(item.global_position) < distance_to_pick_up_area_squared:
+					get_parent().pick_up_item(item)
 		
 		controlled_items = items_controlled_this_frame
 
@@ -61,12 +71,15 @@ func stop() -> void:
 	.stop()
 
 
-func _on_DetectionArea_area_entered(area):
+func _on_DetectionArea_area_entered(area: Area2D) -> void:
 	if area is Coin:
 		controlled_items.push_back(area)
+		
+		if can_disable_item_collisions:
+			area.disable_shape()
 
 
-func _on_Timer_timeout():
+func _on_Timer_timeout() -> void:
 	is_queued_to_stop = true
 	
 	Utils.disable_object($DetectionArea/CollisionShape2D)
