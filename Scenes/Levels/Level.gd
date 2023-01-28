@@ -45,11 +45,14 @@ func _ready() -> void:
 	
 	$CanvasLayer/UI/DeadMenu.hide()
 	
+	$CanvasLayer/UI/ColorRect.hide()
+	
 	$LevelMusic.volume_db = 0
 	$LevelMusic.play()
 
 
 func _process(_delta: float) -> void:
+	# TODO: Only update the score when the text changes
 	#score_label.text = str(score)
 	_show_fps(_delta)
 	
@@ -233,6 +236,7 @@ func _on_LevelController_on_player_finished_level():
 	if player.is_dead():
 		return
 	
+	# TODO: Update this now that the player is moving instead
 	level_controller.stop(2) # stop in the given number of seconds
 	
 	player.stop_hp_timer()
