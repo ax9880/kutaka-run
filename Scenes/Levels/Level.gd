@@ -18,8 +18,6 @@ var is_pride_time_active = false
 
 var pride_time_level_controller: LevelController = null
 
-var target_position_before_pride_time_starts := Vector2.ZERO
-
 var has_player_finished_level := false
 
 ## Onready
