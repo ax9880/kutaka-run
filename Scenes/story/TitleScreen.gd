@@ -33,7 +33,7 @@ func _on_StartButton_pressed():
 		# Load default next scene, which should be the story scene
 		error = Loader.change_scene(next_scene)
 	else:
-		error = Loader.change_scene(next_scene)
+		error = Loader.change_scene(current_level)
 	
 	if error != OK:
 		print("Failed to load level")
