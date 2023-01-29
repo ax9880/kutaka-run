@@ -20,6 +20,7 @@ var ratio: float = 4
 
 onready var label := $Label
 
+
 func _ready():
 	$Timer.start($AudioStreamPlayer.stream.get_length() * 2)
 	
@@ -29,7 +30,7 @@ func _ready():
 	_reset_label()
 
 
-func _process(delta):
+func _process(delta: float) -> void:
 	_slowly_make_text_visible(delta)
 
 
@@ -43,15 +44,23 @@ func _slowly_make_text_visible(delta: float) -> void:
 		is_text_fully_visible = true
 
 
-func _input(event: InputEvent):
+func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_select"):
-		if is_text_fully_visible:
-			advance_to_next_story_section()
-		else:
-			label.percent_visible = 1
-			is_text_fully_visible = true
+		on_press_ui_select()
 	elif event.is_action_pressed("ui_cancel"):
 		skip_dialogue()
+	elif event is InputEventScreenTouch:
+		if event.pressed:
+			on_press_ui_select()
+
+
+func on_press_ui_select() -> void:
+	if is_text_fully_visible:
+		advance_to_next_story_section()
+	else:
+		label.percent_visible = 1
+		is_text_fully_visible = true
+
 
 
 func advance_to_next_story_section() -> void:
@@ -102,3 +111,7 @@ func _on_Timer_timeout():
 func _on_Tween_tween_completed(_object, _key):
 	$AudioStreamPlayer.stop()
 	$AudioStreamPlayer.volume_db = 0
+
+
+func _on_SkipButton_pressed():
+	skip_dialogue()
