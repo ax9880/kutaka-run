@@ -116,14 +116,14 @@ pride_time_level = ExtResource( 2 )
 title_screen = "res://scenes/story/TitleScreen.tscn"
 
 [node name="LevelController" parent="." instance=ExtResource( 1 )]
-segments = [ "res://scenes/levels/level_segments/Floor2.tscn" ]
+segments = [ "res://scenes/levels/level_segments/Floor3.tscn" ]
 
 [node name="Player" parent="." instance=ExtResource( 4 )]
 position = Vector2( 75, 96 )
 fall_damage = 20.0
 
 [node name="SlideDustAnimatedSprite" parent="Player" index="3"]
-frame = 1
+frame = 0
 
 [node name="Camera2D" type="Camera2D" parent="."]
 anchor_mode = 0
@@ -217,8 +217,8 @@ position = Vector2( -36, 16 )
 [node name="PlayerPositionWhenPrideTimeStarts" type="Position2D" parent="TargetPosition2D"]
 position = Vector2( -36, 96 )
 
-[node name="PlayerPositionAfterLevelFinish" type="Position2D" parent="."]
-position = Vector2( 456, 0 )
+[node name="PlayerPositionAfterLevelFinish" type="Position2D" parent="TargetPosition2D"]
+position = Vector2( 381, 0 )
 __meta__ = {
 "_edit_lock_": true
 }

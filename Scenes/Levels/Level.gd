@@ -20,6 +20,8 @@ var pride_time_level_controller: LevelController = null
 
 var target_position_before_pride_time_starts := Vector2.ZERO
 
+var has_player_finished_level := false
+
 ## Onready
 
 onready var animation_player := $CanvasLayer/UI/ColorRect/AnimationPlayer
@@ -235,7 +237,10 @@ func end_pride_time() -> void:
 
 
 func update_player_target_position() -> void:
-	player.target_x = target_position_2d.position.x
+	if has_player_finished_level:
+		player.target_x = $TargetPosition2D/PlayerPositionAfterLevelFinish.global_position.x
+	else:
+		player.target_x = target_position_2d.position.x
 
 
 func _reload_scene() -> void:
@@ -265,8 +270,8 @@ func _on_LevelController_on_player_finished_level() -> void:
 	# Don't update player target position in _physics_process() after this
 	
 	player.stop_hp_timer()
-	player.target_x = $PlayerPositionAfterLevelFinish.position.x
-	player.max_x_velocity = Utils.TILE_SIZE * level_controller.velocity_tiles_per_second
+	
+	has_player_finished_level = true
 
 
 func _on_ContinueButton_pressed() -> void:
