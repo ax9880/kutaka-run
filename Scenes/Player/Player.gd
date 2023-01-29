@@ -28,7 +28,10 @@ enum STATE {
 	CHECK_FOR_SAFE_DROP = 5,
 	
 	# Player is dead (ran out of energy/HP)
-	DEAD = 6
+	DEAD = 6,
+	
+	# Player just picked up all Pride Time letters
+	PRIDE_TIME = 7
 }
 
 ## Exported parameters
@@ -79,6 +82,8 @@ export(int) var max_flicker_count: int = 5
 
 # Player velocity
 var velocity := Vector2(0, 0)
+
+var velocity_multiplier := 1.0
 
 # Current movement state
 var current_state = STATE.IDLE setget set_current_state
@@ -213,6 +218,10 @@ func _physics_process(delta: float) -> void:
 			_move_player()
 			
 			_apply_gravity(delta)
+		STATE.PRIDE_TIME:
+			_control_x_position(delta)
+			
+			_move_player()
 
 
 func _is_colliding_with_any_shape() -> bool:
@@ -238,9 +247,11 @@ func _control_x_position(delta: float) -> void:
 	var error: float = target_x - position.x
 	
 	if in_water:
-		velocity.x = -max_x_velocity
+		velocity.x = Utils.TILE_SIZE * Utils.DEFAULT_PLAYER_VELOCITY / 2
 	else:
-		velocity.x = clamp(_get_controller_output(error, delta), -max_x_velocity, max_x_velocity)
+		var max_velocity = max_x_velocity * velocity_multiplier
+		
+		velocity.x = clamp(_get_controller_output(error, delta), -max_velocity, max_velocity)
 
 
 # Move and slide player.
@@ -365,7 +376,7 @@ func on_exit_water() -> void:
 func on_pride_time_ended() -> void:
 	activate_invulnerability()
 	
-	velocity.y = 0
+	velocity = Vector2.ZERO
 	
 	jumps = 0
 	
@@ -374,6 +385,28 @@ func on_pride_time_ended() -> void:
 	item_pick_up_area.reset_pride_time_letters()
 	
 	item_pick_up_area.stop_all_power_ups()
+
+
+func resume(resume_time_seconds: float = 1) -> void:
+	tween.interpolate_property(self, "velocity_multiplier",
+			velocity_multiplier, 1.0,
+			resume_time_seconds,
+			Tween.TRANS_SINE, Tween.EASE_IN_OUT)
+		
+	tween.start()
+
+
+func stop(stop_time_seconds: float = 0.5) -> void:
+	tween.interpolate_property(self, "velocity_multiplier",
+			velocity_multiplier, 0.0,
+			stop_time_seconds,
+			Tween.TRANS_SINE, Tween.EASE_IN_OUT)
+	
+	tween.start()
+
+
+func reset_state() -> void:
+	self.current_state = STATE.IDLE
 
 
 ## Sprites, collision shapes and animations
@@ -499,6 +532,8 @@ func set_current_state(new_state) -> void:
 			
 			_disable_physics_collisions()
 			
+			slide_dust_animated_sprite.hide()
+			
 			# TODO: Calculate max velocity to reach the target position
 			# in 1 second
 		STATE.CHECK_FOR_SAFE_DROP:
@@ -518,6 +553,12 @@ func set_current_state(new_state) -> void:
 			velocity.x = 0
 			
 			emit_signal("lost_all_energy")
+		STATE.PRIDE_TIME:
+			animation_player.play_pride_time_animation()
+			
+			stop_hp_timer()
+			
+			velocity = Vector2.ZERO
 	
 	current_state = new_state
 
@@ -562,12 +603,10 @@ func _on_HpTimer_timeout() -> void:
 	reduce_hp(hp_loss_rate)
 
 
-func _on_ItemPickUpArea_picked_up_all_pride_time_letters() -> void:
-	animation_player.play_pride_time_animation()
-	
-	stop_hp_timer()
-	
+func _on_ItemPickUpArea_picked_up_all_pride_time_letters() -> void:	
 	emit_signal("picked_up_all_pride_time_letters")
+	
+	self.current_state = STATE.PRIDE_TIME
 
 
 func _on_ItemPickUpArea_speed_boost_power_up_picked_up(speed_multiplier) -> void:
