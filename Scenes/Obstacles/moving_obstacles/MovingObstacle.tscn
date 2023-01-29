@@ -32,7 +32,6 @@ extents = Vector2( 8, 240 )
 
 [node name="MovingObstacle" instance=ExtResource( 2 )]
 script = ExtResource( 3 )
-player_velocity_tiles_per_second = 4.1
 velocity_tiles_per_second = -3.5
 
 [node name="AnimatedSprite" parent="." index="0"]
