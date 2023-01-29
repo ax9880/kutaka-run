@@ -264,10 +264,7 @@ func _on_LevelController_on_player_finished_level() -> void:
 	if player.is_dead():
 		return
 	
-	# TODO: Update this now that the player is moving instead
 	target_position_2d.stop(2)
-	
-	# Don't update player target position in _physics_process() after this
 	
 	player.stop_hp_timer()
 	
