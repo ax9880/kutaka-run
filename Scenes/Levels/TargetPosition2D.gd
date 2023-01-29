@@ -1,0 +1,38 @@
+extends Position2D
+
+export(float) var velocity_multiplier: float = 1.0
+
+var velocity: float = Utils.DEFAULT_PLAYER_VELOCITY * Utils.TILE_SIZE
+
+var saved_position := Vector2.ZERO
+
+onready var tween := $Tween
+
+func _physics_process(delta: float) -> void:
+	position.x += velocity * delta * velocity_multiplier
+
+
+func resume(resume_time_seconds: float = 1) -> void:
+	tween.interpolate_property(self, "velocity_multiplier",
+			velocity_multiplier, 1.0,
+			resume_time_seconds,
+			Tween.TRANS_SINE, Tween.EASE_IN_OUT)
+		
+	tween.start()
+
+
+func stop(stop_time_seconds: float = 0.5) -> void:
+	tween.interpolate_property(self, "velocity_multiplier",
+			velocity_multiplier, 0.0,
+			stop_time_seconds,
+			Tween.TRANS_SINE, Tween.EASE_IN_OUT)
+	
+	tween.start()
+
+
+func save_position() -> void:
+	saved_position = position
+
+
+func return_to_saved_position() -> void:
+	position = saved_position

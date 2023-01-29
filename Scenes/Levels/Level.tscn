@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=2]
+[gd_scene load_steps=25 format=2]
 
 [ext_resource path="res://scenes/levels/level_controllers/LevelController.tscn" type="PackedScene" id=1]
 [ext_resource path="res://scenes/levels/level_controllers/PrideTimeLevelController.tscn" type="PackedScene" id=2]
@@ -7,6 +7,7 @@
 [ext_resource path="res://scenes/levels/Level.gd" type="Script" id=5]
 [ext_resource path="res://scenes/generated_resources/Theme.tres" type="Theme" id=6]
 [ext_resource path="res://scenes/generated_resources/tall_font_with_outline.tres" type="DynamicFont" id=7]
+[ext_resource path="res://scenes/levels/TargetPosition2D.gd" type="Script" id=8]
 [ext_resource path="res://scenes/items_32x32.png" type="Texture" id=10]
 [ext_resource path="res://scenes/items_16x16.png" type="Texture" id=11]
 [ext_resource path="res://sounds/music/Kutaka_Pride_Time.mp3" type="AudioStream" id=12]
@@ -115,16 +116,18 @@ pride_time_level = ExtResource( 2 )
 title_screen = "res://scenes/story/TitleScreen.tscn"
 
 [node name="LevelController" parent="." instance=ExtResource( 1 )]
-segments = [ "res://scenes/levels/level_segments/MoriyaTemple.tscn" ]
+segments = [ "res://scenes/levels/level_segments/Floor2.tscn" ]
 
 [node name="Player" parent="." instance=ExtResource( 4 )]
 position = Vector2( 75, 96 )
 fall_damage = 20.0
 
+[node name="SlideDustAnimatedSprite" parent="Player" index="3"]
+frame = 1
+
 [node name="Camera2D" type="Camera2D" parent="."]
 anchor_mode = 0
 current = true
-editor_draw_drag_margin = true
 __meta__ = {
 "_edit_lock_": true
 }
@@ -141,6 +144,7 @@ one_shot = true
 
 [node name="TargetPosition2D" type="Position2D" parent="."]
 position = Vector2( 75, 0 )
+script = ExtResource( 8 )
 
 [node name="Bounds" type="Node2D" parent="TargetPosition2D"]
 position = Vector2( -75, 0 )
@@ -205,17 +209,13 @@ __meta__ = {
 "_edit_lock_": true
 }
 
-[node name="PlayerPositionAfterPrideTime" type="Position2D" parent="."]
-position = Vector2( 48, 16 )
-__meta__ = {
-"_edit_lock_": true
-}
+[node name="Tween" type="Tween" parent="TargetPosition2D"]
 
-[node name="PlayerPositionWhenPrideTimeStarts" type="Position2D" parent="."]
-position = Vector2( 75, 96 )
-__meta__ = {
-"_edit_lock_": true
-}
+[node name="PlayerPositionAfterPrideTime" type="Position2D" parent="TargetPosition2D"]
+position = Vector2( -36, 16 )
+
+[node name="PlayerPositionWhenPrideTimeStarts" type="Position2D" parent="TargetPosition2D"]
+position = Vector2( -36, 96 )
 
 [node name="PlayerPositionAfterLevelFinish" type="Position2D" parent="."]
 position = Vector2( 456, 0 )

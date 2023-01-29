@@ -6,6 +6,10 @@ export(String, FILE, "*.tscn") var next_scene: String
 
 export(String, FILE, "*.tscn") var title_screen: String
 
+export(float) var camera_offset: float = 75
+
+export(float) var time_to_resume_movement_after_pride_time_seconds: float = 0.25
+
 ## Private members
 
 var score = 0
@@ -13,6 +17,8 @@ var score = 0
 var is_pride_time_active = false
 
 var pride_time_level_controller: LevelController = null
+
+var target_position_before_pride_time_starts := Vector2.ZERO
 
 ## Onready
 
@@ -30,8 +36,6 @@ onready var camera := $Camera2D
 onready var screen_shake := $Camera2D/ScreenShake
 
 onready var target_position_2d := $TargetPosition2D
-
-onready var target_position_velocity: float = Utils.DEFAULT_PLAYER_VELOCITY * Utils.TILE_SIZE
 
 # Timestamps of frames rendered in the last second
 var times := []
@@ -58,21 +62,18 @@ func _process(_delta: float) -> void:
 	
 	hp_bar.value = player.current_hp
 	
-	camera.position.x = target_position_2d.position.x - 75
+	camera.position.x = target_position_2d.position.x - camera_offset
 	
 	if Input.is_action_just_pressed("ui_home"):
 		_reload_scene()
 
 
-func _physics_process(delta: float) -> void:
-	target_position_2d.position.x += target_position_velocity * delta
-	
-	player.target_x = target_position_2d.position.x
+func _physics_process(_delta: float) -> void:
+	update_player_target_position()
 
 
 func game_over() -> void:
-	level_controller.stop()
-	player.target_x = player.position.x
+	target_position_2d.stop()
 	
 	show_menu_on_death()
 
@@ -103,15 +104,16 @@ func _on_LeftBound_body_entered(body: Node) -> void:
 
 func _on_RightBound_body_entered(body: Node) -> void:
 	if body.is_in_group("player"):
-		$AnimationPlayer.play("fade out music")
-		
-		player.propagate_call("set_physics_process", [false])
-		
-		$CanvasLayer/UI/FinishMenu/FinishPanel/ScoreLabel.text = "%s: %d" % [tr("SCORE"), score]
-		
-		$CanvasLayer/UI/FinishMenu/FinishPanel/ContinueButton.grab_focus()
-		
-		$CanvasLayer/UI/FinishMenu.show()
+		if not is_pride_time_active:
+			$AnimationPlayer.play("fade out music")
+			
+			player.propagate_call("set_physics_process", [false])
+			
+			$CanvasLayer/UI/FinishMenu/FinishPanel/ScoreLabel.text = "%s: %d" % [tr("SCORE"), score]
+			
+			$CanvasLayer/UI/FinishMenu/FinishPanel/ContinueButton.grab_focus()
+			
+			$CanvasLayer/UI/FinishMenu.show()
 
 
 func _on_body_touched_bounds(body: Node) -> void:
@@ -119,13 +121,14 @@ func _on_body_touched_bounds(body: Node) -> void:
 		call_deferred("end_pride_time")
 	else:
 		if body.is_in_group("player"):
-			var colliding_player = body as Player
-			colliding_player.on_exit_level_bounds()
+			body.on_exit_level_bounds()
 			
 			# If player is dead then the level will stop when they emit the signal,
 			# and _on_Player_lost_all_energy() is called
-			if not colliding_player.is_dead():
+			if not body.is_dead():
 				level_controller.lower_speed(false)
+				# TODO:
+				# target_position_2d.lower_speed(false)
 
 
 func _on_Player_lost_all_energy():
@@ -134,6 +137,7 @@ func _on_Player_lost_all_energy():
 
 func _on_Player_hit(is_player_dead: bool) -> void:
 	level_controller.lower_speed(is_player_dead)
+	#target_position_2d.lower_speed(is_player_dead)
 	
 	screen_shake.start()
 
@@ -143,7 +147,7 @@ func _on_Player_picked_up_all_pride_time_letters():
 	
 	# Placed here so that the pride time animation won't be overriden by
 	# the run animation. Although there is probably a better way to do that
-	player.propagate_call("set_physics_process", [false])
+	#player.propagate_call("set_physics_process", [false])
 
 
 func initialize_pride_time() -> void:
@@ -152,14 +156,15 @@ func initialize_pride_time() -> void:
 	$LevelMusic.stop()
 	$PrideTimeMusic.play()
 	
-	level_controller.stop()
+	player.stop(0.35)
+	target_position_2d.stop()
 
 	# https://www.gdquest.com/tutorial/godot/2d/scene-transition-rect/
 	animation_player.play("fade in")
 	yield(animation_player, "animation_finished")
 	
 	# Move the level out of the way. There is no easy way to disable collisions
-	# for all the objects in the level
+	# for all the objects in the level or to move the parallax background as well
 	level_controller.position.y = 1000.0
 	level_controller.propagate_call("set_physics_process", [false])
 	
@@ -170,12 +175,19 @@ func initialize_pride_time() -> void:
 	
 	add_child_below_node(level_controller, pride_time_level_controller)
 	
-	player.position = $PlayerPositionWhenPrideTimeStarts.position
+	target_position_2d.save_position()
+	target_position_2d.position = Vector2(75, 0) # Original position
+	
+	player.position = $TargetPosition2D/PlayerPositionWhenPrideTimeStarts.global_position
+	player.reset_state()
+	
+	update_player_target_position()
 	player.propagate_call("set_physics_process", [true])
 	
-	animation_player.play("fade out")
+	target_position_2d.resume(time_to_resume_movement_after_pride_time_seconds)
+	player.resume(0.2)
 	
-	yield(animation_player, "animation_finished")
+	animation_player.play("fade out")
 
 
 func end_pride_time() -> void:
@@ -185,34 +197,45 @@ func end_pride_time() -> void:
 	
 	player.propagate_call("set_physics_process", [false])
 	
-	pride_time_level_controller.stop()
+	target_position_2d.stop()
+	player.stop(0)
 
 	animation_player.play("fade in")
 	yield(animation_player, "animation_finished")
 	
+	# Level
 	level_controller.position.y = 0
+	level_controller.propagate_call("set_physics_process", [true])
 	
-	# TODO: Advance level by a certain amount?
 	level_controller.show()
 	level_controller.show_background()
-	
-	level_controller.resume()
-	level_controller.propagate_call("set_physics_process", [true])
 	
 	remove_child(pride_time_level_controller)
 	pride_time_level_controller.queue_free()
 	
-	player.position = $PlayerPositionAfterPrideTime.position
+	# Target position
+	target_position_2d.return_to_saved_position()
+	target_position_2d.resume(time_to_resume_movement_after_pride_time_seconds)
+	
+	# Player
+	update_player_target_position()
+	
+	player.position = $TargetPosition2D/PlayerPositionAfterPrideTime.global_position
 	player.on_pride_time_ended()
+	player.resume(0.2)
 	
 	player.propagate_call("set_physics_process", [true])
 	
+	# UI
 	$CanvasLayer/UI/PrideTimeUi.restart()
 	
 	$LevelMusic.play()
 	
 	animation_player.play("fade out")
-	yield(animation_player, "animation_finished")
+
+
+func update_player_target_position() -> void:
+	player.target_x = target_position_2d.position.x
 
 
 func _reload_scene() -> void:
@@ -220,31 +243,33 @@ func _reload_scene() -> void:
 		print("Failed to reload scene")
 
 
-func _on_ItemPickUpArea_letter_picked_up(index: int):
+func _on_ItemPickUpArea_letter_picked_up(index: int) -> void:
 	$CanvasLayer/UI/PrideTimeUi.on_letter_picked_up(index)
 
 
-func _on_BackToMainMenu_pressed():
+func _on_BackToMainMenu_pressed() -> void:
 	var _result = Loader.change_scene(title_screen)
 
 
-func _on_TryAgain_pressed():
+func _on_TryAgain_pressed() -> void:
 	_reload_scene()
 
 
-func _on_LevelController_on_player_finished_level():
+func _on_LevelController_on_player_finished_level() -> void:
 	if player.is_dead():
 		return
 	
 	# TODO: Update this now that the player is moving instead
-	level_controller.stop(2) # stop in the given number of seconds
+	target_position_2d.stop(2)
+	
+	# Don't update player target position in _physics_process() after this
 	
 	player.stop_hp_timer()
 	player.target_x = $PlayerPositionAfterLevelFinish.position.x
 	player.max_x_velocity = Utils.TILE_SIZE * level_controller.velocity_tiles_per_second
 
 
-func _on_ContinueButton_pressed():
+func _on_ContinueButton_pressed() -> void:
 	if Loader.change_scene(next_scene) != OK:
 		printerr("Failed to load scene!")
 		
@@ -256,14 +281,14 @@ func _on_ContinueButton_pressed():
 		Global.save_configs()
 
 
-func _on_Player_speed_boost_power_up_picked_up(speed_multiplier):
+func _on_Player_speed_boost_power_up_picked_up(speed_multiplier) -> void:
 	if is_pride_time_active:
 		pride_time_level_controller.velocity_boost_multiplier = speed_multiplier
 	else:
 		level_controller.velocity_boost_multiplier = speed_multiplier
 
 
-func _on_Player_speed_boost_power_up_ended():
+func _on_Player_speed_boost_power_up_ended() -> void:
 	if is_pride_time_active:
 		pride_time_level_controller.velocity_boost_multiplier = 1
 	else:
@@ -285,18 +310,18 @@ func _show_fps(_delta: float) -> void:
 	score_label.text = str(fps) + " FPS"
 
 
-func _on_SlideButton_button_up():
+func _on_SlideButton_button_up() -> void:
 	Input.action_release("ui_down")
 
 
-func _on_SlideButton_button_down():
+func _on_SlideButton_button_down() -> void:
 	Input.action_press("ui_down")
 	#_reload_scene()
 
 
-func _on_JumpButton_button_down():
+func _on_JumpButton_button_down() -> void:
 	Input.action_press("ui_select")
 
 
-func _on_JumpButton_button_up():
+func _on_JumpButton_button_up() -> void:
 	Input.action_release("ui_select")
