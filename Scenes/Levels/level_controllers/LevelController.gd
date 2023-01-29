@@ -103,25 +103,6 @@ func _load_next_level_segment() -> void:
 		front_segment_width = (loaded_segments.front() as LevelSegment).get_scene_width()
 
 
-func resume() -> void:
-	tween.interpolate_property(self, "velocity_multiplier",
-			velocity_multiplier, 1.0,
-			0.5,
-			Tween.TRANS_SINE, Tween.EASE_IN_OUT)
-		
-	tween.start()
-
-
-# Stops moving the level
-func stop(stop_time_seconds: float = 0.5) -> void:
-	tween.interpolate_property(self, "velocity_multiplier",
-			velocity_multiplier, 0.0,
-			stop_time_seconds,
-			Tween.TRANS_SINE, Tween.EASE_IN_OUT)
-		
-	tween.start()
-
-
 func show_background() -> void:
 	$ParallaxBackground.scale = Vector2.ONE
 
@@ -160,7 +141,8 @@ func _load_next_segment(scene_name: String, index: int) -> void:
 func lower_speed(is_player_dead: bool) -> void:
 	if is_player_dead:
 		# Stop right away
-		stop()
+		# stop()
+		pass
 	else:
 		if not tween.is_active():
 			$AnimationPlayer.play("Decrease then increase level speed")
