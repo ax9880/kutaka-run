@@ -132,6 +132,7 @@ onready var tween := $Tween
 
 onready var hp_timer := $HpTimer
 
+onready var default_max_x_velocity := max_x_velocity
 
 ## Signals
 
@@ -541,14 +542,19 @@ func set_current_state(new_state) -> void:
 			
 			slide_dust_animated_sprite.hide()
 			
-			# TODO: Calculate max velocity to reach the target position
-			# in 1 second
+			var distance = target_x - position.x
+			
+			# v = distance / time
+			# The value was determined during testing
+			# The idea was to have the player reach the target position
+			# in one second
+			max_x_velocity = default_max_x_velocity + distance / 2.0
 		STATE.CHECK_FOR_SAFE_DROP:
 			# Reset jumps and change the max
 			jumps = 0
 			current_max_jumps = max_jumps_when_checking_for_safe_drop
 			
-			# TODO: Show another sprite?
+			max_x_velocity = default_max_x_velocity
 		STATE.DEAD:
 			animation_player.play_dead_animation()
 			
