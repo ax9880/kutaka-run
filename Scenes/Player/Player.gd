@@ -57,7 +57,7 @@ export(int) var max_jumps_when_checking_for_safe_drop: int = 5
 export(float) var terminal_velocity: float = 1000
 
 # Target X coordinate (for the position control system)
-export(int) var target_x: int = 100
+export(float) var target_x: float = 100 setget set_target_x
 
 # Max X velocity when controlling the X position
 export(float) var max_x_velocity: float = Utils.DEFAULT_PLAYER_VELOCITY * Utils.TILE_SIZE + 50
@@ -78,12 +78,14 @@ export(float, 0, 40, 1) var fall_damage: float = 5
 # to obstacles while this animation is playing
 export(int) var max_flicker_count: int = 5
 
+export(float) var velocity_multiplier := 1.0
+
+export(float) var offset: float = 7
+
 ## Private members
 
 # Player velocity
 var velocity := Vector2(0, 0)
-
-var velocity_multiplier := 1.0
 
 # Current movement state
 var current_state = STATE.IDLE setget set_current_state
@@ -117,6 +119,7 @@ onready var animation_player := $AnimationPlayer
 onready var slide_sound := $AnimationPlayer/SlideSound
 
 onready var flicker_animation_player := $FlickerAnimationPlayer
+onready var velocity_animation_player := $VelocityAnimationPlayer
 
 onready var slide_dust_animated_sprite := $SlideDustAnimatedSprite
 
@@ -158,6 +161,8 @@ func _ready() -> void:
 	
 	activate_standing_collisions()
 	animation_player.play_run_animation()
+	
+	flicker_animation_player.play("RESET")
 
 
 func _physics_process(delta: float) -> void:
@@ -327,6 +332,8 @@ func on_obstacle_hit(damage: float) -> void:
 		_disable_obstacle_collisions()
 		
 		flicker_animation_player.play("Flicker")
+		
+		velocity_animation_player.play("Decrease then increase velocity")
 	
 	emit_signal("hit", is_dead)
 
@@ -561,6 +568,10 @@ func set_current_state(new_state) -> void:
 			velocity = Vector2.ZERO
 	
 	current_state = new_state
+
+
+func set_target_x(new_target_x: float) -> void:
+	target_x = new_target_x + offset
 
 
 ## Signals

@@ -1,4 +1,4 @@
-[gd_scene load_steps=43 format=2]
+[gd_scene load_steps=45 format=2]
 
 [ext_resource path="res://scenes/player/AnimationPlayer.gd" type="Script" id=1]
 [ext_resource path="res://scenes/player/Player.gd" type="Script" id=2]
@@ -407,6 +407,37 @@ tracks/1/keys = {
 } ]
 }
 
+[sub_resource type="Animation" id=35]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:velocity_multiplier")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 1.0 ]
+}
+
+[sub_resource type="Animation" id=36]
+resource_name = "Decrease then increase velocity"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:velocity_multiplier")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ 1.0, 0.5, 1.0 ]
+}
+
 [sub_resource type="AtlasTexture" id=28]
 atlas = ExtResource( 10 )
 region = Rect2( 64, 32, 64, 32 )
@@ -453,7 +484,6 @@ extents = Vector2( 16, 8 )
 z_index = 3
 collision_mask = 0
 script = ExtResource( 2 )
-target_x = 75
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 playback_speed = 1.2
@@ -491,6 +521,10 @@ bus = "PlayerSoundEffects"
 
 [node name="FlickerAnimationPlayer" type="AnimationPlayer" parent="."]
 anims/Flicker = SubResource( 18 )
+anims/RESET = SubResource( 35 )
+
+[node name="VelocityAnimationPlayer" type="AnimationPlayer" parent="."]
+"anims/Decrease then increase velocity" = SubResource( 36 )
 
 [node name="Sprite" type="Sprite" parent="."]
 position = Vector2( 0, -8 )
@@ -505,7 +539,7 @@ region_rect = Rect2( 0, 0, 32, 48 )
 visible = false
 position = Vector2( -8, 0 )
 frames = SubResource( 32 )
-frame = 2
+frame = 3
 playing = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -549,7 +583,6 @@ shape = SubResource( 22 )
 disabled = true
 
 [node name="PositionLabel" type="RichTextLabel" parent="."]
-visible = false
 margin_left = -24.0
 margin_top = -64.0
 margin_right = 80.0

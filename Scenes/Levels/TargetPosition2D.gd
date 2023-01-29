@@ -7,9 +7,16 @@ var velocity: float = Utils.DEFAULT_PLAYER_VELOCITY * Utils.TILE_SIZE
 var saved_position := Vector2.ZERO
 
 onready var tween := $Tween
+onready var animation_player := $AnimationPlayer
+
 
 func _physics_process(delta: float) -> void:
 	position.x += velocity * delta * velocity_multiplier
+
+
+func lower_speed(is_player_dead: bool = false) -> void:
+	if not is_player_dead and not tween.is_active():
+		animation_player.play("Decrease then increase velocity")
 
 
 func resume(resume_time_seconds: float = 1) -> void:
@@ -22,6 +29,8 @@ func resume(resume_time_seconds: float = 1) -> void:
 
 
 func stop(stop_time_seconds: float = 0.5) -> void:
+	animation_player.stop()
+	
 	tween.interpolate_property(self, "velocity_multiplier",
 			velocity_multiplier, 0.0,
 			stop_time_seconds,

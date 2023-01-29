@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=2]
+[gd_scene load_steps=27 format=2]
 
 [ext_resource path="res://scenes/levels/level_controllers/LevelController.tscn" type="PackedScene" id=1]
 [ext_resource path="res://scenes/levels/level_controllers/PrideTimeLevelController.tscn" type="PackedScene" id=2]
@@ -22,6 +22,36 @@ extents = Vector2( 4, 128 )
 
 [sub_resource type="RectangleShape2D" id=2]
 extents = Vector2( 8, 136 )
+
+[sub_resource type="Animation" id=13]
+resource_name = "Decrease then increase velocity"
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:velocity_multiplier")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2, 0.7 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ 1.0, 0.75, 1.0 ]
+}
+
+[sub_resource type="Animation" id=14]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:velocity_multiplier")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 1.0 ]
+}
 
 [sub_resource type="AtlasTexture" id=3]
 atlas = ExtResource( 11 )
@@ -116,14 +146,14 @@ pride_time_level = ExtResource( 2 )
 title_screen = "res://scenes/story/TitleScreen.tscn"
 
 [node name="LevelController" parent="." instance=ExtResource( 1 )]
-segments = [ "res://scenes/levels/level_segments/Floor3.tscn" ]
+segments = [ "res://scenes/levels/level_segments/Tutorial.tscn" ]
 
 [node name="Player" parent="." instance=ExtResource( 4 )]
 position = Vector2( 75, 96 )
 fall_damage = 20.0
 
-[node name="SlideDustAnimatedSprite" parent="Player" index="3"]
-frame = 0
+[node name="SlideDustAnimatedSprite" parent="Player" index="4"]
+frame = 2
 
 [node name="Camera2D" type="Camera2D" parent="."]
 anchor_mode = 0
@@ -208,6 +238,10 @@ shape = SubResource( 2 )
 __meta__ = {
 "_edit_lock_": true
 }
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TargetPosition2D"]
+"anims/Decrease then increase velocity" = SubResource( 13 )
+anims/RESET = SubResource( 14 )
 
 [node name="Tween" type="Tween" parent="TargetPosition2D"]
 

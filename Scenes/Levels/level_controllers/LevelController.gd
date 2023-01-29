@@ -20,8 +20,6 @@ export(int) var offset: int = 0
 
 ## Onready
 
-onready var tween = $Tween
-
 # Velocity in pixels per second
 onready var velocity = velocity_tiles_per_second * Utils.TILE_SIZE
 
@@ -67,13 +65,6 @@ func _ready() -> void:
 	if loaded_segments.back().position.x < 0:
 		# FIXME: load more segments until they are all within the screen + extra segments
 		pass
-
-
-func _physics_process(_delta: float):
-	#_move_level_segments(delta)
-	#_load_next_level_segment()
-	
-	pass
 
 
 # Moves the level segment and all its children
@@ -135,17 +126,6 @@ func _load_next_segment(scene_name: String, index: int) -> void:
 	loaded_segments.append(level_segment)
 	
 	level_segment.connect("on_player_entered_level_finish_area", self, "on_player_finished_level")
-
-
-# Decreases the velocity of the level and then increases it again to its original value.
-func lower_speed(is_player_dead: bool) -> void:
-	if is_player_dead:
-		# Stop right away
-		# stop()
-		pass
-	else:
-		if not tween.is_active():
-			$AnimationPlayer.play("Decrease then increase level speed")
 
 
 func on_player_finished_level() -> void:

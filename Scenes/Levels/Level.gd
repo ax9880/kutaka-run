@@ -126,9 +126,7 @@ func _on_body_touched_bounds(body: Node) -> void:
 			# If player is dead then the level will stop when they emit the signal,
 			# and _on_Player_lost_all_energy() is called
 			if not body.is_dead():
-				level_controller.lower_speed(false)
-				# TODO:
-				# target_position_2d.lower_speed(false)
+				target_position_2d.lower_speed()
 
 
 func _on_Player_lost_all_energy():
@@ -136,8 +134,7 @@ func _on_Player_lost_all_energy():
 
 
 func _on_Player_hit(is_player_dead: bool) -> void:
-	level_controller.lower_speed(is_player_dead)
-	#target_position_2d.lower_speed(is_player_dead)
+	target_position_2d.lower_speed(is_player_dead)
 	
 	screen_shake.start()
 
