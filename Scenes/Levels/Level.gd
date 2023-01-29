@@ -153,7 +153,7 @@ func initialize_pride_time() -> void:
 	$LevelMusic.stop()
 	$PrideTimeMusic.play()
 	
-	player.stop(0.35)
+	player.stop(0.40)
 	target_position_2d.stop()
 
 	# https://www.gdquest.com/tutorial/godot/2d/scene-transition-rect/
