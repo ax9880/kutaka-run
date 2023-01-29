@@ -247,7 +247,7 @@ func _control_x_position(delta: float) -> void:
 	var error: float = target_x - position.x
 	
 	if in_water:
-		velocity.x = Utils.TILE_SIZE * Utils.DEFAULT_PLAYER_VELOCITY / 2
+		velocity.x = Utils.TILE_SIZE * Utils.DEFAULT_PLAYER_VELOCITY / 2.0
 	else:
 		var max_velocity = max_x_velocity * velocity_multiplier
 		
