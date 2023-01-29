@@ -12,7 +12,7 @@ var config_file := ConfigFile.new()
 
 
 func load_configs_into_globals() -> void:
-	var error = config_file.load(_CONFIGS_FILE_PATH)
+	var error = config_file.load(get_configs_file_path())
 
 	if error != OK:
 		return
@@ -45,5 +45,12 @@ func reset_current_player_score() -> void:
 
 
 func save_configs() -> void:
-	if config_file.save(_CONFIGS_FILE_PATH) != OK:
+	if config_file.save(get_configs_file_path()) != OK:
 		push_warning("Could not save configs file")
+
+
+func get_configs_file_path() -> String:
+	if OS.get_name() == "HTML5":
+		return "user://configs.cfg"
+	else:
+		return _CONFIGS_FILE_PATH
