@@ -80,7 +80,8 @@ func transform_into(scene: PackedScene) -> void:
 		animated_sprite.play("transform")
 		item_to_transform_to = scene
 		
-		var _error = animated_sprite.connect("animation_finished", self, "_on_AnimatedSprite_animation_finished")
+		if not animated_sprite.is_connected("animation_finished", self, "_on_AnimatedSprite_animation_finished"):
+			var _error = animated_sprite.connect("animation_finished", self, "_on_AnimatedSprite_animation_finished")
 
 
 # Free the object after the fade out is complete
