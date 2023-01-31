@@ -2,15 +2,19 @@ extends AnimatedSprite
 
 class_name Dust
 
-
+# Possible dust types / animations
 enum DUST {
+	# Dust raised when jumping forwards
 	JUMP = 0,
 	
+	# Dust raised when double jumping
 	DOUBLE_JUMP = 1,
 	
-	VERTICAL_JUMP = 2,
+	# Dust raised when landing
+	LANDING = 2
 	
-	LANDING = 3
+	# TODO: Dust raised during a vertical jump (X velocity near zero?)
+	# Not sure if I can detect that
 }
 
 
@@ -25,12 +29,14 @@ func initialize(dust_type, current_global_position: Vector2) -> void:
 		DUST.LANDING:
 			play_landing()
 	
+	# Reset the frame number because the animations are non-looping so they
+	# remain in the last frame if you play them again
 	frame = 0
 
 
 func play_jump() -> void:
 	play("jump")
-	
+
 
 func play_double_jump() -> void:
 	play("double jump")
