@@ -14,6 +14,8 @@ func stop() -> void:
 	(get_parent() as ItemPickUpArea).detach_power_up(power_up_type)
 	
 	$AttachableSprite.hide()
+	hide()
+	
 	queue_free()
 
 
