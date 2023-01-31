@@ -23,6 +23,8 @@ export(int) var offset: int = 0
 # Velocity in pixels per second
 onready var velocity = velocity_tiles_per_second * Utils.TILE_SIZE
 
+onready var dust_pool := $DustPool
+
 ## Private members
 
 # TODO: Pre-instance segments and store that in an array,
@@ -100,6 +102,10 @@ func show_background() -> void:
 
 func hide_background() -> void:
 	$ParallaxBackground.scale = Vector2.ZERO
+
+
+func raise_dust(dust_type, current_global_position: Vector2) -> void:
+	dust_pool.raise_dust(dust_type, current_global_position)
 
 
 ## Private methods

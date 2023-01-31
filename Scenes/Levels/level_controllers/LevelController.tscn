@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=6 format=2]
 
 [ext_resource path="res://scenes/levels/level_controllers/LevelController.gd" type="Script" id=1]
+[ext_resource path="res://scenes/dust/DustPool.tscn" type="PackedScene" id=2]
 [ext_resource path="res://scenes/levels/level_controllers/bg_layer1.png" type="Texture" id=3]
 [ext_resource path="res://scenes/levels/level_controllers/bg_layer2.png" type="Texture" id=4]
 
@@ -45,3 +46,5 @@ centered = false
 "anims/Decrease then increase level speed" = SubResource( 1 )
 
 [node name="Tween" type="Tween" parent="."]
+
+[node name="DustPool" parent="." instance=ExtResource( 2 )]

@@ -539,7 +539,6 @@ region_rect = Rect2( 0, 0, 32, 48 )
 visible = false
 position = Vector2( -8, 0 )
 frames = SubResource( 32 )
-frame = 3
 playing = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -583,6 +582,7 @@ shape = SubResource( 22 )
 disabled = true
 
 [node name="PositionLabel" type="RichTextLabel" parent="."]
+visible = false
 margin_left = -24.0
 margin_top = -64.0
 margin_right = 80.0

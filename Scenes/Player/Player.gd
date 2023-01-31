@@ -153,6 +153,8 @@ signal speed_boost_power_up_picked_up(speed_multiplier)
 
 signal speed_boost_power_up_ended
 
+signal raise_dust(dust_type, current_global_position)
+
 ## Functions
 
 # Called when the node enters the scene tree for the first time.
@@ -471,6 +473,8 @@ func _pick_next_state() -> void:
 					slide_sound.play()
 				
 				if not previous_is_on_floor:
+					emit_signal("raise_dust", Dust.DUST.LANDING, global_position)
+					
 					animation_player.play_slide_landing_animation()
 				else:
 					animation_player.play_slide_animation()
@@ -479,6 +483,8 @@ func _pick_next_state() -> void:
 			else:
 				# Check if the player just landed
 				if not previous_is_on_floor:
+					emit_signal("raise_dust", Dust.DUST.LANDING, global_position)
+					
 					if current_state == STATE.DOUBLE_JUMP:
 						animation_player.play_landing_animation()
 					else:
@@ -523,11 +529,14 @@ func set_current_state(new_state) -> void:
 			_jump()
 			
 			# First jump
+			emit_signal("raise_dust", Dust.DUST.JUMP, global_position)
 		STATE.DOUBLE_JUMP:
 			activate_standing_collisions()
 			animation_player.play_double_jump_animation()
 			
 			_jump()
+			
+			emit_signal("raise_dust", Dust.DUST.DOUBLE_JUMP, global_position)
 		STATE.SLIDE:
 			activate_slide_collisions()
 			
@@ -542,7 +551,7 @@ func set_current_state(new_state) -> void:
 			
 			slide_dust_animated_sprite.hide()
 			
-			var distance = target_x - position.x
+			var distance: float = target_x - position.x
 			
 			# v = distance / time
 			# The value was determined during testing

@@ -322,3 +322,10 @@ func _on_JumpButton_button_down() -> void:
 
 func _on_JumpButton_button_up() -> void:
 	Input.action_release("ui_select")
+
+
+func _on_Player_raise_dust(dust_type, current_global_position: Vector2) -> void:
+	if is_pride_time_active:
+		pride_time_level_controller.raise_dust(dust_type, current_global_position)
+	else:
+		level_controller.raise_dust(dust_type, current_global_position)
