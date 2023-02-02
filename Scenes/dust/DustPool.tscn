@@ -6,3 +6,15 @@
 [node name="DustPool" type="Node2D"]
 script = ExtResource( 1 )
 dust = ExtResource( 2 )
+
+[node name="SlideLandingDustLeftPosition2D" type="Position2D" parent="."]
+position = Vector2( -24, 0 )
+
+[node name="SlideLandingDustRightPosition2D" type="Position2D" parent="."]
+position = Vector2( 32, 0 )
+
+[node name="LandingDustLeftPosition2D2" type="Position2D" parent="."]
+position = Vector2( -16, 0 )
+
+[node name="LandingDustRightPosition2D2" type="Position2D" parent="."]
+position = Vector2( 16, 0 )

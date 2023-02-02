@@ -110,6 +110,8 @@ var previous_is_on_floor := false
 
 var in_water := false
 
+var can_raise_dust_after_falling_to_ground := false
+
 ## Onready
 
 onready var standing_collision_shape_2d := $CollisionShape2D
@@ -221,6 +223,8 @@ func _physics_process(delta: float) -> void:
 				if Input.is_action_just_pressed("ui_select") and jumps < current_max_jumps:
 					_jump()
 		STATE.DEAD:
+			previous_is_on_floor = is_on_floor()
+			
 			# Move the player but don't allow any input. Let them fall to the
 			# ground like normal
 			_move_player()
@@ -463,6 +467,9 @@ func _pick_next_state() -> void:
 	if is_on_floor():
 		if is_dead():
 			self.current_state = STATE.DEAD
+			
+			if not previous_is_on_floor and can_raise_dust_after_falling_to_ground:
+				emit_signal("raise_dust", Dust.DUST.SLIDE_LANDING, global_position)
 		else:
 			jumps = 0
 			
@@ -473,7 +480,7 @@ func _pick_next_state() -> void:
 					slide_sound.play()
 				
 				if not previous_is_on_floor:
-					emit_signal("raise_dust", Dust.DUST.LANDING, global_position)
+					emit_signal("raise_dust", Dust.DUST.SLIDE_LANDING, global_position)
 					
 					animation_player.play_slide_landing_animation()
 				else:
@@ -645,6 +652,13 @@ func _on_ItemPickUpArea_speed_boost_power_up_detached() -> void:
 	emit_signal("speed_boost_power_up_ended")
 	
 	animation_player.on_speed_boost_end()
+
+
+func _on_dead_animation_finished() -> void:
+	if is_on_floor():
+		emit_signal("raise_dust", Dust.DUST.SLIDE_LANDING, global_position)
+	else:
+		can_raise_dust_after_falling_to_ground = true
 
 
 func control_y_position_during_recovery(current_y: float) -> void:

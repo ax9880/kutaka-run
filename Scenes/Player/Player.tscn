@@ -41,6 +41,20 @@ tracks/0/keys = {
 "update": 1,
 "values": [ 42, 43, 44, 45 ]
 }
+tracks/1/type = "method"
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0.3 ),
+"transitions": PoolRealArray( 1 ),
+"values": [ {
+"args": [  ],
+"method": "_on_dead_animation_finished"
+} ]
+}
 
 [sub_resource type="Animation" id=2]
 resource_name = "double jump"
@@ -536,9 +550,9 @@ frame = 52
 region_rect = Rect2( 0, 0, 32, 48 )
 
 [node name="SlideDustAnimatedSprite" type="AnimatedSprite" parent="."]
-visible = false
 position = Vector2( -8, 0 )
 frames = SubResource( 32 )
+frame = 2
 playing = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
