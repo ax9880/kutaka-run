@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/dust.png-9519016ea5d9769749966714c9366ef4.stex"
+path="res://.import/splash.png-f97a578c188c64e6de098d82aee206b8.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/player/dust.png"
-dest_files=[ "res://.import/dust.png-9519016ea5d9769749966714c9366ef4.stex" ]
+source_file="res://scenes/player/splash.png"
+dest_files=[ "res://.import/splash.png-f97a578c188c64e6de098d82aee206b8.stex" ]
 
 [params]
 
