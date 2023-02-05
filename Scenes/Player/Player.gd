@@ -271,6 +271,8 @@ func _move_player() -> void:
 	#velocity = move_and_slide_with_snap(velocity, Vector2.DOWN, Vector2.UP, false, 4, 0.25)
 	#velocity = move_and_slide(velocity, Vector2.UP)
 	velocity = move_and_slide_with_snap(velocity, Vector2(0, 1), Vector2.UP)
+	
+	_sway_boat()
 
 
 # Applies gravity to the vertical velocity
@@ -290,6 +292,18 @@ func _jump() -> void:
 			item_pick_up_area.remove_extra_jump_power_up()
 	else:
 		jumps += 1
+
+
+func _sway_boat() -> void:
+	if is_just_on_floor():
+		var collider: Object = get_last_slide_collision().collider
+		
+		if collider != null and collider.is_in_group("boats"):
+			collider.sway()
+
+
+func is_just_on_floor() -> bool:
+	return is_on_floor() and not previous_is_on_floor
 
 
 ## Items and power ups

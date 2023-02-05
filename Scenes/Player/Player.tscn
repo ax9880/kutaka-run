@@ -9,7 +9,7 @@
 [ext_resource path="res://sounds/ui/hit_v2.wav" type="AudioStream" id=7]
 [ext_resource path="res://sounds/ui/slide_v2.wav" type="AudioStream" id=8]
 [ext_resource path="res://scenes/player/HitboxArea2D.gd" type="Script" id=9]
-[ext_resource path="res://scenes/player/dust.png" type="Texture" id=10]
+[ext_resource path="res://scenes/dust/dust.png" type="Texture" id=10]
 
 [sub_resource type="Animation" id=27]
 length = 0.001
@@ -552,7 +552,6 @@ region_rect = Rect2( 0, 0, 32, 48 )
 [node name="SlideDustAnimatedSprite" type="AnimatedSprite" parent="."]
 position = Vector2( -8, 0 )
 frames = SubResource( 32 )
-frame = 2
 playing = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
