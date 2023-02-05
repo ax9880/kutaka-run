@@ -65,6 +65,11 @@ script = ExtResource( 2 )
 [node name="AnimatedSprite" type="AnimatedSprite" parent="."]
 frames = SubResource( 10 )
 centered = false
+__meta__ = {
+"_editor_description_": "Required animations:
+- activation, non-looping 12 FPS
+- default"
+}
 
 [node name="CollisionArea2D" type="Area2D" parent="."]
 collision_layer = 0
