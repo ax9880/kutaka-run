@@ -269,8 +269,9 @@ func _control_x_position(delta: float) -> void:
 # Move and slide player.
 func _move_player() -> void:
 	#velocity = move_and_slide_with_snap(velocity, Vector2.DOWN, Vector2.UP, false, 4, 0.25)
-	#velocity = move_and_slide(velocity, Vector2.UP)
-	velocity = move_and_slide_with_snap(velocity, Vector2(0, 1), Vector2.UP)
+	velocity = move_and_slide(velocity, Vector2.UP)
+	#velocity = move_and_slide_with_snap(velocity, Vector2(0, 16), Vector2.UP)
+	#velocity = move_and_slide_with_snap(velocity, Vector2(0, 1), Vector2.UP)
 	
 	_sway_boat()
 

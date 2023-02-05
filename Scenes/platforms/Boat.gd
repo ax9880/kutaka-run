@@ -1,10 +1,11 @@
-extends StaticBody2D
+extends KinematicBody2D
 
 onready var tween: Tween = $Tween
 
+# Offset can be max 2 pixels before it affects the player's movement
 export var max_offset: float = 2
-export var sink_duration_seconds: float = 0.5
-export var recover_duration_seconds: float = 0.1
+export var sink_duration_seconds: float = 0.1
+export var recover_duration_seconds: float = 0.4
 
 var current_position_y: float = 0
 
@@ -29,7 +30,7 @@ func sway() -> void:
 		tween.interpolate_property(self, "offset",
 				offset, max_offset,
 				sink_duration_seconds,
-				Tween.TRANS_ELASTIC, Tween.EASE_OUT)
+				Tween.TRANS_LINEAR, Tween.EASE_IN_OUT)
 			
 		tween.start()
 		
