@@ -87,6 +87,10 @@ boot_splash/use_filter=false
 config/icon="res://icon.png"
 config/windows_native_icon="res://icon-export.ico"
 
+[audio]
+
+output_latency.web=100
+
 [autoload]
 
 Utils="*res://scenes/Utils.gd"
@@ -138,6 +142,7 @@ ui_down={
 2d_physics/layer_2="platforms"
 2d_physics/layer_3="pickable_objects"
 2d_physics/layer_4="obstacles"
+2d_physics/layer_5="splashing_objects"
 
 [locale]
 
