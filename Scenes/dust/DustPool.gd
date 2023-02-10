@@ -25,6 +25,10 @@ func _ready():
 		dust_instances.append(dust_instance)
 
 
+func splash(current_global_position: Vector2) -> void:
+	raise_dust_with_offset(Dust.DUST.SPLASH, current_global_position, Vector2.ZERO)
+
+
 func raise_dust(dust_type, current_global_position: Vector2) -> void:
 	match dust_type:
 		Dust.DUST.LANDING:
