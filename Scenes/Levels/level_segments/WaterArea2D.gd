@@ -1,11 +1,39 @@
 extends Area2D
 
+onready var dust_pool := $DustPool
 
-func _on_Area2D_body_entered(body: Node):
+onready var tile_map := $TileMap
+
+var offset: int = Utils.TILE_SIZE / 2.0
+
+
+func _on_Area2D_body_entered(body: Node) -> void:
+	_splash(body)
+	
 	if body.is_in_group("player"):
 		body.on_enter_water()
 
 
-func _on_Area2D_body_exited(body):
+func _on_Area2D_body_exited(body: Node) -> void:
+	_splash(body)
+	
 	if body.is_in_group("player"):
 		body.on_exit_water()
+
+
+func _splash(node: Node) -> void:
+	var node_global_position = node.global_position
+	var node_local_position: Vector2 = tile_map.to_local(node.global_position)
+	var cell_coordinates: Vector2 = tile_map.world_to_map(node_local_position)
+	
+	var water_cell_coordinates = Vector2(cell_coordinates.x, cell_coordinates.y + 1)
+	
+	# Only splash if the cell above is invalid (it's air) and the cell below is
+	# not invalid (it's water)
+	if tile_map.get_cellv(cell_coordinates) == TileMap.INVALID_CELL and \
+		tile_map.get_cellv(water_cell_coordinates) != TileMap.INVALID_CELL:
+		
+		var water_cell_local_position: Vector2 = tile_map.map_to_world(water_cell_coordinates)
+		var water_cell_global_position: Vector2 = tile_map.to_global(water_cell_local_position)
+		
+		dust_pool.splash(Vector2(node_global_position.x, water_cell_global_position.y - offset))
