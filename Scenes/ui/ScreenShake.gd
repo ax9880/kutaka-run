@@ -10,7 +10,7 @@ var priority: int = 0
 # https://www.codingkaiju.com/tutorials/screen-shake-in-godot-the-best-way/
 # https://www.youtube.com/watch?v=_DAvzzJMko8
 # TODO: Use OpenSimplexNoise?
-func start(duration_seconds: float = 0.2, frequency_hz: float = 15.0, shake_amplitude: int = 2, shake_priority: int = 0) -> void:
+func start(duration_seconds: float = 0.2, frequency_hz: float = 15.0, shake_amplitude: int = 3, shake_priority: int = 0) -> void:
 	if shake_priority >= priority:
 		amplitude = shake_amplitude
 		
