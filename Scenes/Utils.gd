@@ -3,8 +3,11 @@ extends Node
 # Tile size in pixels
 const TILE_SIZE = 32
 
-# Velocity in tiles per second. By defaul it's 4.1
+# Velocity in tiles per second. By default it's 4.1
 const DEFAULT_PLAYER_VELOCITY = 4.1
+
+# Velocity in pixels per second
+const DEFAULT_PLAYER_VELOCITY_PIXELS_PER_SECOND = TILE_SIZE * DEFAULT_PLAYER_VELOCITY
 
 
 static func disable_object(object: Object) -> void:
