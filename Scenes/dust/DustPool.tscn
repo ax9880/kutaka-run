@@ -18,3 +18,9 @@ position = Vector2( -16, 0 )
 
 [node name="LandingDustRightPosition2D2" type="Position2D" parent="."]
 position = Vector2( 16, 0 )
+
+[node name="SplashPosition2D" type="Position2D" parent="."]
+position = Vector2( 0, -16 )
+
+[node name="BubblesPosition2D" type="Position2D" parent="."]
+position = Vector2( 0, 16 )

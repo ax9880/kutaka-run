@@ -130,7 +130,7 @@ region = Rect2( 0, 96, 64, 32 )
 [sub_resource type="SpriteFrames" id=10]
 animations = [ {
 "frames": [ SubResource( 33 ), SubResource( 34 ), SubResource( 35 ), SubResource( 36 ), SubResource( 37 ), null ],
-"loop": true,
+"loop": false,
 "name": "bubbles",
 "speed": 12.0
 }, {
@@ -163,7 +163,7 @@ animations = [ {
 [node name="Dust" type="AnimatedSprite"]
 z_index = 4
 frames = SubResource( 10 )
-animation = "jump"
+animation = "bubbles"
 frame = 5
 playing = true
 script = ExtResource( 2 )
