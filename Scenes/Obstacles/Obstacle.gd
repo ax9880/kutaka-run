@@ -49,7 +49,8 @@ func _on_CollisionArea2D_area_entered(area):
 func _on_VisibilityNotifier2D_screen_entered():
 	$Obstacle/CollisionArea2D.monitoring = true
 	
-	Utils.enable_object($Obstacle/CollisionArea2D/CollisionShape2D)
+	for shape in $Obstacle/CollisionArea2D.get_children():
+		Utils.enable_object(shape)
 	
 	show()
 
@@ -58,6 +59,7 @@ func _on_VisibilityNotifier2D_screen_exited():
 	if not transformed_into_coins:
 		$Obstacle/CollisionArea2D.monitoring = false
 		
-		Utils.disable_object($Obstacle/CollisionArea2D/CollisionShape2D)
+		for shape in $Obstacle/CollisionArea2D.get_children():
+			Utils.disable_object(shape)
 		
 		hide()
