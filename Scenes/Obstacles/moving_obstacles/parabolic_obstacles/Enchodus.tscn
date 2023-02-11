@@ -27,7 +27,9 @@ animations = [ {
 
 [node name="AnimatedSprite" parent="." index="0"]
 frames = SubResource( 4 )
-frame = 1
+frame = 0
 
-[node name="CollisionArea2D" parent="." index="1"]
+[node name="CollisionArea2D" parent="." index="1" groups=["splashing"]]
 position = Vector2( 0, -8 )
+collision_layer = 16
+monitorable = true
