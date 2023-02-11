@@ -36,7 +36,7 @@ velocity_tiles_per_second = -3.5
 
 [node name="AnimatedSprite" parent="." index="0"]
 frames = SubResource( 4 )
-frame = 2
+frame = 1
 playing = true
 
 [node name="CollisionShape2D" parent="CollisionArea2D" index="0"]

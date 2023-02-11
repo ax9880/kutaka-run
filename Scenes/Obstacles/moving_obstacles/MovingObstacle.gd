@@ -8,9 +8,7 @@ onready var desired_player_position: Vector2 = $DesiredPlayerPosition.position
 
 onready var velocity_pixels_per_second: float = velocity_tiles_per_second * Utils.TILE_SIZE
 
-onready var player_velocity_pixels_per_second: float = player_velocity_tiles_per_second * Utils.TILE_SIZE
-
-var player_velocity_tiles_per_second: float = Utils.DEFAULT_PLAYER_VELOCITY
+onready var player_velocity_pixels_per_second: float = Utils.DEFAULT_PLAYER_VELOCITY_PIXELS_PER_SECOND
 
 var player_detected := false
 
