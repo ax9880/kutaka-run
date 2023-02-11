@@ -1,7 +1,9 @@
-[gd_scene load_steps=9 format=2]
+[gd_scene load_steps=12 format=2]
 
 [ext_resource path="res://scenes/items/Coin.tscn" type="PackedScene" id=1]
 [ext_resource path="res://scenes/items_32x32.png" type="Texture" id=2]
+[ext_resource path="res://scenes/obstacles/moving_obstacles/parabolic_obstacles/ParabolicMotion.tscn" type="PackedScene" id=3]
+[ext_resource path="res://scenes/items/Bass.gd" type="Script" id=4]
 
 [sub_resource type="AtlasTexture" id=1]
 atlas = ExtResource( 2 )
@@ -41,10 +43,33 @@ animations = [ {
 "speed": 5.0
 } ]
 
-[node name="Bass" instance=ExtResource( 1 )]
+[sub_resource type="RectangleShape2D" id=7]
+extents = Vector2( 8, 192 )
+
+[node name="Bass" groups=["splashing"] instance=ExtResource( 1 )]
+collision_layer = 20
+script = ExtResource( 4 )
 score = 150
 can_transform = false
+velocity_tiles_per_second = -3.5
 
 [node name="AnimatedSprite" parent="." index="0"]
 frames = SubResource( 6 )
 frame = 0
+
+[node name="VisibilityNotifier2D" parent="." index="4"]
+scale = Vector2( 7, 13 )
+
+[node name="ParabolicMotion" parent="." index="5" instance=ExtResource( 3 )]
+
+[node name="PlayerDetectionArea2D" type="Area2D" parent="." index="6"]
+visible = false
+position = Vector2( -80, 0 )
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetectionArea2D" index="0"]
+shape = SubResource( 7 )
+
+[connection signal="area_entered" from="PlayerDetectionArea2D" to="." method="_on_PlayerDetectionArea2D_area_entered"]
+[connection signal="body_entered" from="PlayerDetectionArea2D" to="." method="_on_PlayerDetectionArea2D_body_entered"]
