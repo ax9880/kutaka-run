@@ -49,7 +49,7 @@ func initialize(velocity_pixels_per_second: float) -> void:
 	# moved to the right. You have to account for the offset you include when
 	# you move to the start position
 	player_detection_area.position.x = -time_to_mid_point * Utils.DEFAULT_PLAYER_VELOCITY_PIXELS_PER_SECOND - start_x
-	player_detection_area.position.y = 0
+	player_detection_area.global_position.y = 0
 
 
 func update_position(delta: float, velocity_pixels_per_second: float) -> void:
