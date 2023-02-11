@@ -6,19 +6,21 @@ export(bool) var is_activated: bool = true
 
 export(int) var damage = 50
 
+onready var animated_sprite := $AnimatedSprite
 
-func _on_CollisionArea2D_area_entered(area):
+
+func _on_CollisionArea2D_area_entered(area: Area2D) -> void:
 	if area.is_in_group("hitbox"):
 		area.on_obstacle_hit(damage)
 
 
-func _on_DetectionArea2D_area_entered(area):
+func _on_DetectionArea2D_area_entered(area: Area2D) -> void:
 	if area.is_in_group("player"):
 		activate()
 
 
 func activate() -> void:
-	$AnimatedSprite.play("activation")
+	animated_sprite.play("activation")
 
 
 func _on_VisibilityNotifier2D_screen_entered() -> void:
@@ -30,7 +32,7 @@ func _on_VisibilityNotifier2D_screen_exited() -> void:
 
 
 func on_screen_enter() -> void:
-	$AnimatedSprite.play("default")
+	animated_sprite.play("default")
 	
 	Utils.enable_object($CollisionArea2D/CollisionShape2D)
 	$CollisionArea2D.monitoring = true
@@ -45,7 +47,7 @@ func on_screen_enter() -> void:
 
 
 func on_screen_exit() -> void:
-	$AnimatedSprite.stop()
+	animated_sprite.stop()
 	
 	Utils.disable_object($CollisionArea2D/CollisionShape2D)
 	Utils.disable_object($DetectionArea2D/CollisionShape2D)
