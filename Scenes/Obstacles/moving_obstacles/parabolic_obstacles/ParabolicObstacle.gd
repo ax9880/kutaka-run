@@ -1,12 +1,14 @@
 extends MovingObstacle
 
+onready var parabolic_motion = $ParabolicMotion
+
 
 func initialize() -> void:
 	$ParabolicMotion.initialize(velocity_pixels_per_second)
 
 
 func update_position(delta: float) -> void:
-	$ParabolicMotion.update_position(delta, velocity_pixels_per_second)
+	parabolic_motion.update_position(delta, velocity_pixels_per_second)
 
 
 func on_screen_enter() -> void:
