@@ -63,6 +63,11 @@ _global_script_classes=[ {
 "class": "PowerUp",
 "language": "GDScript",
 "path": "res://scenes/power_ups/PowerUp.gd"
+}, {
+"base": "Obstacle",
+"class": "TweenedObstacle",
+"language": "GDScript",
+"path": "res://scenes/obstacles/tweened_obstacles/TweenedObstacle.gd"
 } ]
 _global_script_class_icons={
 "ActivatedObstacle": "",
@@ -75,7 +80,8 @@ _global_script_class_icons={
 "MovingObstacle": "",
 "Obstacle": "",
 "Player": "",
-"PowerUp": ""
+"PowerUp": "",
+"TweenedObstacle": ""
 }
 
 [application]
