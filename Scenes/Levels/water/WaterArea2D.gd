@@ -4,8 +4,6 @@ onready var dust_pool := $DustPool
 
 onready var tile_map := $TileMap
 
-var offset: int = Utils.TILE_SIZE / 2.0
-
 
 func _on_Area2D_body_entered(body: Node) -> void:
 	_splash(body)
@@ -36,4 +34,4 @@ func _splash(node: Node) -> void:
 		var water_cell_local_position: Vector2 = tile_map.map_to_world(water_cell_coordinates)
 		var water_cell_global_position: Vector2 = tile_map.to_global(water_cell_local_position)
 		
-		dust_pool.splash(Vector2(node_global_position.x, water_cell_global_position.y - offset))
+		dust_pool.splash(Vector2(node_global_position.x, water_cell_global_position.y))
