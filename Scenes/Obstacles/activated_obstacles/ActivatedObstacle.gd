@@ -6,7 +6,7 @@ export(bool) var is_activated: bool = true
 
 export(int) var damage = 50
 
-onready var animated_sprite := $AnimatedSprite
+onready var animated_sprite: AnimatedSprite = $AnimatedSprite
 
 
 func _on_CollisionArea2D_area_entered(area: Area2D) -> void:
