@@ -10,11 +10,9 @@ region = Rect2( 448, 832, 96, 32 )
 [sub_resource type="RectangleShape2D" id=2]
 extents = Vector2( 38.5, 4 )
 
-[node name="Boat" type="KinematicBody2D" groups=["boats"]]
+[node name="Boat" type="StaticBody2D" groups=["boats"]]
 z_index = 5
 collision_layer = 2
-motion/sync_to_physics = true
-moving_platform_apply_velocity_on_leave = 2
 script = ExtResource( 2 )
 
 [node name="Sprite" type="Sprite" parent="."]

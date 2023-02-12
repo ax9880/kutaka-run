@@ -1,4 +1,4 @@
-extends KinematicBody2D
+extends StaticBody2D
 
 # Offset can be max 2 pixels before it affects the player's movement
 export var max_offset: float = 2
