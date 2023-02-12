@@ -23,7 +23,7 @@ tracks/0/keys = {
 "times": PoolRealArray( 0 ),
 "transitions": PoolRealArray( 1 ),
 "update": 0,
-"values": [ 52 ]
+"values": [ 0 ]
 }
 
 [sub_resource type="Animation" id=1]
@@ -546,13 +546,12 @@ texture = ExtResource( 4 )
 offset = Vector2( 0, -8 )
 hframes = 8
 vframes = 8
-frame = 52
 region_rect = Rect2( 0, 0, 32, 48 )
 
 [node name="SlideDustAnimatedSprite" type="AnimatedSprite" parent="."]
 position = Vector2( -8, 0 )
 frames = SubResource( 32 )
-frame = 3
+frame = 2
 playing = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -596,7 +595,6 @@ shape = SubResource( 22 )
 disabled = true
 
 [node name="PositionLabel" type="RichTextLabel" parent="."]
-visible = false
 margin_left = -24.0
 margin_top = -64.0
 margin_right = 80.0
