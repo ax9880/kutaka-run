@@ -112,6 +112,10 @@ var in_water := false
 
 var can_raise_dust_after_falling_to_ground := false
 
+# https://godotengine.org/article/godot-31-will-get-many-improvements-kinematicbody/
+# Flag used to disable snapping when the player jumps
+var is_jumping := false
+
 ## Onready
 
 onready var standing_collision_shape_2d := $CollisionShape2D
@@ -268,12 +272,20 @@ func _control_x_position(delta: float) -> void:
 
 # Move and slide player.
 func _move_player() -> void:
-	#velocity = move_and_slide_with_snap(velocity, Vector2.DOWN, Vector2.UP, false, 4, 0.25)
-	velocity = move_and_slide(velocity, Vector2.UP)
-	#velocity = move_and_slide_with_snap(velocity, Vector2(0, 16), Vector2.UP)
-	#velocity = move_and_slide_with_snap(velocity, Vector2(0, 1), Vector2.UP)
+	if is_jumping and velocity.y > 0:
+		is_jumping = false
+	
+	#velocity = move_and_slide(velocity, Vector2.UP)
+	velocity = move_and_slide_with_snap(velocity, _get_snap_vector(), Vector2.UP)
 	
 	_sway_boat()
+
+
+func _get_snap_vector() -> Vector2:
+	if is_jumping:
+		return Vector2.ZERO
+	else:
+		return Vector2(0, 4)
 
 
 # Applies gravity to the vertical velocity
@@ -284,6 +296,7 @@ func _apply_gravity(delta: float) -> void:
 # Sets velocity to the jump speed and increments the number of jumps.
 func _jump() -> void:
 	velocity.y = jump_speed
+	is_jumping = true
 	
 	if extra_jumps > 0:
 		# Use up an extra jump
