@@ -7,8 +7,6 @@ export var player_detection_area_2d_path: NodePath
 export(float) var start_x: float = 96;
 export(float) var start_y: float = 300.0;
 
-export(float) var gravity: float = 813
-
 ## onready
 
 onready var parent := get_parent()
@@ -16,6 +14,8 @@ onready var parent := get_parent()
 onready var player_detection_area: Area2D = get_node(player_detection_area_2d_path)
 
 ## var
+
+var gravity: float = 0
 
 var velocity_y: float = 0
 
