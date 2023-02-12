@@ -60,7 +60,7 @@ export(float) var terminal_velocity: float = 1000
 export(float) var target_x: float = 100 setget set_target_x
 
 # Max X velocity when controlling the X position
-export(float) var max_x_velocity: float = Utils.DEFAULT_PLAYER_VELOCITY * Utils.TILE_SIZE + 50
+export(float) var max_x_velocity: float = Utils.DEFAULT_PLAYER_VELOCITY_PIXELS_PER_SECOND + 50
 
 # Controller proportional gain
 export(float) var kp: float = 25
@@ -259,7 +259,7 @@ func _control_x_position(delta: float) -> void:
 	var error: float = target_x - position.x
 	
 	if in_water:
-		velocity.x = Utils.TILE_SIZE * Utils.DEFAULT_PLAYER_VELOCITY - 32
+		velocity.x = Utils.DEFAULT_PLAYER_VELOCITY_PIXELS_PER_SECOND - 32
 	else:
 		var max_velocity = max_x_velocity * velocity_multiplier
 		
