@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=2]
+[gd_scene load_steps=8 format=2]
 
 [ext_resource path="res://scenes/urumi/urumi.png" type="Texture" id=1]
 [ext_resource path="res://scenes/platforms/Boat.tscn" type="PackedScene" id=2]
@@ -16,7 +16,23 @@ tracks/0/keys = {
 "times": PoolRealArray( 0 ),
 "transitions": PoolRealArray( 1 ),
 "update": 0,
-"values": [ 0 ]
+"values": [ 8 ]
+}
+
+[sub_resource type="Animation" id=4]
+resource_name = "blink"
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath("Boat/UrumiSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3 ),
+"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"update": 1,
+"values": [ 8, 9, 10, 8 ]
 }
 
 [sub_resource type="Animation" id=2]
@@ -46,29 +62,35 @@ script = ExtResource( 3 )
 position = Vector2( -16, 0 )
 
 [node name="UrumiSprite" type="Sprite" parent="Boat"]
-position = Vector2( -24, -8 )
-z_index = 1
+position = Vector2( -32, -14 )
 texture = ExtResource( 1 )
 hframes = 4
 vframes = 4
+frame = 8
 region_rect = Rect2( 16, 0, 240, 192 )
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Boat"]
 root_node = NodePath("../..")
 playback_speed = 1.2
 anims/RESET = SubResource( 1 )
+anims/blink = SubResource( 4 )
 anims/rowing = SubResource( 2 )
 
 [node name="PlayerDetectionArea2D" type="Area2D" parent="."]
+position = Vector2( -96, 0 )
 collision_layer = 0
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetectionArea2D"]
-position = Vector2( 48, 0 )
 shape = SubResource( 3 )
+__meta__ = {
+"_edit_lock_": true
+}
 
 [node name="TargetPosition2D" type="Position2D" parent="."]
+position = Vector2( 112, 0 )
 
 [node name="Tween" type="Tween" parent="."]
 
 [connection signal="body_entered" from="PlayerDetectionArea2D" to="." method="_on_PlayerDetectionArea2D_body_entered"]
+[connection signal="tween_completed" from="Tween" to="." method="_on_Tween_tween_completed"]
