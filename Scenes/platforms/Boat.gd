@@ -1,7 +1,5 @@
 extends KinematicBody2D
 
-onready var tween: Tween = $Tween
-
 # Offset can be max 2 pixels before it affects the player's movement
 export var max_offset: float = 2
 export var sink_duration_seconds: float = 0.1
@@ -13,17 +11,19 @@ var offset = 0
 
 var is_done = true
 
-func _ready():
-	set_physics_process(false)
+var is_active = false
+
+onready var tween: Tween = $Tween
 
 
 func _physics_process(_delta: float):
-	position.y = current_position_y + offset
+	if is_active:
+		position.y = current_position_y + offset
 
 
 func sway() -> void:
 	if not tween.is_active():
-		set_physics_process(true)
+		is_active = true
 		
 		current_position_y = position.y
 		
@@ -53,3 +53,21 @@ func sway_back() -> void:
 func _on_Tween_tween_completed(_object: Object, _key: String):
 	if not is_done:
 		sway_back()
+	else:
+		is_active = false
+
+
+func _on_VisibilityNotifier2D_screen_entered():
+	Utils.enable_object($CollisionShape2D)
+	
+	show()
+	
+	set_physics_process(true)
+
+
+func _on_VisibilityNotifier2D_screen_exited():
+	Utils.disable_object($CollisionShape2D)
+	
+	hide()
+	
+	set_physics_process(false)
