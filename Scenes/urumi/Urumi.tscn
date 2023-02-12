@@ -43,7 +43,7 @@ extents = Vector2( 8, 192 )
 script = ExtResource( 3 )
 
 [node name="Boat" parent="." instance=ExtResource( 2 )]
-motion/sync_to_physics = false
+position = Vector2( -16, 0 )
 
 [node name="UrumiSprite" type="Sprite" parent="Boat"]
 position = Vector2( -24, -8 )

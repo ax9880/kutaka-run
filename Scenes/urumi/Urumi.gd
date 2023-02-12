@@ -20,7 +20,7 @@ func _ready():
 func _physics_process(delta: float) -> void:
 	if player != null:
 		# Global position ?
-		_control_x_position(delta, player.target_x, boat.global_position.x)
+		_control_x_position(delta, player.target_x, global_position.x)
 		
 		position.x += velocity * delta
 
@@ -48,3 +48,6 @@ func _control_x_position(delta: float, target_x: float, position_x: float) -> vo
 func _on_PlayerDetectionArea2D_body_entered(body: Node):
 	if body.is_in_group("player"):
 		_start_control(body)
+		
+		Utils.disable_object($PlayerDetectionArea2D/CollisionShape2D)
+		$PlayerDetectionArea2D.set_deferred("monitoring", false)
