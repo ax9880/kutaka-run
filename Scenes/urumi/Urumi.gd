@@ -11,6 +11,8 @@ enum STATE {
 	STOPPING = 2
 }
 
+const DEFAULT_VELOCITY_MULTIPLIER: float = 1.0
+
 export(float) var max_x_velocity: float = Utils.DEFAULT_PLAYER_VELOCITY_PIXELS_PER_SECOND
 export(float) var min_x_velocity: float = 100
 
@@ -30,8 +32,10 @@ onready var tween := $Tween
 onready var target_position: Vector2 = $TargetPosition2D.global_position
 
 
-func _ready():
+func _ready() -> void:
 	$Boat/AnimationPlayer.play("blink")
+	
+	set_physics_process(false)
 
 
 func _physics_process(delta: float) -> void:
@@ -52,15 +56,20 @@ func _start(_player: Player) -> void:
 	
 	state = STATE.ROWING
 	
+	# Start the rowing animation at the frame where Urumi is about to introduce
+	# the paddle into the water
 	$Boat/AnimationPlayer.play("rowing")
 	$Boat/AnimationPlayer.seek(0.4)
+	
+	Utils.disable_object($PlayerDetectionArea2D/CollisionShape2D)
+	$PlayerDetectionArea2D.set_deferred("monitoring", false)
 	
 	set_physics_process(true)
 	
 	tween.interpolate_property(self, "velocity_multiplier",
-				0, 1.0,
+				0, DEFAULT_VELOCITY_MULTIPLIER,
 				start_time_seconds,
-				Tween.TRANS_SINE, Tween.EASE_IN_OUT)
+				Tween.TRANS_SINE, Tween.EASE_IN)
 	
 	tween.start()
 
@@ -93,12 +102,14 @@ func _stop() -> void:
 	tween.start()
 
 
-func _on_PlayerDetectionArea2D_body_entered(body: Node):
-	if body.is_in_group("player"):
-		_start(body)
-		
-		Utils.disable_object($PlayerDetectionArea2D/CollisionShape2D)
-		$PlayerDetectionArea2D.set_deferred("monitoring", false)
+# TODO: On player death play "shock" animation
+# Get the signal... good time to implement the signal manager/mediator
+
+
+func _on_PlayerDetectionArea2D_area_entered(area: Area2D) -> void:
+	# Hitbox area or item collision area
+	if area.is_in_group("player"):
+		_start(area.get_parent())
 
 
 func _on_Tween_tween_completed(_object: Object, _key: NodePath) -> void:
@@ -109,3 +120,15 @@ func _on_Tween_tween_completed(_object: Object, _key: NodePath) -> void:
 			player = null
 			
 			$Boat/AnimationPlayer.play("blink")
+
+
+func _on_VisibilityNotifier2D_screen_entered() -> void:
+	show()
+	
+	set_physics_process(true)
+
+
+func _on_VisibilityNotifier2D_screen_exited() -> void:
+	hide()
+	
+	set_physics_process(false)
