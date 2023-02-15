@@ -29,6 +29,7 @@ func _fly_away() -> void:
 	disconnect("animation_finished", self, "_on_Seagull_animation_finished")
 	
 	play("fly")
+	flying_sound.play()
 	
 	Utils.disable_object($Area2D/CollisionShape2D)
 	
@@ -39,10 +40,10 @@ func _fly_away() -> void:
 		
 	var flight_time_seconds: float = random.randf_range(2.5, 4.5)
 	
-	tween.interpolate_property(self, "position",
-		position, Vector2(position.x + position_offset, target_y),
-		flight_time_seconds,
-		Tween.TRANS_SINE, Tween.EASE_IN_OUT)
+	var _error = tween.interpolate_property(self, "position",
+					position, Vector2(position.x + position_offset, target_y),
+					flight_time_seconds,
+					Tween.TRANS_SINE, Tween.EASE_IN_OUT)
 	
 	tween.start()
 
@@ -61,6 +62,9 @@ func _on_VisibilityNotifier2D_screen_entered() -> void:
 	
 	Utils.enable_object($Area2D/CollisionShape2D)
 	$Area2D.monitoring = true
+	
+	if animation != "fly":
+		idle_sound.play()
 
 
 func _on_VisibilityNotifier2D_screen_exited() -> void:

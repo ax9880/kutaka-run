@@ -1,14 +1,18 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=7 format=2]
 
 [ext_resource path="res://scenes/tileset_v2.png" type="Texture" id=1]
 [ext_resource path="res://scenes/platforms/Boat.gd" type="Script" id=2]
+[ext_resource path="res://sounds/ui/slide_v2.wav" type="AudioStream" id=3]
 
 [sub_resource type="AtlasTexture" id=1]
 atlas = ExtResource( 1 )
-region = Rect2( 448, 832, 96, 32 )
+region = Rect2( 448, 960, 96, 32 )
 
 [sub_resource type="RectangleShape2D" id=2]
 extents = Vector2( 38.5, 4 )
+
+[sub_resource type="AudioStreamRandomPitch" id=3]
+audio_stream = ExtResource( 3 )
 
 [node name="Boat" type="StaticBody2D" groups=["boats"]]
 z_index = 5
@@ -19,7 +23,6 @@ script = ExtResource( 2 )
 texture = SubResource( 1 )
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-visible = false
 position = Vector2( -6.5, 10 )
 shape = SubResource( 2 )
 
@@ -29,6 +32,10 @@ shape = SubResource( 2 )
 visible = false
 position = Vector2( -4, 7 )
 scale = Vector2( 5.2, 1.7 )
+
+[node name="CreakSound" type="AudioStreamPlayer" parent="."]
+stream = SubResource( 3 )
+bus = "SoundEffects"
 
 [connection signal="tween_completed" from="Tween" to="." method="_on_Tween_tween_completed"]
 [connection signal="screen_entered" from="VisibilityNotifier2D" to="." method="_on_VisibilityNotifier2D_screen_entered"]

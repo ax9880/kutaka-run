@@ -1,7 +1,8 @@
-[gd_scene load_steps=19 format=2]
+[gd_scene load_steps=21 format=2]
 
 [ext_resource path="res://scenes/seagull/Seagull.gd" type="Script" id=1]
 [ext_resource path="res://scenes/obstacles/ghosts.png" type="Texture" id=2]
+[ext_resource path="res://sounds/ui/slide.wav" type="AudioStream" id=3]
 
 [sub_resource type="AtlasTexture" id=1]
 atlas = ExtResource( 2 )
@@ -90,9 +91,13 @@ animations = [ {
 [sub_resource type="RectangleShape2D" id=16]
 extents = Vector2( 8, 160 )
 
+[sub_resource type="AudioStreamRandomPitch" id=17]
+audio_stream = ExtResource( 3 )
+
 [node name="Seagull" type="AnimatedSprite"]
 z_index = 5
 frames = SubResource( 10 )
+frame = 8
 playing = true
 script = ExtResource( 1 )
 
@@ -113,8 +118,11 @@ position = Vector2( -16, 4 )
 scale = Vector2( 4, 2 )
 
 [node name="IdleSound" type="AudioStreamPlayer" parent="."]
+bus = "SoundEffects"
 
 [node name="FlyingSound" type="AudioStreamPlayer" parent="."]
+stream = SubResource( 17 )
+bus = "SoundEffects"
 
 [connection signal="animation_finished" from="." to="." method="_on_Seagull_animation_finished"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_Area2D_body_entered"]

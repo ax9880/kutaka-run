@@ -14,6 +14,7 @@ var is_done = true
 var is_active = false
 
 onready var tween: Tween = $Tween
+onready var creak_sound: AudioStreamPlayer = $CreakSound
 
 
 func _physics_process(_delta: float):
@@ -35,6 +36,8 @@ func sway() -> void:
 		_error = tween.start()
 		
 		is_done = false
+		
+		creak_sound.play()
 
 
 func sway_back() -> void:
