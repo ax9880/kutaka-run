@@ -91,7 +91,7 @@ animations = [ {
 extents = Vector2( 8, 160 )
 
 [node name="Seagull" type="AnimatedSprite"]
-z_index = 3
+z_index = 5
 frames = SubResource( 10 )
 playing = true
 script = ExtResource( 1 )
