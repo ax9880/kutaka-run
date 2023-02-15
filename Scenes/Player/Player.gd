@@ -80,6 +80,7 @@ export(int) var max_flicker_count: int = 5
 
 export(float) var velocity_multiplier := 1.0
 
+# Player should be around 2.5 tiles from the left edge of the screen
 export(float) var offset: float = 7
 
 ## Private members

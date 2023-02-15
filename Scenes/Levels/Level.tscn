@@ -151,9 +151,10 @@ segments = [ "res://scenes/levels/level_segments/Floor2.tscn" ]
 [node name="Player" parent="." instance=ExtResource( 4 )]
 position = Vector2( 75, 96 )
 fall_damage = 20.0
+offset = 12.0
 
 [node name="SlideDustAnimatedSprite" parent="Player" index="4"]
-frame = 0
+frame = 3
 
 [node name="Camera2D" type="Camera2D" parent="."]
 anchor_mode = 0
@@ -486,6 +487,7 @@ __meta__ = {
 }
 
 [node name="JumpButton" type="Button" parent="CanvasLayer/UI"]
+visible = false
 modulate = Color( 1, 1, 1, 0.501961 )
 margin_left = 8.0
 margin_top = 136.0
@@ -494,6 +496,7 @@ margin_bottom = 174.0
 text = "JUMP"
 
 [node name="SlideButton" type="Button" parent="CanvasLayer/UI"]
+visible = false
 modulate = Color( 1, 1, 1, 0.501961 )
 margin_left = 248.0
 margin_top = 136.0
