@@ -139,6 +139,8 @@ onready var tween := $Tween
 
 onready var hp_timer := $HpTimer
 
+onready var landing_sound := $LandingSound
+
 onready var default_max_x_velocity := max_x_velocity
 
 ## Signals
@@ -454,6 +456,9 @@ func reset_state() -> void:
 
 func _raise_dust(dust_type) -> void:
 	if not in_water:
+		if dust_type == Dust.DUST.LANDING or dust_type == Dust.DUST.SLIDE_LANDING:
+			landing_sound.play()
+		
 		emit_signal("raise_dust", dust_type, global_position)
 
 

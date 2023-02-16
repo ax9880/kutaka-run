@@ -1,4 +1,4 @@
-[gd_scene load_steps=45 format=2]
+[gd_scene load_steps=46 format=2]
 
 [ext_resource path="res://scenes/player/AnimationPlayer.gd" type="Script" id=1]
 [ext_resource path="res://scenes/player/Player.gd" type="Script" id=2]
@@ -10,6 +10,7 @@
 [ext_resource path="res://sounds/ui/slide_v2.wav" type="AudioStream" id=8]
 [ext_resource path="res://scenes/player/HitboxArea2D.gd" type="Script" id=9]
 [ext_resource path="res://scenes/dust/dust.png" type="Texture" id=10]
+[ext_resource path="res://sounds/ui/landing1.wav" type="AudioStream" id=11]
 
 [sub_resource type="Animation" id=27]
 length = 0.001
@@ -551,7 +552,7 @@ region_rect = Rect2( 0, 0, 32, 48 )
 [node name="SlideDustAnimatedSprite" type="AnimatedSprite" parent="."]
 position = Vector2( -8, 0 )
 frames = SubResource( 32 )
-frame = 2
+frame = 3
 playing = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -608,6 +609,10 @@ scroll_active = false
 
 [node name="HpTimer" type="Timer" parent="."]
 autostart = true
+
+[node name="LandingSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 11 )
+volume_db = -2.0
 
 [connection signal="area_entered" from="ItemPickUpArea" to="ItemPickUpArea" method="_on_ItemPickUpArea_area_entered"]
 [connection signal="extra_jump_power_up_picked_up" from="ItemPickUpArea" to="." method="_on_ItemPickUpArea_extra_jump_power_up_picked_up"]
