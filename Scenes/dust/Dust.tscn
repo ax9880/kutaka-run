@@ -2,7 +2,7 @@
 
 [ext_resource path="res://scenes/dust/dust.png" type="Texture" id=1]
 [ext_resource path="res://scenes/dust/Dust.gd" type="Script" id=2]
-[ext_resource path="res://sounds/ui/hit.wav" type="AudioStream" id=3]
+[ext_resource path="res://sounds/ui/splash1.wav" type="AudioStream" id=3]
 
 [sub_resource type="AtlasTexture" id=33]
 atlas = ExtResource( 1 )
