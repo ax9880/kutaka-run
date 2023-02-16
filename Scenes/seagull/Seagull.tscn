@@ -2,7 +2,7 @@
 
 [ext_resource path="res://scenes/seagull/Seagull.gd" type="Script" id=1]
 [ext_resource path="res://scenes/obstacles/ghosts.png" type="Texture" id=2]
-[ext_resource path="res://sounds/ui/slide.wav" type="AudioStream" id=3]
+[ext_resource path="res://sounds/ui/seagull1.wav" type="AudioStream" id=3]
 
 [sub_resource type="AtlasTexture" id=1]
 atlas = ExtResource( 2 )
@@ -97,7 +97,7 @@ audio_stream = ExtResource( 3 )
 [node name="Seagull" type="AnimatedSprite"]
 z_index = 5
 frames = SubResource( 10 )
-frame = 8
+frame = 5
 playing = true
 script = ExtResource( 1 )
 
