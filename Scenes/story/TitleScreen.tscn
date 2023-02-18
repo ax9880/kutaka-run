@@ -20,6 +20,7 @@ color = Color( 0.407843, 0.176471, 0.172549, 1 )
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 3 )
 autoplay = true
+bus = "Music"
 
 [node name="LanguageOptionButton" type="OptionButton" parent="."]
 margin_left = 232.0
