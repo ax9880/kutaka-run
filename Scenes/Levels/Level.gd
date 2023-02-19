@@ -278,19 +278,13 @@ func _on_ContinueButton_pressed() -> void:
 		Global.save_configs()
 
 
-func _on_Player_speed_boost_power_up_picked_up(speed_multiplier) -> void:
-	if is_pride_time_active:
-		pride_time_level_controller.velocity_boost_multiplier = speed_multiplier
-	else:
-		level_controller.velocity_boost_multiplier = speed_multiplier
+func _on_Player_speed_boost_power_up_picked_up(speed_multiplier: float) -> void:
+	target_position_2d.speed_boost_multiplier = speed_multiplier
 
 
 func _on_Player_speed_boost_power_up_ended() -> void:
-	if is_pride_time_active:
-		pride_time_level_controller.velocity_boost_multiplier = 1
-	else:
-		level_controller.velocity_boost_multiplier = 1
-
+	target_position_2d.speed_boost_multiplier = 1.0
+	
 
 # https://github.com/Calinou/godot-sponza/blob/master/scripts/fps_counter.gd
 func _show_fps(_delta: float) -> void:

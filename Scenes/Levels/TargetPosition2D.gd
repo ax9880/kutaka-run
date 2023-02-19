@@ -4,6 +4,8 @@ export(float) var velocity_multiplier: float = 1.0
 
 var velocity: float = Utils.DEFAULT_PLAYER_VELOCITY * Utils.TILE_SIZE
 
+var speed_boost_multiplier: float = 1.0
+
 var saved_position := Vector2.ZERO
 
 onready var tween := $Tween
@@ -11,7 +13,7 @@ onready var animation_player := $AnimationPlayer
 
 
 func _physics_process(delta: float) -> void:
-	position.x += velocity * delta * velocity_multiplier
+	position.x += velocity * delta * velocity_multiplier * speed_boost_multiplier
 
 
 func lower_speed(is_player_dead: bool = false) -> void:
