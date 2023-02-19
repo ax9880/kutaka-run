@@ -6,6 +6,13 @@
 [node name="SpeedBoost" instance=ExtResource( 1 )]
 script = ExtResource( 2 )
 power_up_type = "SpeedBoost"
+speed_multiplier = 1.5
+
+[node name="AnimatedSprite" parent="." index="0"]
+animation = "speed boost"
+
+[node name="AttachableSprite" parent="." index="4"]
+position = Vector2( 40, -24 )
 
 [node name="Timer" type="Timer" parent="." index="5"]
 wait_time = 2.5
