@@ -34,6 +34,11 @@ enum STATE {
 	PRIDE_TIME = 7
 }
 
+# When applying the speed boost, the controller's offset or droop changes. This
+# adjustment is applied to the offset variable (which in turn is applied to the target
+# position) so that the player's position remains the same
+const SPEED_BOOST_OFFSET_ADJUSTMENT = 3.717
+
 ## Exported parameters
 # Jump speed
 # See https://www.youtube.com/watch?v=hG9SzQxaCm8 for how to define jump speed and gravity,
@@ -87,6 +92,8 @@ export(float) var offset: float = 7
 
 # Player velocity
 var velocity := Vector2(0, 0)
+
+var speed_boost_velocity_multiplier := 1.0
 
 # Current movement state
 var current_state = STATE.IDLE setget set_current_state
@@ -265,12 +272,16 @@ func _get_controller_output(error: float, _delta: float) -> float:
 func _control_x_position(delta: float) -> void:
 	var error: float = target_x - position.x
 	
+	var velocity_x := 0.0
+	
 	if in_water:
-		velocity.x = Utils.DEFAULT_PLAYER_VELOCITY_PIXELS_PER_SECOND - 32
+		velocity_x = Utils.DEFAULT_PLAYER_VELOCITY_PIXELS_PER_SECOND - 32
 	else:
-		var max_velocity = max_x_velocity * velocity_multiplier
+		var max_velocity = max_x_velocity * speed_boost_velocity_multiplier
 		
-		velocity.x = clamp(_get_controller_output(error, delta), -max_velocity, max_velocity)
+		velocity_x = clamp(_get_controller_output(error, delta), -max_velocity , max_velocity)
+	
+	velocity.x = velocity_x * velocity_multiplier
 
 
 # Move and slide player.
@@ -499,6 +510,26 @@ func _enable_obstacle_collisions() -> void:
 	hitbox_area_2d.enable_hitbox()
 
 
+func _control_x_position_on_speed_boost_start() -> void:
+	var target_x_without_offset = target_x - offset
+	offset += SPEED_BOOST_OFFSET_ADJUSTMENT
+	self.target_x = target_x_without_offset
+	
+	# Control's the position so that in the next frame the player moves
+	# using the new velocity
+	_control_x_position(get_physics_process_delta_time())
+
+
+func _control_x_position_on_speed_boost_end() -> void:
+	var target_x_without_offset = target_x - offset 
+	offset -= SPEED_BOOST_OFFSET_ADJUSTMENT
+	
+	# +1 because player seems to fall 1 pixel behind when the speed boost ends
+	self.target_x = target_x_without_offset + 1
+	
+	_control_x_position(get_physics_process_delta_time())
+
+
 ## State management
 
 # Chooses the next state depending on player input and the state of the kinematic body.
@@ -684,11 +715,20 @@ func _on_ItemPickUpArea_picked_up_all_pride_time_letters() -> void:
 func _on_ItemPickUpArea_speed_boost_power_up_picked_up(speed_multiplier) -> void:
 	emit_signal("speed_boost_power_up_picked_up", speed_multiplier)
 	
+	speed_boost_velocity_multiplier = speed_multiplier
+	
+	_control_x_position_on_speed_boost_start()
+	
 	animation_player.on_speed_boost_start()
+	
 
 
 func _on_ItemPickUpArea_speed_boost_power_up_detached() -> void:
 	emit_signal("speed_boost_power_up_ended")
+	
+	speed_boost_velocity_multiplier = 1.0
+	
+	_control_x_position_on_speed_boost_end()
 	
 	animation_player.on_speed_boost_end()
 
