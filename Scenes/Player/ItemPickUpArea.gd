@@ -67,7 +67,7 @@ func pick_up_letter(letter: String, index: int) -> void:
 		
 		emit_signal("picked_up_all_pride_time_letters")
 		
-		remove_speed_boost_power_up()
+		stop_all_power_ups()
 
 
 func reset_pride_time_letters() -> void:
