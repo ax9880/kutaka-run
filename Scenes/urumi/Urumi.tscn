@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=2]
 
 [ext_resource path="res://scenes/urumi/urumi.png" type="Texture" id=1]
-[ext_resource path="res://scenes/platforms/Boat.tscn" type="PackedScene" id=2]
+[ext_resource path="res://scenes/boats/Boat.tscn" type="PackedScene" id=2]
 [ext_resource path="res://scenes/urumi/Urumi.gd" type="Script" id=3]
 [ext_resource path="res://sounds/ui/paddle1.wav" type="AudioStream" id=4]
 
