@@ -324,10 +324,13 @@ func _jump() -> void:
 
 func _sway_boat() -> void:
 	if is_just_on_floor():
-		var collider: Object = get_last_slide_collision().collider
+		var last_collision: KinematicCollision2D  = get_last_slide_collision()
 		
-		if collider != null and collider.is_in_group("boats"):
-			collider.sway()
+		if last_collision != null:
+			var collider: Object = last_collision.collider
+			
+			if collider != null and collider.is_in_group("boats"):
+				collider.sway()
 
 
 func is_just_on_floor() -> bool:
