@@ -1,27 +1,21 @@
-extends Control
+extends MenuScreen
 
-const LANGUAGE_EN_INDEX: int = 0
-const LANGUAGE_ES_INDEX: int = 1
+export(String, FILE, "*.tscn") var settings_scene: String
+export(String, FILE, "*.tscn") var credits_scene: String
+export(String, FILE, "*.tscn") var scores_scene: String
 
 export(String, FILE, "*.tscn") var next_scene: String
 
+
 func _ready():
 	Global.load_configs_into_globals()
-	
-	_update_labels()
-	
-	var locale = TranslationServer.get_locale()
-	
-	if locale == "en":
-		$LanguageOptionButton.select(LANGUAGE_EN_INDEX)
-	elif locale == "es":
-		$LanguageOptionButton.select(LANGUAGE_ES_INDEX)
 	
 	$StartButton.grab_focus()
 
 
 func _update_labels() -> void:
-	$HiScore.text = "%s: %d" % [tr("HIGH_SCORE"), Global.high_score]
+	#$HiScore.text = "%s: %d" % [tr("HIGH_SCORE"), Global.high_score]
+	pass
 
 
 func _on_StartButton_pressed():
@@ -47,11 +41,13 @@ func _on_QuitButton_pressed():
 	get_tree().quit()
 
 
-func _on_LanguageOptionButton_item_selected(index: int) -> void:
-	match(index):
-		LANGUAGE_EN_INDEX:
-			TranslationServer.set_locale("en")
-		LANGUAGE_ES_INDEX:
-			TranslationServer.set_locale("es")
-	
-	_update_labels()
+func _on_SettingsButton_pressed():
+	navigate(settings_scene)
+
+func _on_ScoresButton_pressed():
+	navigate(scores_scene)
+
+
+func _on_CreditsButton_pressed():
+	navigate(credits_scene)
+

@@ -1,0 +1,107 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://scenes/generated_resources/Theme.tres" type="Theme" id=1]
+
+[node name="Scores" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+rect_pivot_offset = Vector2( -144, 0 )
+theme = ExtResource( 1 )
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0.407843, 0.176471, 0.172549, 1 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="HighScores" type="Label" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -32.0
+margin_top = -66.0
+margin_right = 32.0
+margin_bottom = -50.0
+rect_pivot_offset = Vector2( -216, -16 )
+text = "HIGH_SCORES"
+align = 2
+
+[node name="LowScores" type="Label" parent="."]
+margin_left = 224.0
+margin_top = 24.0
+margin_right = 303.0
+margin_bottom = 40.0
+text = "LOW_SCORES"
+align = 2
+
+[node name="StoryMode" type="Label" parent="."]
+margin_left = 16.0
+margin_top = 48.0
+margin_right = 112.0
+margin_bottom = 64.0
+text = "STORY_MODE"
+
+[node name="StoryModeHiScore" type="Label" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -24.0
+margin_top = -42.0
+margin_right = 32.0
+margin_bottom = -26.0
+text = "999.999"
+align = 2
+
+[node name="SanzuRiverDate" type="Label" parent="."]
+margin_left = 16.0
+margin_top = 72.0
+margin_right = 112.0
+margin_bottom = 88.0
+text = "SANZU_RIVER_DATE"
+
+[node name="SanzuRiverDateScore" type="Label" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -24.0
+margin_top = -18.0
+margin_right = 32.0
+margin_bottom = -2.0
+text = "999.999"
+align = 2
+
+[node name="StoryModeLowScore" type="Label" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = 88.0
+margin_top = -42.0
+margin_right = 144.0
+margin_bottom = -26.0
+text = "9.999"
+align = 2
+
+[node name="SanzuRiverDateLowScore" type="Label" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = 88.0
+margin_top = -18.0
+margin_right = 144.0
+margin_bottom = -2.0
+text = "9.999"
+align = 2
+
+[node name="ReturnButton" type="Button" parent="."]
+margin_left = 16.0
+margin_top = 144.0
+margin_right = 96.0
+margin_bottom = 168.0
+text = "RETURN"

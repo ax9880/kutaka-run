@@ -1,0 +1,70 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://scenes/generated_resources/Theme.tres" type="Theme" id=1]
+[ext_resource path="res://scenes/main_menu/VolumeSlider.tscn" type="PackedScene" id=2]
+[ext_resource path="res://scenes/main_menu/Settings.gd" type="Script" id=3]
+
+[node name="Settings" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+rect_pivot_offset = Vector2( -136, -16 )
+theme = ExtResource( 1 )
+script = ExtResource( 3 )
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0.407843, 0.176471, 0.172549, 1 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="MusicVolumeSlider" parent="." instance=ExtResource( 2 )]
+
+[node name="SoundEffectsVolumeSlider2" parent="." instance=ExtResource( 2 )]
+margin_top = 48.0
+margin_bottom = 72.0
+bus_name = "PlayerSoundEffects"
+
+[node name="MusicLabel" type="Label" parent="."]
+margin_left = 16.0
+margin_top = 16.0
+margin_right = 96.0
+margin_bottom = 40.0
+text = "MUSIC"
+valign = 1
+
+[node name="SoundEffectsLabel" type="Label" parent="."]
+margin_left = 16.0
+margin_top = 48.0
+margin_right = 96.0
+margin_bottom = 72.0
+text = "SOUND_EFFECTS"
+valign = 1
+
+[node name="LanguageOptionButton" type="OptionButton" parent="."]
+margin_left = 16.0
+margin_top = 112.0
+margin_right = 96.0
+margin_bottom = 136.0
+text = "English"
+align = 1
+items = [ "English", null, false, 0, null, "Español", null, false, 1, null ]
+selected = 0
+
+[node name="TouchControlsCheckButton" type="CheckButton" parent="."]
+margin_left = 16.0
+margin_top = 80.0
+margin_right = 152.0
+margin_bottom = 104.0
+text = "TOUCH_CONTROLS"
+
+[node name="ReturnButton" type="Button" parent="."]
+margin_left = 16.0
+margin_top = 144.0
+margin_right = 96.0
+margin_bottom = 168.0
+text = "RETURN"
+
+[connection signal="item_selected" from="LanguageOptionButton" to="." method="_on_LanguageOptionButton_item_selected"]
+[connection signal="pressed" from="ReturnButton" to="." method="_on_ReturnButton_pressed"]

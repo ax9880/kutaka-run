@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=15 format=2]
+[gd_resource type="Theme" load_steps=24 format=2]
 
 [ext_resource path="res://fonts/TallFont.ttf" type="DynamicFontData" id=1]
 [ext_resource path="res://scenes/generated_resources/ui_elements.png" type="Texture" id=2]
@@ -66,6 +66,38 @@ corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 anti_aliasing = false
 
+[sub_resource type="AtlasTexture" id=18]
+atlas = ExtResource( 2 )
+region = Rect2( 0, 16, 32, 16 )
+
+[sub_resource type="AtlasTexture" id=19]
+atlas = ExtResource( 2 )
+region = Rect2( 0, 32, 32, 16 )
+
+[sub_resource type="AtlasTexture" id=13]
+atlas = ExtResource( 2 )
+region = Rect2( 8, 56, 8, 8 )
+
+[sub_resource type="AtlasTexture" id=14]
+atlas = ExtResource( 2 )
+region = Rect2( 16, 56, 8, 8 )
+
+[sub_resource type="AtlasTexture" id=15]
+atlas = ExtResource( 2 )
+region = Rect2( 0, 56, 8, 8 )
+
+[sub_resource type="StyleBoxTexture" id=20]
+
+[sub_resource type="StyleBoxTexture" id=21]
+
+[sub_resource type="AtlasTexture" id=16]
+atlas = ExtResource( 2 )
+region = Rect2( 0, 48, 128, 8 )
+
+[sub_resource type="StyleBoxTexture" id=17]
+texture = SubResource( 16 )
+region_rect = Rect2( 0, 0, 128, 8 )
+
 [sub_resource type="AtlasTexture" id=6]
 atlas = ExtResource( 2 )
 region = Rect2( 0, 0, 8, 8 )
@@ -128,16 +160,21 @@ CheckButton/colors/font_color_pressed = Color( 1, 1, 1, 1 )
 CheckButton/constants/check_vadjust = 0
 CheckButton/constants/hseparation = 4
 CheckButton/fonts/font = SubResource( 12 )
-CheckButton/icons/off = null
-CheckButton/icons/off_disabled = null
-CheckButton/icons/on = null
-CheckButton/icons/on_disabled = null
+CheckButton/icons/off = SubResource( 18 )
+CheckButton/icons/on = SubResource( 19 )
 CheckButton/styles/disabled = null
 CheckButton/styles/focus = null
 CheckButton/styles/hover = null
 CheckButton/styles/hover_pressed = null
 CheckButton/styles/normal = null
 CheckButton/styles/pressed = null
+HSlider/icons/grabber = SubResource( 13 )
+HSlider/icons/grabber_disabled = SubResource( 14 )
+HSlider/icons/grabber_highlight = SubResource( 15 )
+HSlider/icons/tick = null
+HSlider/styles/grabber_area = SubResource( 20 )
+HSlider/styles/grabber_area_highlight = SubResource( 21 )
+HSlider/styles/slider = SubResource( 17 )
 Label/colors/font_color = Color( 1, 1, 1, 1 )
 Label/colors/font_color_shadow = Color( 0, 0, 0, 0 )
 Label/colors/font_outline_modulate = Color( 1, 1, 1, 1 )
