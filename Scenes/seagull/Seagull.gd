@@ -45,7 +45,7 @@ func _fly_away() -> void:
 					flight_time_seconds,
 					Tween.TRANS_SINE, Tween.EASE_IN_OUT)
 	
-	tween.start()
+	_error = tween.start()
 
 
 func _pick_random_idle_animation() -> void:
