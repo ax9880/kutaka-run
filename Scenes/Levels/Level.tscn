@@ -153,9 +153,6 @@ position = Vector2( 75, 96 )
 fall_damage = 20.0
 offset = 12.0
 
-[node name="SlideDustAnimatedSprite" parent="Player" index="4"]
-frame = 3
-
 [node name="Camera2D" type="Camera2D" parent="."]
 anchor_mode = 0
 current = true
