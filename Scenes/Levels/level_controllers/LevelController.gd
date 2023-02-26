@@ -57,7 +57,7 @@ func _ready() -> void:
 	
 	for i in range(segments_to_load):
 		current_index = i % segments.size() # Wrap around if it goes beyond the array
-		_load_next_segment(segments[current_index], current_index)
+		_load_next_segment(current_index)
 	
 	front_segment_width = (loaded_segments.front() as LevelSegment).get_scene_width()
 	
@@ -91,7 +91,7 @@ func _load_next_level_segment() -> void:
 		
 		# Load the next scene
 		current_index = (current_index + 1) % segments.size()
-		_load_next_segment(segments[current_index], current_index)
+		_load_next_segment(current_index)
 		
 		front_segment_width = (loaded_segments.front() as LevelSegment).get_scene_width()
 
@@ -110,7 +110,7 @@ func raise_dust(dust_type, current_global_position: Vector2) -> void:
 
 ## Private methods
 
-func _load_next_segment(scene_name: String, index: int) -> void:
+func _load_next_segment(index: int) -> void:
 	# Load and instance the scene
 	var scene = loaded_scenes[index]
 	
