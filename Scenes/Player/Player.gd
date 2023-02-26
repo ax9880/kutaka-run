@@ -241,6 +241,8 @@ func _physics_process(delta: float) -> void:
 			
 			# Move the player but don't allow any input. Let them fall to the
 			# ground like normal
+			_control_x_position(delta)
+			
 			_move_player()
 			
 			_apply_gravity(delta)
