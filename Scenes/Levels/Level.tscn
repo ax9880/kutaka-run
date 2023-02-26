@@ -146,7 +146,7 @@ pride_time_level = ExtResource( 2 )
 title_screen = "res://scenes/story/TitleScreen.tscn"
 
 [node name="LevelController" parent="." instance=ExtResource( 1 )]
-segments = [ "res://scenes/levels/level_segments/Floor3.tscn" ]
+segments = [ "res://scenes/levels/level_segments/Floor2.tscn" ]
 
 [node name="Player" parent="." instance=ExtResource( 4 )]
 position = Vector2( 75, 96 )
@@ -154,7 +154,7 @@ fall_damage = 20.0
 offset = 12.0
 
 [node name="SlideDustAnimatedSprite" parent="Player" index="4"]
-frame = 1
+frame = 3
 
 [node name="Camera2D" type="Camera2D" parent="."]
 anchor_mode = 0
@@ -486,8 +486,11 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="JumpButton" type="Button" parent="CanvasLayer/UI"]
-visible = false
+[node name="TouchControls" type="Control" parent="CanvasLayer/UI"]
+margin_right = 40.0
+margin_bottom = 40.0
+
+[node name="JumpButton" type="Button" parent="CanvasLayer/UI/TouchControls"]
 modulate = Color( 1, 1, 1, 0.501961 )
 margin_left = 8.0
 margin_top = 136.0
@@ -495,8 +498,7 @@ margin_right = 72.0
 margin_bottom = 174.0
 text = "JUMP"
 
-[node name="SlideButton" type="Button" parent="CanvasLayer/UI"]
-visible = false
+[node name="SlideButton" type="Button" parent="CanvasLayer/UI/TouchControls"]
 modulate = Color( 1, 1, 1, 0.501961 )
 margin_left = 248.0
 margin_top = 136.0
@@ -534,9 +536,10 @@ anims/default = SubResource( 6 )
 [connection signal="pressed" from="CanvasLayer/UI/DeadMenu/DeadPanel/TryAgain" to="." method="_on_TryAgain_pressed"]
 [connection signal="pressed" from="CanvasLayer/UI/FinishMenu/FinishPanel/BackToMainMenu" to="." method="_on_BackToMainMenu_pressed"]
 [connection signal="pressed" from="CanvasLayer/UI/FinishMenu/FinishPanel/ContinueButton" to="." method="_on_ContinueButton_pressed"]
-[connection signal="button_down" from="CanvasLayer/UI/JumpButton" to="." method="_on_JumpButton_button_down"]
-[connection signal="button_up" from="CanvasLayer/UI/JumpButton" to="." method="_on_JumpButton_button_up"]
-[connection signal="button_down" from="CanvasLayer/UI/SlideButton" to="." method="_on_SlideButton_button_down"]
-[connection signal="button_up" from="CanvasLayer/UI/SlideButton" to="." method="_on_SlideButton_button_up"]
+[connection signal="button_down" from="CanvasLayer/UI/TouchControls/JumpButton" to="." method="_on_JumpButton_button_down"]
+[connection signal="button_up" from="CanvasLayer/UI/TouchControls/JumpButton" to="." method="_on_JumpButton_button_up"]
+[connection signal="button_down" from="CanvasLayer/UI/TouchControls/SlideButton" to="." method="_on_SlideButton_button_down"]
+[connection signal="button_up" from="CanvasLayer/UI/TouchControls/SlideButton" to="." method="_on_SlideButton_button_up"]
 
+[editable path="LevelController"]
 [editable path="Player"]

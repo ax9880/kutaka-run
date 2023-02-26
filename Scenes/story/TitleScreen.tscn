@@ -86,8 +86,9 @@ position = Vector2( 0, -16 )
 texture = ExtResource( 4 )
 centered = false
 
+[connection signal="tree_entered" from="." to="." method="_on_TitleScreen_tree_entered"]
 [connection signal="pressed" from="StartButton" to="." method="_on_StartButton_pressed"]
-[connection signal="pressed" from="ExtraStageStartButton" to="." method="_on_StartButton_pressed"]
+[connection signal="pressed" from="ExtraStageStartButton" to="." method="_on_ExtraStageStartButton_pressed"]
 [connection signal="pressed" from="SettingsButton" to="." method="_on_SettingsButton_pressed"]
 [connection signal="pressed" from="ScoresButton" to="." method="_on_ScoresButton_pressed"]
 [connection signal="pressed" from="CreditsButton" to="." method="_on_CreditsButton_pressed"]

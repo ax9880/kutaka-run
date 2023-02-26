@@ -39,6 +39,11 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://scenes/levels/level_controllers/LevelController.gd"
 }, {
+"base": "Reference",
+"class": "LevelData",
+"language": "GDScript",
+"path": "res://scenes/main_menu/LevelData.gd"
+}, {
 "base": "Node2D",
 "class": "LevelSegment",
 "language": "GDScript",
@@ -81,6 +86,7 @@ _global_script_class_icons={
 "Dust": "",
 "ItemPickUpArea": "",
 "LevelController": "",
+"LevelData": "",
 "LevelSegment": "",
 "MenuScreen": "",
 "MovingObstacle": "",
@@ -106,7 +112,7 @@ output_latency.web=100
 [autoload]
 
 Utils="*res://scenes/Utils.gd"
-Global="*res://scenes/Global.gd"
+Configs="*res://scenes/Configs.gd"
 Loader="*res://scenes/Loader.gd"
 
 [debug]

@@ -1,0 +1,104 @@
+extends Node
+
+
+## Public constants
+const STORY_MODE_SECTION: String = "story_mode"
+const SANZU_RIVER_DATE_SECTION: String = "sanzu_river_date"
+
+# Private constants
+const _CONFIGS_FILE_PATH: String = "./configs.cfg"
+
+const _DEFAULT_SECTION: String = ""
+
+const _AUDIO_BUS_VOLUMES_KEY: String = "audio_bus_volumes"
+const _TOUCH_CONTROLS_KEY: String = "has_touch_controls"
+
+## var
+
+var config_file := ConfigFile.new()
+
+var audio_bus_volumes := {}
+
+var has_touch_controls := false
+
+var levels := {}
+
+var current_level_data: LevelData = null
+
+
+func load_configs_into_globals() -> void:
+	var error = config_file.load(get_configs_file_path())
+	
+	if error != OK:
+		return
+	
+	audio_bus_volumes = config_file.get_value(_DEFAULT_SECTION, _AUDIO_BUS_VOLUMES_KEY, {})
+	has_touch_controls = config_file.get_value(_DEFAULT_SECTION, _TOUCH_CONTROLS_KEY, false)
+	
+	levels = config_file.get_value(_DEFAULT_SECTION, "levels", {})
+
+
+func load_level_data(level_group: String) -> void:
+	current_level_data = levels.get(level_group)
+	
+	if current_level_data == null:
+		current_level_data = LevelData.new()
+	
+	current_level_data.level_group = level_group
+	
+	update_level_data(current_level_data)
+
+
+func update_current_level(level_path: String) -> void:
+	current_level_data.current_level = level_path
+	
+	update_level_data(current_level_data)
+
+
+func update_score(score: int) -> void:
+	current_level_data.current_score += score
+	
+	update_level_data(current_level_data)
+
+
+func update_high_score(achieved_score: int ) -> void:
+	if achieved_score > current_level_data.high_score:
+		current_level_data.high_score = achieved_score
+		
+		update_level_data(current_level_data)
+
+
+func reset_current_player_score() -> void:
+	current_level_data.current_score = 0
+	
+	update_level_data(current_level_data)
+
+
+func update_level_data(level_data: LevelData) -> void:
+	levels[level_data.level_group] = level_data
+	
+	config_file.set_value(_DEFAULT_SECTION, "levels", levels)
+
+
+func save_configs() -> void:
+	if config_file.save(get_configs_file_path()) != OK:
+		push_warning("Could not save configs file")
+
+
+func set_volume(audio_bus_name: String, volume: float) -> void:
+	audio_bus_volumes[audio_bus_name] = volume
+	
+	config_file.set_value(_DEFAULT_SECTION, _AUDIO_BUS_VOLUMES_KEY, audio_bus_volumes)
+
+
+func set_touch_controls(is_enabled: bool) -> void:
+	has_touch_controls = is_enabled
+	
+	config_file.set_value(_DEFAULT_SECTION, _TOUCH_CONTROLS_KEY, has_touch_controls)
+
+
+func get_configs_file_path() -> String:
+	if OS.get_name() == "HTML5":
+		return "user://configs.cfg"
+	else:
+		return _CONFIGS_FILE_PATH

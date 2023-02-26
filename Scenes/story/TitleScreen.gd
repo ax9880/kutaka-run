@@ -7,21 +7,35 @@ export(String, FILE, "*.tscn") var scores_scene: String
 export(String, FILE, "*.tscn") var next_scene: String
 
 
+var last_active_button: Button = null
+
+
 func _ready():
-	Global.load_configs_into_globals()
+	Configs.load_configs_into_globals()
 	
-	$StartButton.grab_focus()
+	set_focus()
+	
+	set_volumes()
 
 
-func _update_labels() -> void:
-	#$HiScore.text = "%s: %d" % [tr("HIGH_SCORE"), Global.high_score]
-	pass
+func set_focus() -> void:
+	if last_active_button != null:
+		last_active_button.grab_focus()
+	else:
+		$StartButton.grab_focus()
+
+
+func set_volumes() -> void:
+	for bus_name in Configs.audio_bus_volumes:
+		AudioServer.set_bus_volume_db(AudioServer.get_bus_index(bus_name), linear2db(Configs.audio_bus_volumes[bus_name]))
 
 
 func _on_StartButton_pressed():
+	Configs.load_level_data("story_mode")
+	
 	var error = null
 	
-	var current_level: String = Global.current_level
+	var current_level: String = Configs.current_level_data.current_level
 	
 	if current_level == null or current_level.empty() or current_level == filename:
 		# Load default next scene, which should be the story scene
@@ -32,22 +46,39 @@ func _on_StartButton_pressed():
 	if error != OK:
 		print("Failed to load level")
 		
-		Global.update_current_level(next_scene)
+		Configs.update_current_level(next_scene)
 		
 		error = Loader.change_scene(filename)
+
+
+func _on_ExtraStageStartButton_pressed():
+	Configs.load_level_data("sanzu_river_date")
+	
+	# TODO
+	# ...
+
+
+func _on_ScoresButton_pressed():
+	last_active_button = $ScoresButton
+	
+	navigate(scores_scene)
+
+
+func _on_SettingsButton_pressed():
+	last_active_button = $SettingsButton
+	
+	navigate(settings_scene)
+
+
+func _on_CreditsButton_pressed():
+	last_active_button = $CreditsButton
+	
+	navigate(credits_scene)
 
 
 func _on_QuitButton_pressed():
 	get_tree().quit()
 
 
-func _on_SettingsButton_pressed():
-	navigate(settings_scene)
-
-func _on_ScoresButton_pressed():
-	navigate(scores_scene)
-
-
-func _on_CreditsButton_pressed():
-	navigate(credits_scene)
-
+func _on_TitleScreen_tree_entered():
+	call_deferred("set_focus")

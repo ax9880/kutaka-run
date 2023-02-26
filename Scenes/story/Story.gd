@@ -88,11 +88,12 @@ func skip_dialogue() -> void:
 		printerr("Failed to load scene!")
 		# TODO: reset current level in configs file
 	else:
-		Global.update_current_level(next_scene)
-		Global.update_high_score(Global.current_player_score)
-		Global.reset_current_player_score()
+		Configs.update_current_level(next_scene)
+		Configs.update_high_score(Configs.current_level_data.current_score)
 		
-		Global.save_configs()
+		Configs.reset_current_player_score()
+		
+		Configs.save_configs()
 
 
 func _update_count_label() -> void:

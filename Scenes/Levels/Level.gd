@@ -53,6 +53,8 @@ func _ready() -> void:
 	
 	$LevelMusic.volume_db = 0
 	$LevelMusic.play()
+	
+	_show_touch_controls()
 
 
 func _process(_delta: float) -> void:
@@ -88,6 +90,10 @@ func show_menu_on_death() -> void:
 	$CanvasLayer/UI/DeadMenu/DeadPanel/TryAgain.grab_focus()
 	
 	$CanvasLayer/UI/DeadMenu.show()
+
+
+func _show_touch_controls() -> void:
+	$CanvasLayer/UI/TouchControls.visible = Configs.has_touch_controls
 
 
 func _on_Player_item_picked_up(item_score: int) -> void:
@@ -272,10 +278,10 @@ func _on_ContinueButton_pressed() -> void:
 		
 		var _error = Loader.change_scene("res://scenes/story/TitleScreen.tscn")
 	else:
-		Global.update_score(score)
-		Global.update_current_level(next_scene)
+		Configs.update_score(score)
+		Configs.update_current_level(next_scene)
 		
-		Global.save_configs()
+		Configs.save_configs()
 
 
 func _on_Player_speed_boost_power_up_picked_up(speed_multiplier: float) -> void:
