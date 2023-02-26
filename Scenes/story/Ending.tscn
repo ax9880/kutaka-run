@@ -4,7 +4,7 @@
 [ext_resource path="res://scenes/levels/level_controllers/bg_layer_clouds.png" type="Texture" id=2]
 
 [node name="Ending" instance=ExtResource( 1 )]
-next_scene = "res://scenes/story/TitleScreen.tscn"
+next_scene = "res://scenes/main_menu/MainMenu.tscn"
 story_key = "STORY_ENDING"
 
 [node name="Background" parent="." index="1"]

@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=2]
 
-[ext_resource path="res://scenes/story/TitleScreen.tscn" type="PackedScene" id=1]
+[ext_resource path="res://scenes/main_menu/TitleScreen.tscn" type="PackedScene" id=1]
 [ext_resource path="res://sounds/music/Kutaka_Main_Screen.mp3" type="AudioStream" id=2]
 [ext_resource path="res://scenes/main_menu/MainMenu.gd" type="Script" id=3]
 
@@ -23,5 +23,3 @@ autoplay = true
 bus = "Music"
 
 [node name="TitleScreen" parent="." instance=ExtResource( 1 )]
-
-[connection signal="navigate" from="TitleScreen" to="." method="_on_TitleScreen_navigate"]

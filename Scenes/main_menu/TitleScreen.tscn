@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=2]
 
 [ext_resource path="res://scenes/generated_resources/Theme.tres" type="Theme" id=1]
-[ext_resource path="res://scenes/story/TitleScreen.gd" type="Script" id=2]
+[ext_resource path="res://scenes/main_menu/TitleScreen.gd" type="Script" id=2]
 [ext_resource path="res://scenes/main_menu/logo.png" type="Texture" id=4]
 
 [node name="TitleScreen" type="Control"]
