@@ -10,6 +10,8 @@ export(float) var camera_offset: float = 75
 
 export(float) var time_to_resume_movement_after_pride_time_seconds: float = 0.25
 
+export(bool) var can_show_fps: bool = false
+
 ## Private members
 
 var score = 0
@@ -35,6 +37,8 @@ onready var hp_bar := $CanvasLayer/UI/HpBar
 onready var camera := $Camera2D
 onready var screen_shake := $Camera2D/ScreenShake
 
+onready var touch_controls: Control = $CanvasLayer/UI/TouchControls
+
 onready var target_position_2d := $TargetPosition2D
 
 # Timestamps of frames rendered in the last second
@@ -58,9 +62,8 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	# TODO: Only update the score when the text changes
-	#score_label.text = str(score)
-	_show_fps(_delta)
+	if can_show_fps:
+		_show_fps(_delta)
 	
 	hp_bar.value = player.current_hp
 	
@@ -90,59 +93,12 @@ func show_menu_on_death() -> void:
 	$CanvasLayer/UI/DeadMenu/DeadPanel/TryAgain.grab_focus()
 	
 	$CanvasLayer/UI/DeadMenu.show()
+	
+	touch_controls.hide()
 
 
 func _show_touch_controls() -> void:
-	$CanvasLayer/UI/TouchControls.visible = Configs.has_touch_controls
-
-
-func _on_Player_item_picked_up(item_score: int) -> void:
-	score += item_score
-
-
-func _on_LowerBound_body_entered(body: Node) -> void:
-	_on_body_touched_bounds(body)
-
-
-func _on_LeftBound_body_entered(body: Node) -> void:
-	_on_body_touched_bounds(body)
-
-
-func _on_RightBound_body_entered(body: Node) -> void:
-	if body.is_in_group("player"):
-		if not is_pride_time_active:
-			$AnimationPlayer.play("fade out music")
-			
-			player.propagate_call("set_physics_process", [false])
-			
-			$CanvasLayer/UI/FinishMenu/FinishPanel/ScoreLabel.text = "%s: %d" % [tr("SCORE"), score]
-			
-			$CanvasLayer/UI/FinishMenu/FinishPanel/ContinueButton.grab_focus()
-			
-			$CanvasLayer/UI/FinishMenu.show()
-
-
-func _on_body_touched_bounds(body: Node) -> void:
-	if is_pride_time_active:
-		call_deferred("end_pride_time")
-	else:
-		if body.is_in_group("player"):
-			body.on_exit_level_bounds()
-			
-			# If player is dead then the level will stop when they emit the signal,
-			# and _on_Player_lost_all_energy() is called
-			if not body.is_dead():
-				target_position_2d.lower_speed()
-
-
-func _on_Player_lost_all_energy():
-	game_over()
-
-
-func _on_Player_hit(is_player_dead: bool) -> void:
-	target_position_2d.lower_speed(is_player_dead)
-	
-	screen_shake.start()
+	touch_controls.visible = Configs.has_touch_controls
 
 
 func _on_Player_picked_up_all_pride_time_letters():
@@ -249,6 +205,76 @@ func _reload_scene() -> void:
 		print("Failed to reload scene")
 
 
+# https://github.com/Calinou/godot-sponza/blob/master/scripts/fps_counter.gd
+func _show_fps(_delta: float) -> void:
+	var now := OS.get_ticks_msec()
+
+	# Remove frames older than 1 second in the `times` array
+	while times.size() > 0 and times[0] <= now - 1000:
+		times.pop_front()
+
+	times.append(now)
+	fps = times.size()
+
+	# Display FPS in the label
+	score_label.text = str(fps) + " FPS"
+
+## Signals
+
+func _on_Player_item_picked_up(item_score: int) -> void:
+	score += item_score
+	
+	score_label.text = str(score)
+
+
+func _on_LowerBound_body_entered(body: Node) -> void:
+	_on_body_touched_bounds(body)
+
+
+func _on_LeftBound_body_entered(body: Node) -> void:
+	_on_body_touched_bounds(body)
+
+
+func _on_RightBound_body_entered(body: Node) -> void:
+	if body.is_in_group("player"):
+		if not is_pride_time_active:
+			# Show the finish menu
+			$AnimationPlayer.play("fade out music")
+			
+			player.propagate_call("set_physics_process", [false])
+			
+			$CanvasLayer/UI/FinishMenu/FinishPanel/ScoreLabel.text = "%s: %d" % [tr("SCORE"), score]
+			
+			$CanvasLayer/UI/FinishMenu/FinishPanel/ContinueButton.grab_focus()
+			
+			$CanvasLayer/UI/FinishMenu.show()
+			
+			touch_controls.hide()
+
+
+func _on_body_touched_bounds(body: Node) -> void:
+	if is_pride_time_active:
+		call_deferred("end_pride_time")
+	else:
+		if body.is_in_group("player"):
+			body.on_exit_level_bounds()
+			
+			# If player is dead then the level will stop when they emit the signal,
+			# and _on_Player_lost_all_energy() is called
+			if not body.is_dead():
+				target_position_2d.lower_speed()
+
+
+func _on_Player_lost_all_energy():
+	game_over()
+
+
+func _on_Player_hit(is_player_dead: bool) -> void:
+	target_position_2d.lower_speed(is_player_dead)
+	
+	screen_shake.start()
+
+
 func _on_ItemPickUpArea_letter_picked_up(index: int) -> void:
 	$CanvasLayer/UI/PrideTimeUi.on_letter_picked_up(index)
 
@@ -276,7 +302,7 @@ func _on_ContinueButton_pressed() -> void:
 	if Loader.change_scene(next_scene) != OK:
 		printerr("Failed to load scene!")
 		
-		var _error = Loader.change_scene("res://scenes/story/TitleScreen.tscn")
+		var _error = Loader.change_scene("res://scenes/main_menu/MainMenu.tscn")
 	else:
 		Configs.update_score(score)
 		Configs.update_current_level(next_scene)
@@ -290,21 +316,6 @@ func _on_Player_speed_boost_power_up_picked_up(speed_multiplier: float) -> void:
 
 func _on_Player_speed_boost_power_up_ended() -> void:
 	target_position_2d.speed_boost_multiplier = 1.0
-	
-
-# https://github.com/Calinou/godot-sponza/blob/master/scripts/fps_counter.gd
-func _show_fps(_delta: float) -> void:
-	var now := OS.get_ticks_msec()
-
-	# Remove frames older than 1 second in the `times` array
-	while times.size() > 0 and times[0] <= now - 1000:
-		times.pop_front()
-
-	times.append(now)
-	fps = times.size()
-
-	# Display FPS in the label
-	score_label.text = str(fps) + " FPS"
 
 
 func _on_SlideButton_button_up() -> void:
@@ -313,7 +324,6 @@ func _on_SlideButton_button_up() -> void:
 
 func _on_SlideButton_button_down() -> void:
 	Input.action_press("ui_down")
-	#_reload_scene()
 
 
 func _on_JumpButton_button_down() -> void:
