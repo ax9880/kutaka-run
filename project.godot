@@ -115,10 +115,6 @@ Utils="*res://scenes/Utils.gd"
 Configs="*res://scenes/Configs.gd"
 Loader="*res://scenes/Loader.gd"
 
-[debug]
-
-gdscript/warnings/unused_class_variable=true
-
 [display]
 
 window/size/width=320
@@ -165,10 +161,6 @@ ui_down={
 [locale]
 
 translations=PoolStringArray( "res://text/text.en.translation", "res://text/text.es.translation" )
-
-[network]
-
-limits/debugger_stdout/max_chars_per_second=8192
 
 [physics]
 
