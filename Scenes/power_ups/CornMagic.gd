@@ -80,15 +80,12 @@ func _apply_chain_transform() -> void:
 		# Nothing to transform
 		return
 	
-	var items_to_transform := [first_item_to_transform]
-	
 	# Transform all items with a similar X position at once
 	for found_area in found_areas:
 		if is_equal_approx(first_item_to_transform.position.x, found_area.position.x):
-			items_to_transform.append(found_area)
-	
-	# TODO: Find and use extents of the largest found item
-	var extents: Vector2 = first_item_to_transform.get_extents()
+			found_area.transform_into(item_to_transform_to)
+		else:
+			break
 	
 	# Move the search area to the next search start position
 	#
@@ -99,11 +96,11 @@ func _apply_chain_transform() -> void:
 	# Use the global position, because if the search finds an item from the next level
 	# segment, the latter's 'position' (relative to its parent) would actually place the search area
 	# behind the player
+	# TODO: Find and use extents of the largest found item
+	var extents: Vector2 = first_item_to_transform.get_extents()
+	
 	search_area.global_position.x = first_item_to_transform.global_position.x + extents.x + AREA_OFFSET
 	search_area.global_position.y = first_item_to_transform.global_position.y
-	
-	for item_to_transform in items_to_transform:
-		item_to_transform.transform_into(item_to_transform_to)
 	
 	if not tween.interpolate_callback(self, time_between_chainings, "_apply_chain_transform"):
 		print("Failed to interpolate callback to chain transformations")
