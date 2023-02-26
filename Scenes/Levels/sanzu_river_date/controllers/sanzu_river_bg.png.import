@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/bg_layer_clouds_front.png-f98bff2be616087d7d6b2499c99d8484.stex"
+path="res://.import/sanzu_river_bg.png-7911a1c2abaa0e8b770e47affd8ff333.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/levels/level_controllers/bg_layer_clouds_front.png"
-dest_files=[ "res://.import/bg_layer_clouds_front.png-f98bff2be616087d7d6b2499c99d8484.stex" ]
+source_file="res://scenes/levels/sanzu_river_date/controllers/sanzu_river_bg.png"
+dest_files=[ "res://.import/sanzu_river_bg.png-7911a1c2abaa0e8b770e47affd8ff333.stex" ]
 
 [params]
 
@@ -28,6 +28,7 @@ process/fix_alpha_border=true
 process/premult_alpha=false
 process/HDR_as_SRGB=false
 process/invert_color=false
+process/normal_map_invert_y=false
 stream=false
 size_limit=0
 detect_3d=true

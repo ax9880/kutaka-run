@@ -2,7 +2,7 @@
 
 [ext_resource path="res://scenes/generated_resources/Theme.tres" type="Theme" id=1]
 [ext_resource path="res://scenes/story/Story.gd" type="Script" id=2]
-[ext_resource path="res://scenes/levels/level_controllers/bg_layer2.png" type="Texture" id=3]
+[ext_resource path="res://scenes/levels/story_mode/controllers/bg_layer2.png" type="Texture" id=3]
 [ext_resource path="res://sounds/music/Kutaka_Cutscene.mp3" type="AudioStream" id=4]
 
 [node name="Story" type="Control"]
@@ -10,7 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 theme = ExtResource( 1 )
 script = ExtResource( 2 )
-next_scene = "res://scenes/levels/TutorialLevel.tscn"
+next_scene = "res://scenes/levels/story_mode/controllers/TutorialLevel.tscn"
 
 [node name="ColorRect" type="ColorRect" parent="."]
 anchor_right = 1.0

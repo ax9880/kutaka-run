@@ -2,10 +2,10 @@
 
 [ext_resource path="res://scenes/levels/Level.tscn" type="PackedScene" id=1]
 
-[node name="MountainPathLevel" instance=ExtResource( 1 )]
-next_scene = "res://scenes/levels/RopewayLevel.tscn"
+[node name="GenbuRavineLevel" instance=ExtResource( 1 )]
+next_scene = "res://scenes/story/Ending.tscn"
 
 [node name="LevelController" parent="." index="0"]
-segments = [ "res://scenes/levels/level_segments/MountainPath.tscn" ]
+segments = [ "res://scenes/levels/story_mode/segments/GenbuRavine.tscn" ]
 
 [editable path="Player"]
