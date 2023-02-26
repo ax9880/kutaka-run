@@ -23,3 +23,5 @@ autoplay = true
 bus = "Music"
 
 [node name="TitleScreen" parent="." instance=ExtResource( 1 )]
+
+[connection signal="navigate" from="TitleScreen" to="." method="_on_TitleScreen_navigate"]
