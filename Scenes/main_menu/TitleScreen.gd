@@ -42,13 +42,6 @@ func _on_StartButton_pressed():
 		error = Loader.change_scene(next_scene)
 	else:
 		error = Loader.change_scene(current_level)
-	
-	if error != OK:
-		print("Failed to load level")
-		
-		Configs.update_current_level(next_scene)
-		
-		error = Loader.change_scene(filename)
 
 
 func _on_ExtraStageStartButton_pressed():
