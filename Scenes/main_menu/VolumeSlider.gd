@@ -15,7 +15,7 @@ signal on_changed(bus_name, volume)
 func _ready():
 	value = db2linear(AudioServer.get_bus_volume_db(bus_index))
 	
-	connect("value_changed", self, "_on_VolumeSlider_value_changed")
+	var _error = connect("value_changed", self, "_on_VolumeSlider_value_changed")
 
 
 func _on_VolumeSlider_value_changed(new_value: float) -> void:
