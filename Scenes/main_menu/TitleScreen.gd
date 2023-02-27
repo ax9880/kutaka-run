@@ -37,7 +37,7 @@ func _on_StartButton_pressed():
 	
 	var current_level: String = Configs.current_level_data.current_level
 	
-	if current_level == null or current_level.empty() or current_level == filename:
+	if current_level == null or current_level.empty() or current_level == "res://scenes/main_menu/MainMenu.tscn":
 		# Load default next scene, which should be the story scene
 		error = Loader.change_scene(next_scene)
 	else:
