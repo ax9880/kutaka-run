@@ -20,7 +20,7 @@ margin_bottom = 72.0
 bus_name = "PlayerSoundEffects"
 
 [node name="MusicLabel" type="Label" parent="."]
-margin_left = 16.0
+margin_left = 19.0
 margin_top = 16.0
 margin_right = 96.0
 margin_bottom = 40.0
@@ -28,7 +28,7 @@ text = "MUSIC"
 valign = 1
 
 [node name="SoundEffectsLabel" type="Label" parent="."]
-margin_left = 16.0
+margin_left = 19.0
 margin_top = 48.0
 margin_right = 96.0
 margin_bottom = 72.0
