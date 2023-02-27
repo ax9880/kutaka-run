@@ -84,7 +84,7 @@ func _apply_chain_transform() -> void:
 	for found_area in found_areas:
 		if is_equal_approx(first_item_to_transform.position.x, found_area.position.x):
 			found_area.transform_into(item_to_transform_to)
-		else:
+		elif found_area.position.x > first_item_to_transform.position.x:
 			break
 	
 	# Move the search area to the next search start position
@@ -109,13 +109,13 @@ func _apply_chain_transform() -> void:
 		print("Failed to start tween to chain transformations")
 
 
-func on_screen_enter():
+func on_screen_enter() -> void:
 	.on_screen_enter()
 	
 	Utils.enable_object($SearchArea/SearchShape)
 
 
-func _on_Timer_timeout():
+func _on_Timer_timeout() -> void:
 	timeout = true
 	
 	Utils.disable_object($SearchArea/SearchShape)
