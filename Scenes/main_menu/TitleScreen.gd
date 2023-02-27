@@ -42,6 +42,9 @@ func _on_StartButton_pressed():
 		error = Loader.change_scene(next_scene)
 	else:
 		error = Loader.change_scene(current_level)
+	
+	if error != OK:
+		error = Loader.change_scene(next_scene)
 
 
 func _on_ExtraStageStartButton_pressed():
@@ -75,3 +78,5 @@ func _on_QuitButton_pressed():
 
 func _on_TitleScreen_tree_entered():
 	call_deferred("set_focus")
+	
+	TranslationServer.set_locale(TranslationServer.get_locale())
