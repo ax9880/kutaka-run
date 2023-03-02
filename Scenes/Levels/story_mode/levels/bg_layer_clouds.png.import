@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/bg_layer_clouds.png-9f0eee65e254cbe7a38a128ee0fcc466.stex"
+path="res://.import/bg_layer_clouds.png-57ef7f828cd98af29a426f625dfedc3b.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/levels/story_mode/controllers/bg_layer_clouds.png"
-dest_files=[ "res://.import/bg_layer_clouds.png-9f0eee65e254cbe7a38a128ee0fcc466.stex" ]
+source_file="res://scenes/levels/story_mode/levels/bg_layer_clouds.png"
+dest_files=[ "res://.import/bg_layer_clouds.png-57ef7f828cd98af29a426f625dfedc3b.stex" ]
 
 [params]
 

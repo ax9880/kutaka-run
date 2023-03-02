@@ -4,5 +4,5 @@
 
 [node name="Configs" type="Node"]
 script = ExtResource( 1 )
-story_mode_levels = [ "res://scenes/story/Story.tscn", "res://scenes/levels/story_mode/controllers/TutorialLevel.tscn", "res://scenes/levels/story_mode/controllers/MountainPathLevel.tscn", "res://scenes/levels/story_mode/controllers/RopewayLevel.tscn", "res://scenes/levels/story_mode/controllers/ShrineGroundsLevel.tscn", "res://scenes/levels/story_mode/controllers/MoriyaTempleLevel.tscn", "res://scenes/levels/story_mode/controllers/GenbuRavineLevel.tscn", "res://scenes/story/Ending.tscn" ]
+story_mode_levels = [ "res://scenes/story/Story.tscn", "res://scenes/levels/story_mode/levels/TutorialLevel.tscn", "res://scenes/levels/story_mode/levels/MountainPathLevel.tscn", "res://scenes/levels/story_mode/levels/RopewayLevel.tscn", "res://scenes/levels/story_mode/levels/ShrineGroundsLevel.tscn", "res://scenes/levels/story_mode/levels/MoriyaTempleLevel.tscn", "res://scenes/levels/story_mode/levels/GenbuRavineLevel.tscn", "res://scenes/story/Ending.tscn" ]
 story_mode_levels_names = [ "STORY_INTRO", "TUTORIAL", "MOUNTAIN_PATH", "ROPEWAY", "SHRINE_GROUNDS", "MORIYA_TEMPLE", "GENBU_RAVINE", "STORY_ENDING" ]

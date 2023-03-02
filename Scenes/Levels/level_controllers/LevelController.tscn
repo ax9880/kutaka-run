@@ -2,8 +2,8 @@
 
 [ext_resource path="res://scenes/levels/level_controllers/LevelController.gd" type="Script" id=1]
 [ext_resource path="res://scenes/dust/DustPool.tscn" type="PackedScene" id=2]
-[ext_resource path="res://scenes/levels/story_mode/controllers/bg_layer1.png" type="Texture" id=3]
-[ext_resource path="res://scenes/levels/story_mode/controllers/bg_layer2.png" type="Texture" id=4]
+[ext_resource path="res://scenes/levels/story_mode/levels/bg_layer1.png" type="Texture" id=3]
+[ext_resource path="res://scenes/levels/story_mode/levels/bg_layer2.png" type="Texture" id=4]
 
 [sub_resource type="Animation" id=1]
 tracks/0/type = "value"
