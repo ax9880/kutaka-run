@@ -93,6 +93,7 @@ They enjoyed their time together and agreed to meet for a second date.
 
 The end.",
 HIGH_SCORE,Hi-score,Mejor puntaje
+LOW_SCORE,Lo-score,Menor puntaje
 CREDITS,"Music: WarxTron
 Story and concept: Hyn, illusorybread
 Art and programming: illusorybread","Música: WarxTron
@@ -102,3 +103,5 @@ LOADING,Loading...,Cargando...
 JUMP,Jump,Saltar
 SLIDE,Slide,Desliz.
 SKIP_STORY,Skip,Saltar
+STORY_MODE,Story Mode,Modo Historia
+SANZU_RIVER_DATE,Sanzu River Date,Cita en el río Sanzu

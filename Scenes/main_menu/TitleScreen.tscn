@@ -23,7 +23,7 @@ margin_left = -144.0
 margin_top = 14.0
 margin_right = -72.0
 margin_bottom = 38.0
-text = "START"
+text = "STORY_MODE"
 
 [node name="ExtraStageStartButton" type="Button" parent="."]
 anchor_left = 0.5
