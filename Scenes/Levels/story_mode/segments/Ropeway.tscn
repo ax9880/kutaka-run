@@ -1912,9 +1912,11 @@ position = Vector2( 5152, 96 )
 
 [node name="BigRockA" parent="CoinMagic" index="4" instance=ExtResource( 14 )]
 position = Vector2( 32, -16 )
+can_transform_into_coins = true
 
 [node name="BigRockA2" parent="CoinMagic" index="5" instance=ExtResource( 14 )]
 position = Vector2( 88, -16 )
+can_transform_into_coins = true
 
 [node name="RockStalactite" parent="." index="626" instance=ExtResource( 22 )]
 position = Vector2( 5416, -32 )

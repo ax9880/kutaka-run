@@ -1074,12 +1074,15 @@ position = Vector2( 1400, 56 )
 
 [node name="Onbashira" parent="CoinMagic" index="4" instance=ExtResource( 5 )]
 position = Vector2( 24, -56 )
+can_transform_into_coins = true
 
 [node name="Onbashira2" parent="CoinMagic" index="5" instance=ExtResource( 5 )]
 position = Vector2( 80, -56 )
+can_transform_into_coins = true
 
 [node name="Onbashira3" parent="CoinMagic" index="6" instance=ExtResource( 5 )]
 position = Vector2( 136, -56 )
+can_transform_into_coins = true
 
 [node name="Strawberry6" parent="." index="345" instance=ExtResource( 8 )]
 position = Vector2( 3136, 96 )
@@ -1623,6 +1626,7 @@ position = Vector2( 2344, 136 )
 
 [node name="Potion" parent="." index="525" instance=ExtResource( 23 )]
 position = Vector2( 4192, 128 )
+hp = 40
 
 [node name="TLetter3" parent="." index="526" instance=ExtResource( 22 )]
 position = Vector2( 3256, 104 )
