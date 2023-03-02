@@ -7,11 +7,11 @@ export var recover_duration_seconds: float = 0.2
 
 var current_position_y: float = 0
 
-var offset = 0
+var offset: float = 0
 
-var is_done = true
+var is_done := true
 
-var is_active = false
+var is_active := false
 
 onready var tween: Tween = $Tween
 onready var creak_sound: AudioStreamPlayer = $CreakSound
