@@ -84,19 +84,17 @@ func _reset_label() -> void:
 
 
 func skip_dialogue() -> void:
-	# TODO: Get/load level group dynamically
-	
 	var next_scene: String = ""
 	
 	# If at the last level, go back to the main menu
 	if is_ending:
 		next_scene = "res://scenes/main_menu/MainMenu.tscn"
 		
-		Configs.reset_current_level(Configs.STORY_MODE_SECTION)
+		Configs.reset_current_level()
 	else:
-		Configs.update_current_level(Configs.STORY_MODE_SECTION)
+		Configs.update_current_level()
 		
-		next_scene = Configs.get_current_level(Configs.STORY_MODE_SECTION)
+		next_scene = Configs.get_current_level()
 	
 	if Loader.change_scene(next_scene) == OK:
 		Configs.update_high_score(Configs.current_level_data.current_score)

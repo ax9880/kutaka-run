@@ -2,8 +2,8 @@ extends Node
 
 
 ## Public constants
-const STORY_MODE_SECTION: String = "story_mode"
-const SANZU_RIVER_DATE_SECTION: String = "sanzu_river_date"
+const STORY_MODE_LEVEL_GROUP: String = "story_mode"
+const SANZU_RIVER_DATE_LEVEL_GROUP: String = "sanzu_river_date"
 
 # Private constants
 const _CONFIGS_FILE_PATH: String = "./configs.cfg"
@@ -19,8 +19,13 @@ export(Array, String, FILE, "*.tscn") var story_mode_levels := []
 export(Array, String) var story_mode_levels_names := []
 
 onready var level_counts := {
-	STORY_MODE_SECTION: story_mode_levels.size()
+	STORY_MODE_LEVEL_GROUP: story_mode_levels.size()
 }
+
+onready var level_lists := {
+	STORY_MODE_LEVEL_GROUP: story_mode_levels
+}
+
 
 ## var
 
@@ -55,22 +60,20 @@ func load_level_data(level_group: String) -> void:
 	
 	current_level_data.level_group = level_group
 	
-	print("Level count: ", level_counts[level_group])
+	update_level_data(current_level_data)
+
+
+func get_current_level() -> String:
+	return level_lists.get(current_level_data.level_group)[current_level_data.current_level]
+
+
+func update_current_level() -> void:
+	current_level_data.current_level = (current_level_data.current_level + 1) % level_counts[current_level_data.level_group]
 	
 	update_level_data(current_level_data)
 
 
-func get_current_level(level_group: String) -> String:
-	return story_mode_levels[current_level_data.current_level]
-
-
-func update_current_level(level_group: String) -> void:
-	current_level_data.current_level = (current_level_data.current_level + 1) % level_counts[level_group]
-	
-	update_level_data(current_level_data)
-
-
-func reset_current_level(level_group: String) -> void:
+func reset_current_level() -> void:
 	current_level_data.current_level = 0
 	
 	update_level_data(current_level_data)

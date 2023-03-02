@@ -31,11 +31,11 @@ func set_volumes() -> void:
 
 
 func _on_StartButton_pressed() -> void:
-	Configs.load_level_data(Configs.STORY_MODE_SECTION)
+	Configs.load_level_data(Configs.STORY_MODE_LEVEL_GROUP)
 	
 	var error = null
 	
-	var current_level: String = Configs.get_current_level(Configs.STORY_MODE_SECTION)
+	var current_level: String = Configs.get_current_level()
 	
 	if current_level == null or current_level.empty():
 		# Load default next scene, which should be the story scene
@@ -43,12 +43,13 @@ func _on_StartButton_pressed() -> void:
 	else:
 		error = Loader.change_scene(current_level)
 	
+	# FIXME: Necessary?
 	if error != OK:
 		error = Loader.change_scene(next_scene)
 
 
 func _on_ExtraStageStartButton_pressed() -> void:
-	Configs.load_level_data("sanzu_river_date")
+	Configs.load_level_data(Configs.SANZU_RIVER_DATE_LEVEL_GROUP)
 	
 	# TODO
 	# ...

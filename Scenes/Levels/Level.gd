@@ -297,10 +297,17 @@ func _on_LevelController_on_player_finished_level() -> void:
 
 
 func _on_ContinueButton_pressed() -> void:
-	Configs.update_current_level(Configs.STORY_MODE_SECTION)
+	Configs.update_current_level()
 	
-	var next_scene: String = Configs.get_current_level(Configs.STORY_MODE_SECTION)
+	var next_scene: String = ""
 	
+	if Configs.current_level_data.current_level == 0:
+		next_scene = title_screen
+	else:
+		next_scene = Configs.get_current_level()
+	
+	# This may behave strangely is the next scene is the title screen
+	# But that would only happen if the last scene is a level
 	if Loader.change_scene(next_scene) == OK:
 		Configs.update_score(score)
 		
