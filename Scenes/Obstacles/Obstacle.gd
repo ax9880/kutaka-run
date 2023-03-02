@@ -4,7 +4,9 @@ class_name Obstacle
 
 export(int) var damage = 40
 
-export(bool) var can_transform_into_coins := true
+# False by default. If you want an obstacle to be able to transform into coins,
+# mark it as such in the parent scene
+export(bool) var can_transform_into_coins := false
 
 onready var coins = $Coins
 onready var obstacle := $Obstacle
@@ -17,6 +19,8 @@ func _ready():
 	
 	if can_transform_into_coins:
 		remove_child(coins)
+	else:
+		coins.queue_free()
 
 
 func transform_into_coins():
