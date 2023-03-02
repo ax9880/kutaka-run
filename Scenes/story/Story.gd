@@ -1,10 +1,10 @@
 extends Control
 
-export(String, FILE, "*.tscn") var next_scene: String
-
 # Key of the entry in the localization .CSV file that has the story text
 # separated by newlines.
 export(String) var story_key := "STORY_TEXT"
+
+export(bool) var is_ending := false
 
 ## Private members
 
@@ -84,16 +84,29 @@ func _reset_label() -> void:
 
 
 func skip_dialogue() -> void:
-	if Loader.change_scene(next_scene) != OK:
-		printerr("Failed to load scene!")
-		# TODO: reset current level in configs file
+	# TODO: Get/load level group dynamically
+	
+	var next_scene: String = ""
+	
+	# If at the last level, go back to the main menu
+	if is_ending:
+		next_scene = "res://scenes/main_menu/MainMenu.tscn"
+		
+		Configs.reset_current_level(Configs.STORY_MODE_SECTION)
 	else:
-		Configs.update_current_level(next_scene)
+		Configs.update_current_level(Configs.STORY_MODE_SECTION)
+		
+		next_scene = Configs.get_current_level(Configs.STORY_MODE_SECTION)
+	
+	if Loader.change_scene(next_scene) == OK:
 		Configs.update_high_score(Configs.current_level_data.current_score)
 		
 		Configs.reset_current_player_score()
 		
 		Configs.save_configs()
+	else:
+		printerr("Failed to load scene!")
+		# TODO: reset current level in configs file
 
 
 func _update_count_label() -> void:

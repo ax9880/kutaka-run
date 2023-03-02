@@ -31,13 +31,13 @@ func set_volumes() -> void:
 
 
 func _on_StartButton_pressed() -> void:
-	Configs.load_level_data("story_mode")
+	Configs.load_level_data(Configs.STORY_MODE_SECTION)
 	
 	var error = null
 	
-	var current_level: String = Configs.current_level_data.current_level
+	var current_level: String = Configs.get_current_level(Configs.STORY_MODE_SECTION)
 	
-	if current_level == null or current_level.empty() or current_level == "res://scenes/main_menu/MainMenu.tscn":
+	if current_level == null or current_level.empty():
 		# Load default next scene, which should be the story scene
 		error = Loader.change_scene(next_scene)
 	else:

@@ -13,6 +13,15 @@ const _DEFAULT_SECTION: String = ""
 const _AUDIO_BUS_VOLUMES_KEY: String = "audio_bus_volumes"
 const _TOUCH_CONTROLS_KEY: String = "has_touch_controls"
 
+## Exports
+
+export(Array, String, FILE, "*.tscn") var story_mode_levels := []
+export(Array, String) var story_mode_levels_names := []
+
+onready var level_counts := {
+	STORY_MODE_SECTION: story_mode_levels.size()
+}
+
 ## var
 
 var config_file := ConfigFile.new()
@@ -46,11 +55,23 @@ func load_level_data(level_group: String) -> void:
 	
 	current_level_data.level_group = level_group
 	
+	print("Level count: ", level_counts[level_group])
+	
 	update_level_data(current_level_data)
 
 
-func update_current_level(level_path: String) -> void:
-	current_level_data.current_level = level_path
+func get_current_level(level_group: String) -> String:
+	return story_mode_levels[current_level_data.current_level]
+
+
+func update_current_level(level_group: String) -> void:
+	current_level_data.current_level = (current_level_data.current_level + 1) % level_counts[level_group]
+	
+	update_level_data(current_level_data)
+
+
+func reset_current_level(level_group: String) -> void:
+	current_level_data.current_level = 0
 	
 	update_level_data(current_level_data)
 

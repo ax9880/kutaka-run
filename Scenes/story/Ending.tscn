@@ -4,8 +4,8 @@
 [ext_resource path="res://scenes/levels/story_mode/controllers/bg_layer_clouds.png" type="Texture" id=2]
 
 [node name="Ending" instance=ExtResource( 1 )]
-next_scene = "res://scenes/main_menu/MainMenu.tscn"
 story_key = "STORY_ENDING"
+is_ending = true
 
 [node name="Background" parent="." index="1"]
 position = Vector2( -80, -32 )

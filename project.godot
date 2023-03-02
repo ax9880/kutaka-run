@@ -42,7 +42,7 @@ _global_script_classes=[ {
 "base": "Reference",
 "class": "LevelData",
 "language": "GDScript",
-"path": "res://scenes/main_menu/LevelData.gd"
+"path": "res://scenes/configs/LevelData.gd"
 }, {
 "base": "Node2D",
 "class": "LevelSegment",
@@ -112,8 +112,8 @@ output_latency.web=100
 [autoload]
 
 Utils="*res://scenes/Utils.gd"
-Configs="*res://scenes/Configs.gd"
 Loader="*res://scenes/Loader.gd"
+Configs="*res://scenes/configs/Configs.tscn"
 
 [display]
 

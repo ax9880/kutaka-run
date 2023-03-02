@@ -2,8 +2,6 @@ extends Node2D
 
 export(PackedScene) var pride_time_level: PackedScene = null
 
-export(String, FILE, "*.tscn") var next_scene: String
-
 export(String, FILE, "*.tscn") var title_screen: String
 
 export(float) var camera_offset: float = 75
@@ -299,15 +297,18 @@ func _on_LevelController_on_player_finished_level() -> void:
 
 
 func _on_ContinueButton_pressed() -> void:
-	if Loader.change_scene(next_scene) != OK:
-		printerr("Failed to load scene!")
-		
-		var _error = Loader.change_scene("res://scenes/main_menu/MainMenu.tscn")
-	else:
+	Configs.update_current_level(Configs.STORY_MODE_SECTION)
+	
+	var next_scene: String = Configs.get_current_level(Configs.STORY_MODE_SECTION)
+	
+	if Loader.change_scene(next_scene) == OK:
 		Configs.update_score(score)
-		Configs.update_current_level(next_scene)
 		
 		Configs.save_configs()
+	else:
+		printerr("Failed to load scene!")
+		
+		var _error = Loader.change_scene(title_screen)
 
 
 func _on_Player_speed_boost_power_up_picked_up(speed_multiplier: float) -> void:
