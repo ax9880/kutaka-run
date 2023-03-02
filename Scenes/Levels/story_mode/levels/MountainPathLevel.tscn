@@ -3,9 +3,9 @@
 [ext_resource path="res://scenes/levels/Level.tscn" type="PackedScene" id=1]
 
 [node name="MountainPathLevel" instance=ExtResource( 1 )]
-next_scene = "res://scenes/levels/story_mode/controllers/RopewayLevel.tscn"
 
 [node name="LevelController" parent="." index="0"]
 segments = [ "res://scenes/levels/story_mode/segments/MountainPath.tscn" ]
 
+[editable path="LevelController"]
 [editable path="Player"]
