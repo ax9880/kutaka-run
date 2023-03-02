@@ -10,13 +10,13 @@ func _physics_process(delta: float) -> void:
 	position.x += velocity * delta
 
 
-func _on_VisibilityNotifier2D_screen_entered():
+func _on_VisibilityNotifier2D_screen_entered() -> void:
 	show()
 	
 	set_physics_process(true)
 
 
-func _on_VisibilityNotifier2D_screen_exited():
+func _on_VisibilityNotifier2D_screen_exited() -> void:
 	hide()
 	
 	set_physics_process(false)

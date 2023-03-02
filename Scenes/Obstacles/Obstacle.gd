@@ -2,7 +2,7 @@ extends Node2D
 
 class_name Obstacle
 
-export(int) var damage = 40
+export(int) var damage: int = 40
 
 # False by default. If you want an obstacle to be able to transform into coins,
 # mark it as such in the parent scene
@@ -14,7 +14,7 @@ onready var obstacle := $Obstacle
 var transformed_into_coins := false
 
 
-func _ready():
+func _ready() -> void:
 	$Obstacle/CollisionArea2D.monitoring = false
 	
 	if can_transform_into_coins:
@@ -23,7 +23,7 @@ func _ready():
 		coins.queue_free()
 
 
-func transform_into_coins():
+func transform_into_coins() -> void:
 	if !can_transform_into_coins:
 		return
 	
@@ -36,7 +36,7 @@ func transform_into_coins():
 	call_deferred("add_child", coins)
 
 
-func _on_Obstacle_tree_exiting():
+func _on_Obstacle_tree_exiting() -> void:
 	if can_transform_into_coins:
 		if transformed_into_coins:
 			# Free the objects that were removed from the tree
@@ -45,12 +45,12 @@ func _on_Obstacle_tree_exiting():
 			coins.free()
 
 
-func _on_CollisionArea2D_area_entered(area):
+func _on_CollisionArea2D_area_entered(area: Area2D) -> void:
 	if area.is_in_group("hitbox"):
 		area.on_obstacle_hit(damage)
 
 
-func _on_VisibilityNotifier2D_screen_entered():
+func _on_VisibilityNotifier2D_screen_entered() -> void:
 	$Obstacle/CollisionArea2D.monitoring = true
 	
 	for shape in $Obstacle/CollisionArea2D.get_children():
@@ -59,7 +59,7 @@ func _on_VisibilityNotifier2D_screen_entered():
 	show()
 
 
-func _on_VisibilityNotifier2D_screen_exited():
+func _on_VisibilityNotifier2D_screen_exited() -> void:
 	if not transformed_into_coins:
 		$Obstacle/CollisionArea2D.monitoring = false
 		

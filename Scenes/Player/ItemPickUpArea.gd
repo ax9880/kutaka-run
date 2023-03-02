@@ -152,5 +152,5 @@ func stop_all_power_ups() -> void:
 # While normally each node contains the logic it should execute when the player
 # enters, in this case, we can move the logic into this area so that items
 # can be only monitorable and they don't have to be monitoring
-func _on_ItemPickUpArea_area_entered(area):
+func _on_ItemPickUpArea_area_entered(area: Area2D) -> void:
 	pick_up_item(area)

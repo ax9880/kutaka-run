@@ -1,15 +1,15 @@
 extends Control
 
-export(Color) var gray_color
+export(Color) var gray_color: Color
 
 var activated_color := Color.white
 
 
-func _ready():
+func _ready() -> void:
 	restart()
 
 
-func on_letter_picked_up(letter_index: int):
+func on_letter_picked_up(letter_index: int) -> void:
 	var letters := get_children()
 	
 	if letter_index > letters.size():

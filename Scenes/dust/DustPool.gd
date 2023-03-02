@@ -16,7 +16,7 @@ var dust_instances := []
 var current_index = 0
 
 
-func _ready():
+func _ready() -> void:
 	for i in instance_amount:
 		var dust_instance: Dust = dust.instance()
 		

@@ -102,14 +102,14 @@ func _set_children_velocity() -> void:
 		platform.constant_linear_velocity = constant_linear_velocity
 
 
-func _on_PlayerDetectionArea2D_body_entered(body):
+func _on_PlayerDetectionArea2D_body_entered(body: Node):
 	if body.is_in_group("player"):
 		player_detected = true
 		
 		$PlayerDetectionArea2D.set_deferred("monitoring", false)
 
 
-func _on_PlayerDetectionArea2D_area_entered(area):
+func _on_PlayerDetectionArea2D_area_entered(area: Area2D):
 	if area.is_in_group("player"):
 		player_detected = true
 		

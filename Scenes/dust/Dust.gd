@@ -84,7 +84,7 @@ func play_bubbles() -> void:
 	z_index = BUBBLES_Z_INDEX
 
 
-func _on_Dust_animation_finished():
+func _on_Dust_animation_finished() -> void:
 	hide()
 	
 	z_index = default_z_index

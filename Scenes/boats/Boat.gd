@@ -17,7 +17,7 @@ onready var tween: Tween = $Tween
 onready var creak_sound: AudioStreamPlayer = $CreakSound
 
 
-func _physics_process(_delta: float):
+func _physics_process(_delta: float) -> void:
 	if is_active:
 		position.y = current_position_y + offset
 
@@ -53,14 +53,14 @@ func sway_back() -> void:
 	is_done = true
 
 
-func _on_Tween_tween_completed(_object: Object, _key: String):
+func _on_Tween_tween_completed(_object: Object, _key: NodePath) -> void:
 	if not is_done:
 		sway_back()
 	else:
 		is_active = false
 
 
-func _on_VisibilityNotifier2D_screen_entered():
+func _on_VisibilityNotifier2D_screen_entered() -> void:
 	Utils.enable_object($CollisionShape2D)
 	
 	show()
@@ -68,7 +68,7 @@ func _on_VisibilityNotifier2D_screen_entered():
 	set_physics_process(true)
 
 
-func _on_VisibilityNotifier2D_screen_exited():
+func _on_VisibilityNotifier2D_screen_exited() -> void:
 	Utils.disable_object($CollisionShape2D)
 	
 	hide()

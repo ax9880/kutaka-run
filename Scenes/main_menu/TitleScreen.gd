@@ -10,7 +10,7 @@ export(String, FILE, "*.tscn") var next_scene: String
 var last_active_button: Button = null
 
 
-func _ready():
+func _ready() -> void:
 	Configs.load_configs_into_globals()
 	
 	set_focus()
@@ -30,7 +30,7 @@ func set_volumes() -> void:
 		AudioServer.set_bus_volume_db(AudioServer.get_bus_index(bus_name), linear2db(Configs.audio_bus_volumes[bus_name]))
 
 
-func _on_StartButton_pressed():
+func _on_StartButton_pressed() -> void:
 	Configs.load_level_data("story_mode")
 	
 	var error = null
@@ -47,36 +47,36 @@ func _on_StartButton_pressed():
 		error = Loader.change_scene(next_scene)
 
 
-func _on_ExtraStageStartButton_pressed():
+func _on_ExtraStageStartButton_pressed() -> void:
 	Configs.load_level_data("sanzu_river_date")
 	
 	# TODO
 	# ...
 
 
-func _on_ScoresButton_pressed():
+func _on_ScoresButton_pressed() -> void:
 	last_active_button = $ScoresButton
 	
 	navigate(scores_scene)
 
 
-func _on_SettingsButton_pressed():
+func _on_SettingsButton_pressed() -> void:
 	last_active_button = $SettingsButton
 	
 	navigate(settings_scene)
 
 
-func _on_CreditsButton_pressed():
+func _on_CreditsButton_pressed() -> void:
 	last_active_button = $CreditsButton
 	
 	navigate(credits_scene)
 
 
-func _on_QuitButton_pressed():
+func _on_QuitButton_pressed() -> void:
 	get_tree().quit()
 
 
-func _on_TitleScreen_tree_entered():
+func _on_TitleScreen_tree_entered() -> void:
 	call_deferred("set_focus")
 	
 	TranslationServer.set_locale(TranslationServer.get_locale())

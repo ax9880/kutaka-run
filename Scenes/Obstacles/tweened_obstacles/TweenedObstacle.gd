@@ -21,7 +21,7 @@ func _ready() -> void:
 		$DetectionArea2D.position.x -= tween_duration_seconds * Utils.DEFAULT_PLAYER_VELOCITY_PIXELS_PER_SECOND
 
 
-func _on_DetectionArea2D_area_entered(area: Area2D):
+func _on_DetectionArea2D_area_entered(area: Area2D) -> void:
 	if area.is_in_group("player"):
 		activate()
 

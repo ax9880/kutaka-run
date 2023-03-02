@@ -19,7 +19,7 @@ var controlled_items := []
 var is_queued_to_stop := false
 
 
-func _ready():
+func _ready() -> void:
 	set_physics_process(false)
 
 

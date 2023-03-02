@@ -13,7 +13,7 @@ onready var player_velocity_pixels_per_second: float = Utils.DEFAULT_PLAYER_VELO
 var player_detected := false
 
 
-func _ready():
+func _ready() -> void:
 	initialize()
 	
 	set_physics_process(false)

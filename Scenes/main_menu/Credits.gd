@@ -1,9 +1,9 @@
 extends MenuScreen
 
 
-func _ready():
+func _ready() -> void:
 	$ReturnButton.grab_focus()
 
 
-func _on_ReturnButton_pressed():
+func _on_ReturnButton_pressed() -> void:
 	go_back()

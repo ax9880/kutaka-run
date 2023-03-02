@@ -14,7 +14,7 @@ func activate(_area: Area2D) -> void:
 	pass
 
 
-func _on_Area2D_area_entered(area: Area2D):
+func _on_Area2D_area_entered(area: Area2D) -> void:
 	if area.is_in_group("player") and not has_activated:
 		activate(area)
 		
@@ -43,7 +43,7 @@ func _play_pick_up_animation() -> void:
 	pick_up_animated_sprite.play("default")
 
 
-func on_screen_enter():
+func on_screen_enter() -> void:
 	Utils.enable_object($CollisionShape2D)
 	
 	$AnimatedSprite.play()
@@ -51,7 +51,7 @@ func on_screen_enter():
 	show()
 
 
-func on_screen_exit():
+func on_screen_exit() -> void:
 	Utils.disable_object($CollisionShape2D)
 	
 	$AnimatedSprite.stop()
@@ -59,9 +59,9 @@ func on_screen_exit():
 	hide()
 
 
-func _on_VisibilityNotifier2D_screen_entered():
+func _on_VisibilityNotifier2D_screen_entered() -> void:
 	on_screen_enter()
 
 
-func _on_VisibilityNotifier2D_screen_exited():
+func _on_VisibilityNotifier2D_screen_exited() -> void:
 	on_screen_exit()

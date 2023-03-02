@@ -4,7 +4,7 @@ const LANGUAGE_EN_INDEX: int = 0
 const LANGUAGE_ES_INDEX: int = 1
 
 
-func _ready():
+func _ready() -> void:
 	var locale = TranslationServer.get_locale()
 	
 	if locale == "en":

@@ -23,8 +23,8 @@ func start(duration_seconds: float = 0.2, frequency_hz: float = 15.0, shake_ampl
 		_new_shake()
 
 
-func _new_shake():
-	var rand = Vector2()
+func _new_shake() -> void:
+	var rand := Vector2()
 	
 	rand.x = round(rand_range(-amplitude, amplitude))
 	rand.y = round(rand_range(-amplitude, amplitude))
@@ -48,11 +48,11 @@ func _reset() -> void:
 	priority = 0
 
 
-func _on_Frequency_timeout():
+func _on_Frequency_timeout() -> void:
 	_new_shake()
 
 
-func _on_Duration_timeout():
+func _on_Duration_timeout() -> void:
 	_reset()
 	
 	$Frequency.stop()

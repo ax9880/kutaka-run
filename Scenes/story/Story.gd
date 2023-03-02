@@ -12,7 +12,7 @@ var story_sections := []
 
 var current_story_section: int = 0
 
-var is_text_fully_visible = false
+var is_text_fully_visible := false
 
 var ratio: float = 4
 
@@ -21,7 +21,7 @@ var ratio: float = 4
 onready var label := $Label
 
 
-func _ready():
+func _ready() -> void:
 	$Timer.start($AudioStreamPlayer.stream.get_length() * 2)
 	
 	var story_text: String = tr(story_key)
@@ -100,7 +100,7 @@ func _update_count_label() -> void:
 	$CountLabel.text = "%02d/%02d" % [current_story_section + 1, story_sections.size()]
 
 
-func _on_Timer_timeout():
+func _on_Timer_timeout() -> void:
 	$Tween.interpolate_property($AudioStreamPlayer, "volume_db",
 			0, -80,
 			5,
@@ -109,10 +109,10 @@ func _on_Timer_timeout():
 	$Tween.start()
 
 
-func _on_Tween_tween_completed(_object, _key):
+func _on_Tween_tween_completed(_object: Object, _key: NodePath) -> void:
 	$AudioStreamPlayer.stop()
 	$AudioStreamPlayer.volume_db = 0
 
 
-func _on_SkipButton_pressed():
+func _on_SkipButton_pressed() -> void:
 	skip_dialogue()
