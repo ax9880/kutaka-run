@@ -18,25 +18,33 @@ const _TOUCH_CONTROLS_KEY: String = "has_touch_controls"
 export(Array, String, FILE, "*.tscn") var story_mode_levels := []
 export(Array, String) var story_mode_levels_names := []
 
+# Amount of levels in each group.
+# {key: String, value: int}
 onready var level_counts := {
 	STORY_MODE_LEVEL_GROUP: story_mode_levels.size()
 }
 
+# Lists of levels in each group.
+# {key: String, value: NodePath}
 onready var level_lists := {
 	STORY_MODE_LEVEL_GROUP: story_mode_levels
 }
-
 
 ## var
 
 var config_file := ConfigFile.new()
 
+# Audio bus volumes.
+# {key: String (audio bus name), value: float [0-1]}
 var audio_bus_volumes := {}
 
 var has_touch_controls := false
 
+# Save data for each level group. Loaded from the configs file.
+# {key: String, value: LevelData}
 var levels := {}
 
+# LevelData for the current level group. Set when load_level_data() is called
 var current_level_data: LevelData = null
 
 
@@ -59,6 +67,9 @@ func load_level_data(level_group: String) -> void:
 		current_level_data = LevelData.new()
 	
 	current_level_data.level_group = level_group
+	
+	if current_level_data.current_level >= level_lists.get(current_level_data.level_group).size():
+		current_level_data.current_level = 0
 	
 	update_level_data(current_level_data)
 
