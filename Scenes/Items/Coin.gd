@@ -137,11 +137,11 @@ func _on_VisibilityNotifier2D_screen_entered():
 func _on_VisibilityNotifier2D_screen_exited():
 	_disable_object()
 	
-	animated_sprite.stop()
+	if animated_sprite.animation != "appear":
+		animated_sprite.stop()
 
 
 func disable_shape() -> void:
 	Utils.disable_object(shape)
 	
 	set_deferred("monitorable", false)
-	
