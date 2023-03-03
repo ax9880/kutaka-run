@@ -558,6 +558,9 @@ func _pick_next_state() -> void:
 					_raise_dust(Dust.DUST.SLIDE_LANDING)
 					
 					animation_player.play_slide_landing_animation()
+					
+					if not slide_sound.playing and current_state != STATE.SLIDE:
+						slide_sound.play()
 				else:
 					animation_player.play_slide_animation()
 				
