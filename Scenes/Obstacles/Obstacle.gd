@@ -37,8 +37,10 @@ func transform_into_coins() -> void:
 func _on_Obstacle_tree_exiting() -> void:
 	if can_transform_into_coins:
 		if transformed_into_coins:
-			# Free the objects that were removed from the tree
-			obstacle.free()
+			if obstacle != null:
+				# Free the objects that were removed from the tree
+				obstacle.free()
+				obstacle = null
 		else:
 			coins.free()
 

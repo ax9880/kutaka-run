@@ -57,6 +57,8 @@ func _ready() -> void:
 	$LevelMusic.play()
 	
 	_show_touch_controls()
+	
+	pride_time_level_controller = pride_time_level.instance() as LevelController
 
 
 func _process(_delta: float) -> void:
@@ -122,15 +124,8 @@ func initialize_pride_time() -> void:
 	
 	# Move the level out of the way. There is no easy way to disable collisions
 	# for all the objects in the level or to move the parallax background as well
-	level_controller.position.y = 1000.0
-	level_controller.propagate_call("set_physics_process", [false])
-	
-	level_controller.hide()
-	level_controller.hide_background()
-	
-	pride_time_level_controller = pride_time_level.instance() as LevelController
-	
 	add_child_below_node(level_controller, pride_time_level_controller)
+	remove_child(level_controller)
 	
 	target_position_2d.save_position()
 	target_position_2d.position = Vector2(75, 0) # Original position
@@ -161,14 +156,8 @@ func end_pride_time() -> void:
 	yield(animation_player, "animation_finished")
 	
 	# Level
-	level_controller.position.y = 0
-	level_controller.propagate_call("set_physics_process", [true])
-	
-	level_controller.show()
-	level_controller.show_background()
-	
+	add_child_below_node(pride_time_level_controller, level_controller)
 	remove_child(pride_time_level_controller)
-	pride_time_level_controller.queue_free()
 	
 	# Target position
 	target_position_2d.return_to_saved_position()
@@ -347,3 +336,10 @@ func _on_Player_raise_dust(dust_type, current_global_position: Vector2) -> void:
 		pride_time_level_controller.raise_dust(dust_type, current_global_position)
 	else:
 		level_controller.raise_dust(dust_type, current_global_position)
+
+
+func _on_Level_tree_exiting() -> void:
+	if is_pride_time_active:
+		level_controller.free()
+	else:
+		pride_time_level_controller.free()
