@@ -36,7 +36,7 @@ func _play_pick_up_animation() -> void:
 	$PickUpAnimatedSprite/AnimationPlayer.play("fade to transparent")
 		
 	remove_child(pick_up_animated_sprite)
-	get_parent().add_child_below_node(self, pick_up_animated_sprite)
+	get_parent().add_child(pick_up_animated_sprite)
 	
 	pick_up_animated_sprite.position = position
 	pick_up_animated_sprite.show()
