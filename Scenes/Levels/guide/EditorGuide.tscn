@@ -1,0 +1,53 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://scenes/levels/guide/EditorGuide.gd" type="Script" id=1]
+
+[sub_resource type="Curve2D" id=1]
+_data = {
+"points": PoolVector2Array( 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6.88, 0, 0, 0, 0, 0, 13.76, 0, 0, 0, 0, 0, 20.64, 0, 0, 0, 0, 0, 27.52, 0, 0, 0, 0, 0, 34.4, 0, 0, 0, 0, 0, 41.28, 0, 0, 0, 0, 0, 48.16, 0, 0, 0, 0, 0, 55.04, 0, 0, 0, 0, 0, 61.92, 0, 0, 0, 0, 0, 68.8, 0, 0, 0, 0, 0, 75.68, -12.3837, 0, 0, 0, 0, 82.56, -22.735, 0, 0, 0, 0, 89.44, -31.0537, 0, 0, 0, 0, 96.32, -37.34, 0, 0, 0, 0, 103.2, -41.5938, 0, 0, 0, 0, 110.08, 0, 0, 0, 0, 0, 116.96, -12.3837, 0, 0, 0, 0, 123.84, -22.735, 0, 0, 0, 0, 130.72, -31.0537, 0, 0, 0, 0, 137.6, -37.34, 0, 0, 0, 0, 144.48, -41.5938, 0, 0, 0, 0, 151.36, -43.815, 0, 0, 0, 0, 158.24, -44.0037, 0, 0, 0, 0, 165.12, -42.16, 0, 0, 0, 0, 172, -38.2837, 0, 0, 0, 0, 178.88, -32.375, 0, 0, 0, 0, 185.76, -24.4338, 0, 0, 0, 0, 192.64, -14.46, 0, 0, 0, 0, 199.52, -2.45375, 0, 0, 0, 0, 206.4, 0, 0, 0, 0, 0, 213.28, 0, 0, 0, 0, 0, 220.16, 0, 0, 0, 0, 0, 227.04, 0, 0, 0, 0, 0, 233.92, 0, 0, 0, 0, 0, 240.8, 0, 0, 0, 0, 0, 247.68, 0, 0, 0, 0, 0, 254.56, 0, 0, 0, 0, 0, 261.44, 0, 0, 0, 0, 0, 268.32, 0 )
+}
+
+[node name="EditorGuide" type="Node2D"]
+script = ExtResource( 1 )
+__meta__ = {
+"_editor_description_": "Red: Head upper and lower bounds
+Blue: Slide top
+Pink: Floor"
+}
+double_jump_point_seconds = 1.0
+
+[node name="Paths" type="Node2D" parent="."]
+
+[node name="ColliderBottom" type="Path2D" parent="Paths"]
+self_modulate = Color( 1, 0.501961, 0.898039, 0.701961 )
+z_index = 10
+curve = SubResource( 1 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="LowerBound" type="Path2D" parent="Paths"]
+self_modulate = Color( 1, 0.501961, 0.501961, 0.701961 )
+position = Vector2( 0, -20 )
+z_index = 10
+curve = SubResource( 1 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="UpperBound" type="Path2D" parent="Paths"]
+self_modulate = Color( 1, 0.501961, 0.501961, 0.701961 )
+position = Vector2( 0, -36 )
+z_index = 10
+curve = SubResource( 1 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="SlideTop" type="Path2D" parent="Paths"]
+position = Vector2( 0, -16 )
+z_index = 10
+curve = SubResource( 1 )
+__meta__ = {
+"_edit_lock_": true
+}
