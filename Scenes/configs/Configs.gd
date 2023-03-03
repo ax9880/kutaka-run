@@ -18,16 +18,21 @@ const _TOUCH_CONTROLS_KEY: String = "has_touch_controls"
 export(Array, String, FILE, "*.tscn") var story_mode_levels := []
 export(Array, String) var story_mode_levels_names := []
 
+export(Array, String, FILE, "*.tscn") var sanzu_river_date_levels := []
+export(Array, String) var sanzu_river_date_level_names := []
+
 # Amount of levels in each group.
 # {key: String, value: int}
 onready var level_counts := {
-	STORY_MODE_LEVEL_GROUP: story_mode_levels.size()
+	STORY_MODE_LEVEL_GROUP: story_mode_levels.size(),
+	SANZU_RIVER_DATE_LEVEL_GROUP: sanzu_river_date_levels.size()
 }
 
 # Lists of levels in each group.
 # {key: String, value: NodePath}
 onready var level_lists := {
-	STORY_MODE_LEVEL_GROUP: story_mode_levels
+	STORY_MODE_LEVEL_GROUP: story_mode_levels,
+	SANZU_RIVER_DATE_LEVEL_GROUP: sanzu_river_date_levels
 }
 
 ## var
@@ -116,6 +121,7 @@ func update_level_data(level_data: LevelData) -> void:
 
 
 func save_configs() -> void:
+	# TODO: If debug, save in plaintext, otherwise save with password
 	if config_file.save(get_configs_file_path()) != OK:
 		push_warning("Could not save configs file")
 
