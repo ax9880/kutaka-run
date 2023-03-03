@@ -15,8 +15,6 @@ var transformed_into_coins := false
 
 
 func _ready() -> void:
-	$Obstacle/CollisionArea2D.monitoring = false
-	
 	if can_transform_into_coins:
 		remove_child(coins)
 	else:
@@ -61,9 +59,13 @@ func _on_VisibilityNotifier2D_screen_entered() -> void:
 
 func _on_VisibilityNotifier2D_screen_exited() -> void:
 	if not transformed_into_coins:
-		$Obstacle/CollisionArea2D.monitoring = false
-		
-		for shape in $Obstacle/CollisionArea2D.get_children():
-			Utils.disable_object(shape)
+		_disable_collision()
 		
 		hide()
+
+
+func _disable_collision() -> void:
+	$Obstacle/CollisionArea2D.monitoring = false
+	
+	for shape in $Obstacle/CollisionArea2D.get_children():
+		Utils.disable_object(shape)

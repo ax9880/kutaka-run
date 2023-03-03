@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=2]
+[gd_scene load_steps=8 format=2]
 
 [ext_resource path="res://scenes/boats/Boat.gd" type="Script" id=1]
 [ext_resource path="res://scenes/tileset_v2.png" type="Texture" id=2]
 [ext_resource path="res://sounds/ui/boat1.wav" type="AudioStream" id=3]
+[ext_resource path="res://scenes/EnhancedVisibilityNotifier2D.gd" type="Script" id=4]
 
 [sub_resource type="AtlasTexture" id=1]
 atlas = ExtResource( 2 )
@@ -32,6 +33,7 @@ shape = SubResource( 2 )
 visible = false
 position = Vector2( -4, 7 )
 scale = Vector2( 5.2, 1.7 )
+script = ExtResource( 4 )
 
 [node name="CreakSound" type="AudioStreamPlayer" parent="."]
 stream = SubResource( 3 )

@@ -1,8 +1,9 @@
-[gd_scene load_steps=21 format=2]
+[gd_scene load_steps=22 format=2]
 
 [ext_resource path="res://scenes/seagull/Seagull.gd" type="Script" id=1]
 [ext_resource path="res://scenes/obstacles/ghosts.png" type="Texture" id=2]
 [ext_resource path="res://sounds/ui/seagull1.wav" type="AudioStream" id=3]
+[ext_resource path="res://scenes/EnhancedVisibilityNotifier2D.gd" type="Script" id=4]
 
 [sub_resource type="AtlasTexture" id=1]
 atlas = ExtResource( 2 )
@@ -97,7 +98,6 @@ audio_stream = ExtResource( 3 )
 [node name="Seagull" type="AnimatedSprite"]
 z_index = 5
 frames = SubResource( 10 )
-frame = 5
 playing = true
 script = ExtResource( 1 )
 
@@ -116,6 +116,7 @@ shape = SubResource( 16 )
 visible = false
 position = Vector2( -16, 4 )
 scale = Vector2( 4, 2 )
+script = ExtResource( 4 )
 
 [node name="IdleSound" type="AudioStreamPlayer" parent="."]
 bus = "SoundEffects"
