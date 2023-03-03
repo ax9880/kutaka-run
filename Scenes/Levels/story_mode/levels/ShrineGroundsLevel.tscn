@@ -8,7 +8,6 @@ pride_time_level = ExtResource( 2 )
 
 [node name="LevelController" parent="." index="0"]
 segments = [ "res://scenes/levels/story_mode/segments/ShrineGrounds.tscn" ]
-offset = 6200
 
 [editable path="LevelController"]
 [editable path="Player"]
