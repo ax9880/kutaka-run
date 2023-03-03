@@ -8,7 +8,7 @@
 segments = [ "res://scenes/levels/story_mode/segments/GenbuRavine.tscn" ]
 
 [node name="SlideDustAnimatedSprite" parent="Player" index="4"]
-frame = 2
+frame = 1
 
 [editable path="LevelController"]
 [editable path="Player"]

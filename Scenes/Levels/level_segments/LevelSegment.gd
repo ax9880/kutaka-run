@@ -7,9 +7,9 @@ onready var tilemap : TileMap = $TileMap
 signal on_player_entered_level_finish_area
 
 func _ready():
-	$Guide.hide()
+	$EditorGuide.hide()
 	
-	$Guide.queue_free()
+	$EditorGuide.queue_free()
 	
 	if $LevelFinishMarker/DetectionArea2D/CollisionShape2D.disabled:
 		$LevelFinishMarker.hide()
