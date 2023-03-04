@@ -27,6 +27,9 @@ func _ready() -> void:
 	var story_text: String = tr(story_key)
 	story_sections = story_text.split("\n", false)
 	
+	if not Configs.has_touch_controls:
+		$SkipButton.hide()
+	
 	_reset_label()
 
 
