@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://scenes/backgrounds/sanzu_river_bg.png" type="Texture" id=2]
+
+[sub_resource type="AtlasTexture" id=4]
+atlas = ExtResource( 2 )
+region = Rect2( 512, 180, 512, 180 )
+
+[sub_resource type="AtlasTexture" id=5]
+atlas = ExtResource( 2 )
+region = Rect2( 0, 180, 512, 180 )
+
+[sub_resource type="AtlasTexture" id=6]
+atlas = ExtResource( 2 )
+region = Rect2( 512, 0, 512, 180 )
+
+[node name="SanzuRiverBackground" type="ParallaxBackground"]
+scroll_base_scale = Vector2( 0.244, 1 )
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="."]
+motion_mirroring = Vector2( 512, 0 )
+
+[node name="WaterAndSky" type="Sprite" parent="ParallaxLayer"]
+texture = SubResource( 4 )
+centered = false
+
+[node name="RocksBack" type="Sprite" parent="ParallaxLayer"]
+texture = SubResource( 5 )
+centered = false
+
+[node name="ParallaxLayer2" type="ParallaxLayer" parent="."]
+motion_scale = Vector2( 2, 1 )
+motion_mirroring = Vector2( 512, 0 )
+
+[node name="Rocks" type="Sprite" parent="ParallaxLayer2"]
+texture = SubResource( 6 )
+centered = false
