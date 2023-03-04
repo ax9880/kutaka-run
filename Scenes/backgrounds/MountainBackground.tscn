@@ -29,6 +29,7 @@ texture = SubResource( 1 )
 centered = false
 
 [node name="ParallaxLayer2" type="ParallaxLayer" parent="."]
+motion_scale = Vector2( 2, 1 )
 motion_mirroring = Vector2( 512, 0 )
 
 [node name="Mountains2" type="Sprite" parent="ParallaxLayer2"]
