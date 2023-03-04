@@ -10,6 +10,25 @@ MUSIC,Music,Música
 SOUND_EFFECTS,Sound effects,Efectos de sonido
 TOUCH_CONTROLS,Touch controls,Controles táctiles
 RETURN,Go back,Regresar
+YOU_DIED,Oh no! Kutaka ran out of energy to keep running.,¡Oh no! A Kutaka se le agotó la energía para seguir corriendo.
+QUIT,Quit,Salir
+TRY_AGAIN,Try again,Intentar de nuevo
+MAIN_MENU,Main menu,Menú principal
+LEVEL_FINISHED,Level complete!,¡Nivel completado!
+CONTINUE,Continue,Continuar
+HIGH_SCORE,Hi-score,Mejor puntaje
+LOW_SCORE,Lo-score,Menor puntaje
+CREDITS,"Music: WarxTron
+Story and concept: Hyn, illusorybread
+Art and programming: illusorybread","Música: WarxTron
+Historia y concepto: Hyn, illusorybread
+Arte y programación: illusorybread"
+LOADING,Loading...,Cargando...
+JUMP,Jump,Saltar
+SLIDE,Slide,Desliz.
+SKIP_STORY,Skip,Saltar
+STORY_MODE,Story Mode,Modo Historia
+SANZU_RIVER_DATE,Sanzu River Date,Cita en el río Sanzu
 STORY_TEXT,"In the strange, mysterious land known as Gensokyo...
 
 There was a very worried chicken pacing around a particular spot by the Sanzu river. She was looking for her dearest friend whom she hadn't seen in several days.
@@ -95,12 +114,6 @@ Algo ligero... ¿tal vez algún caldo? ¡Pero caldo de gallina definitivamente N
 ¡Tendría que salir y obtener los mejores ingredientes que conoce para prepararle una comida nutritiva a Urumi!
 
 Ayuda a Kutaka a recoger todos los ingredientes. ¡Ten cuidado de no chocar con ningún obstáculo! Presiona la barra espaciadora (o click izquierdo) para saltar y presiona la tecla de flecha abajo (o click derecho) para agacharte. Si estás jugando un dispositivo móvil, usa los botones en la pantalla. Entre más ingredientes recojas, mayor será tu puntaje."
-YOU_DIED,Oh no! Kutaka ran out of energy to keep running.,¡Oh no! A Kutaka se le agotó la energía para seguir corriendo.
-QUIT,Quit,Salir
-TRY_AGAIN,Try again,Intentar de nuevo
-MAIN_MENU,Main menu,Menú principal
-LEVEL_FINISHED,Level complete!,¡Nivel completado!
-CONTINUE,Continue,Continuar
 STORY_ENDING,"Kutaka brought all the ingredients to Urumi's house. She figured that bringing her fresh, raw food to Urumi was the best option.
 
 Urumi thought it was a very sweet gesture, but... upon inspecting the generous banquet closely, there were some rather... odd ingredients she wasn't sure she found that appetizing...
@@ -166,19 +179,6 @@ También visitaron el Lago Brumoso, que tenía un paisaje completamente diferent
 Disfrutaron su tiempo juntas y acordaron reunirse para una segunda cita.
 
 El fin."
-HIGH_SCORE,Hi-score,Mejor puntaje
-LOW_SCORE,Lo-score,Menor puntaje
-CREDITS,"Music: WarxTron
-Story and concept: Hyn, illusorybread
-Art and programming: illusorybread","Música: WarxTron
-Historia y concepto: Hyn, illusorybread
-Arte y programación: illusorybread"
-LOADING,Loading...,Cargando...
-JUMP,Jump,Saltar
-SLIDE,Slide,Desliz.
-SKIP_STORY,Skip,Saltar
-STORY_MODE,Story Mode,Modo Historia
-SANZU_RIVER_DATE,Sanzu River Date,Cita en el río Sanzu
 SANZU_RIVER_DATE_STORY_TEXT,TODO,"Han pasado varios meses desde que Kutaka y Urumi empezaron a salir.
 
 En esta ocasión, aprovechando que Kutaka tenía un día libre, Urumi la invitó a que la acompañara a pescar. Hace unos días le dijo, ""hay una especie de pez muy apetecida en la aldea, pero como saltan del agua, siempre se me escapan. Con lo buena que eres recogiendo ingredientes, ¡estoy segura que podrás ayudarme!"".
