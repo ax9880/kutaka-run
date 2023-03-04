@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/bg_layer1.png-3983107f636edcbd883adbc37f33f109.stex"
+path="res://.import/mountain_bg.png-bf188102439067c9eee5a5b61f33a8f4.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/levels/story_mode/levels/bg_layer1.png"
-dest_files=[ "res://.import/bg_layer1.png-3983107f636edcbd883adbc37f33f109.stex" ]
+source_file="res://scenes/backgrounds/mountain_bg.png"
+dest_files=[ "res://.import/mountain_bg.png-bf188102439067c9eee5a5b61f33a8f4.stex" ]
 
 [params]
 

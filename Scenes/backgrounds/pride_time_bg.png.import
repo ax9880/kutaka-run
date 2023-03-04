@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/bg_layer2.png-41899c566bb478b9e90c9ee0bb868a4f.stex"
+path="res://.import/pride_time_bg.png-81af7b568325bac492cb1091cbe2632f.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/levels/story_mode/levels/bg_layer2.png"
-dest_files=[ "res://.import/bg_layer2.png-41899c566bb478b9e90c9ee0bb868a4f.stex" ]
+source_file="res://scenes/backgrounds/pride_time_bg.png"
+dest_files=[ "res://.import/pride_time_bg.png-81af7b568325bac492cb1091cbe2632f.stex" ]
 
 [params]
 

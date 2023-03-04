@@ -1,9 +1,13 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=6 format=2]
 
 [ext_resource path="res://scenes/generated_resources/Theme.tres" type="Theme" id=1]
 [ext_resource path="res://scenes/story/Story.gd" type="Script" id=2]
-[ext_resource path="res://scenes/levels/story_mode/levels/bg_layer2.png" type="Texture" id=3]
+[ext_resource path="res://scenes/backgrounds/mountain_bg.png" type="Texture" id=3]
 [ext_resource path="res://sounds/music/Kutaka_Cutscene.mp3" type="AudioStream" id=4]
+
+[sub_resource type="AtlasTexture" id=1]
+atlas = ExtResource( 3 )
+region = Rect2( 0, 0, 512, 180 )
 
 [node name="Story" type="Control"]
 anchor_right = 1.0
@@ -20,8 +24,8 @@ __meta__ = {
 }
 
 [node name="Background" type="Sprite" parent="."]
-position = Vector2( -88, -40 )
-texture = ExtResource( 3 )
+position = Vector2( -96, 0 )
+texture = SubResource( 1 )
 centered = false
 
 [node name="Panel" type="Panel" parent="."]
@@ -29,9 +33,6 @@ margin_left = 8.0
 margin_top = 8.0
 margin_right = 312.0
 margin_bottom = 176.0
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="Label" type="Label" parent="."]
 margin_left = 24.0

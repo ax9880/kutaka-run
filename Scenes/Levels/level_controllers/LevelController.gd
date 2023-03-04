@@ -96,14 +96,6 @@ func _load_next_level_segment() -> void:
 		front_segment_width = (loaded_segments.front() as LevelSegment).get_scene_width()
 
 
-func show_background() -> void:
-	$ParallaxBackground.scale = Vector2.ONE
-
-
-func hide_background() -> void:
-	$ParallaxBackground.scale = Vector2.ZERO
-
-
 func raise_dust(dust_type, current_global_position: Vector2) -> void:
 	dust_pool.raise_dust(dust_type, current_global_position)
 
