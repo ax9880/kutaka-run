@@ -97,7 +97,7 @@ script = ExtResource( 2 )
 
 [node name="AnimatedSprite" type="AnimatedSprite" parent="."]
 frames = SubResource( 15 )
-frame = 1
+frame = 3
 playing = true
 __meta__ = {
 "_editor_description_": "Required animations:
@@ -117,6 +117,7 @@ stream = ExtResource( 3 )
 bus = "SoundEffects"
 
 [node name="VisibilityNotifier2D" type="VisibilityNotifier2D" parent="."]
+visible = false
 rect = Rect2( -16, -16, 32, 32 )
 script = ExtResource( 4 )
 
