@@ -1,5 +1,6 @@
 extends AttachablePowerUp
 
+# Speed boost length in tiles = player speed in tiles per second * multiplier * duration
 
 export(float) var speed_multiplier: float = 2
 
