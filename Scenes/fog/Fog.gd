@@ -1,9 +1,16 @@
 extends Sprite
 
-
 export(float) var velocity_tiles_per_second: float = -1.5
 
 onready var velocity: float = velocity_tiles_per_second * Utils.TILE_SIZE
+
+var random: RandomNumberGenerator = RandomNumberGenerator.new()
+
+
+func _ready() -> void:
+	random.randomize()
+	
+	frame = random.randi_range(0, (hframes * vframes) - 1)
 
 
 func _physics_process(delta: float) -> void:
