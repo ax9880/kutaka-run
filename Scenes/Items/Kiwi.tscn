@@ -46,7 +46,7 @@ animations = [ {
 } ]
 
 [node name="Kiwi" instance=ExtResource( 1 )]
-score = 40
+score = 50
 can_transform = false
 
 [node name="AnimatedSprite" parent="." index="0"]
