@@ -31,6 +31,7 @@ func rebuild_curves(_rebuild = false) -> void:
 		var double_jump_point = double_jump_point_seconds / time_interval_s
 		
 		var last_jump_y = 0
+		var last_y_before_first_jump = 0
 		
 		for i in points:
 			var time_elapsed = i * time_interval_s
@@ -45,13 +46,16 @@ func rebuild_curves(_rebuild = false) -> void:
 			elif i >= jump_point:
 				var time_elapsed_after_jump = (i - jump_point) * time_interval_s
 				
-				y = jump_speed_pixels_per_second * time_elapsed_after_jump + 0.5 * gravity_pixels_per_second * pow(time_elapsed_after_jump, 2)
+				y = last_y_before_first_jump + jump_speed_pixels_per_second * time_elapsed_after_jump + 0.5 * gravity_pixels_per_second * pow(time_elapsed_after_jump, 2)
 				
 				last_jump_y = y
 			else:
 				y = 0.5 * gravity_pixels_per_second * pow(time_elapsed, 2)
+				
+				last_y_before_first_jump = y
 			
 			if not can_fall and y > 0:
 				y = 0
+				last_y_before_first_jump = 0
 		
 			path.curve.add_point(Vector2(x, y))
