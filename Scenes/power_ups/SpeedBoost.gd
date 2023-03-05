@@ -1,7 +1,7 @@
 extends AttachablePowerUp
 
 
-export(float) var speed_multiplier: float = 1.5
+export(float) var speed_multiplier: float = 2
 
 
 func start_effect(item_pick_up_area: ItemPickUpArea) -> void:

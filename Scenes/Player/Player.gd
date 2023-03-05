@@ -37,7 +37,8 @@ enum STATE {
 # When applying the speed boost, the controller's offset or droop changes. This
 # adjustment is applied to the offset variable (which in turn is applied to the target
 # position) so that the player's position remains the same
-const SPEED_BOOST_OFFSET_ADJUSTMENT = 3.717
+# offset_adjustment = stationary error during speed boost - stationary error without speed boost
+const SPEED_BOOST_OFFSET_ADJUSTMENT = 15.595 - 7.797
 
 ## Exported parameters
 # Jump speed
@@ -273,6 +274,8 @@ func _get_controller_output(error: float, _delta: float) -> float:
 
 func _control_x_position(delta: float) -> void:
 	var error: float = target_x - position.x
+	
+	print("Error: ", error)
 	
 	var velocity_x := 0.0
 	
@@ -518,7 +521,9 @@ func _enable_obstacle_collisions() -> void:
 func _control_x_position_on_speed_boost_start() -> void:
 	var target_x_without_offset = target_x - offset
 	offset += SPEED_BOOST_OFFSET_ADJUSTMENT
-	self.target_x = target_x_without_offset
+	
+	# The value -2 is found by trial and error
+	self.target_x = target_x_without_offset - 2
 	
 	# Control's the position so that in the next frame the player moves
 	# using the new velocity
