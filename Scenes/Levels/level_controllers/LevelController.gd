@@ -69,13 +69,9 @@ func _ready() -> void:
 		pass
 
 
-# Moves the level segment and all its children
-func _move_level_segments(delta: float) -> void:
-	var displacement = -velocity * velocity_multiplier * velocity_boost_multiplier * delta
-	
+func update_segment_chunks(player_position_x: float) -> void:
 	for segment in loaded_segments:
-		segment.position.x += displacement
-		# TODO: Remove movement code from here
+		segment.update_chunks(player_position_x)
 
 
 func _load_next_level_segment() -> void:

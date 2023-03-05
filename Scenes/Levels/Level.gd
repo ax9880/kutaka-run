@@ -6,7 +6,7 @@ export(String, FILE, "*.tscn") var title_screen: String
 
 export(float) var camera_offset: float = 75
 
-export(float) var time_to_resume_movement_after_pride_time_seconds: float = 0.25
+export(float) var time_to_resume_movement_after_pride_time_seconds: float = 0.3
 
 export(bool) var can_show_fps: bool = false
 
@@ -25,6 +25,8 @@ var has_player_finished_level := false
 onready var animation_player := $CanvasLayer/UI/ColorRect/AnimationPlayer
 
 onready var level_controller := $LevelController
+
+onready var active_level_controller := $LevelController
 
 onready var player := $Player
 
@@ -58,6 +60,7 @@ func _ready() -> void:
 	
 	_show_touch_controls()
 	
+	active_level_controller = level_controller
 	pride_time_level_controller = pride_time_level.instance() as LevelController
 
 
@@ -75,6 +78,8 @@ func _process(_delta: float) -> void:
 
 func _physics_process(_delta: float) -> void:
 	update_player_target_position()
+	
+	active_level_controller.update_segment_chunks(player.position.x)
 
 
 func game_over() -> void:
@@ -127,6 +132,8 @@ func initialize_pride_time() -> void:
 	add_child_below_node(level_controller, pride_time_level_controller)
 	remove_child(level_controller)
 	
+	active_level_controller = pride_time_level_controller
+	
 	target_position_2d.save_position()
 	target_position_2d.position = Vector2(75, 0) # Original position
 	
@@ -172,6 +179,10 @@ func end_pride_time() -> void:
 	
 	player.propagate_call("set_physics_process", [true])
 	
+	level_controller.update_segment_chunks(player.position.x)
+	
+	active_level_controller = level_controller
+	
 	# UI
 	$CanvasLayer/UI/PrideTimeUi.restart()
 	
@@ -207,6 +218,7 @@ func _show_fps(_delta: float) -> void:
 	score_label.text = str(fps) + " FPS"
 
 ## Signals
+
 
 func _on_Player_item_picked_up(item_score: int) -> void:
 	score += item_score
@@ -332,10 +344,7 @@ func _on_JumpButton_button_up() -> void:
 
 
 func _on_Player_raise_dust(dust_type, current_global_position: Vector2) -> void:
-	if is_pride_time_active:
-		pride_time_level_controller.raise_dust(dust_type, current_global_position)
-	else:
-		level_controller.raise_dust(dust_type, current_global_position)
+	active_level_controller.raise_dust(dust_type, current_global_position)
 
 
 func _on_Level_tree_exiting() -> void:
