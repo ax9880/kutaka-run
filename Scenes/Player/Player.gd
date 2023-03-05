@@ -275,8 +275,6 @@ func _get_controller_output(error: float, _delta: float) -> float:
 func _control_x_position(delta: float) -> void:
 	var error: float = target_x - position.x
 	
-	print("Error: ", error)
-	
 	var velocity_x := 0.0
 	
 	if in_water:
