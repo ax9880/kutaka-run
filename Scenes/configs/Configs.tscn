@@ -6,4 +6,4 @@
 script = ExtResource( 1 )
 story_mode_levels = [ "res://scenes/story/Story.tscn", "res://scenes/levels/story_mode/levels/TutorialLevel.tscn", "res://scenes/levels/story_mode/levels/MountainPathLevel.tscn", "res://scenes/levels/story_mode/levels/RopewayLevel.tscn", "res://scenes/levels/story_mode/levels/ShrineGroundsLevel.tscn", "res://scenes/levels/story_mode/levels/MoriyaTempleLevel.tscn", "res://scenes/levels/story_mode/levels/GenbuRavineLevel.tscn", "res://scenes/story/Ending.tscn" ]
 story_mode_levels_names = [ "STORY_INTRO", "TUTORIAL", "MOUNTAIN_PATH", "ROPEWAY", "SHRINE_GROUNDS", "MORIYA_TEMPLE", "GENBU_RAVINE", "STORY_ENDING" ]
-sanzu_river_date_levels = [ "res://scenes/story/SanzuRiverDateStory.tscn", "res://scenes/levels/sanzu_river_date/levels/SanzuRiverLevel.tscn", "res://scenes/story/SanzuRiverDateEnding.tscn" ]
+sanzu_river_date_levels = [ "res://scenes/story/SanzuRiverDateStory.tscn", "res://scenes/levels/sanzu_river_date/levels/SanzuRiverLevel.tscn", "res://scenes/levels/sanzu_river_date/levels/SanzuCrossingLevel.tscn", "res://scenes/story/SanzuRiverDateEnding.tscn" ]
