@@ -4,8 +4,8 @@ extends Node2D
 
 export var player_detection_area_2d_path: NodePath
 
-export(float) var start_x: float = 96;
-export(float) var start_y: float = 300.0;
+export(float) var start_x: float = 96
+export(float) var start_y: float = 300.0
 
 ## onready
 
