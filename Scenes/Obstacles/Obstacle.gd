@@ -51,10 +51,13 @@ func _on_CollisionArea2D_area_entered(area: Area2D) -> void:
 
 
 func _on_VisibilityNotifier2D_screen_entered() -> void:
-	$Obstacle/CollisionArea2D.monitoring = true
-	
-	for shape in $Obstacle/CollisionArea2D.get_children():
-		Utils.enable_object(shape)
+	for child in $Obstacle.get_children():
+		if child is Area2D:
+			for shape in child.get_children():
+				Utils.enable_object(shape)
+			
+			child.monitoring = true
+			child.monitorable = true
 	
 	show()
 
@@ -67,7 +70,10 @@ func _on_VisibilityNotifier2D_screen_exited() -> void:
 
 
 func _disable_collision() -> void:
-	$Obstacle/CollisionArea2D.monitoring = false
-	
-	for shape in $Obstacle/CollisionArea2D.get_children():
-		Utils.disable_object(shape)
+	for child in $Obstacle.get_children():
+		if child is Area2D:
+			for shape in child.get_children():
+				Utils.disable_object(shape)
+			
+			child.monitoring = false
+			child.monitorable = false
