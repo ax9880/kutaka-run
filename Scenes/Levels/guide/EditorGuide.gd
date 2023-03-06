@@ -57,5 +57,6 @@ func rebuild_curves(_rebuild = false) -> void:
 			if not can_fall and y > 0:
 				y = 0
 				last_y_before_first_jump = 0
+				last_jump_y = 0
 		
 			path.curve.add_point(Vector2(x, y))
