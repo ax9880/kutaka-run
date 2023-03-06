@@ -14,9 +14,9 @@ class Cell:
 
 
 ## Export
-export(float) var chunk_size: float = 256
+export(float) var chunk_size: float = 512
 
-export(float) var activation_distance: float = 512
+export(float) var activation_distance: float = 640
 
 ## Onready
 onready var tilemap : TileMap = $TileMap
@@ -135,8 +135,9 @@ func _partition_tilemap_into_chunks() -> void:
 	for chunk_index in tile_chunks.keys():
 		remove_cells(chunk_index)
 	
-	# Assume there's a chunk 0
-	add_cells(0)
+	# Add the first chunk, if it exists
+	if tile_chunks.has(0):
+		add_cells(0)
 
 
 func _build_cell(tile_position: Vector2) -> Cell:
