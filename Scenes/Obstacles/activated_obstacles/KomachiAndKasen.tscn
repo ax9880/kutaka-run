@@ -73,7 +73,6 @@ region = Rect2( 448, 896, 96, 32 )
 [node name="KomachiAndKasen" instance=ExtResource( 2 )]
 script = ExtResource( 5 )
 is_activated = false
-damage = 1000
 
 [node name="AnimatedSprite" parent="." index="0"]
 visible = false
@@ -98,7 +97,7 @@ position = Vector2( -88, -46 )
 z_index = 2
 z_as_relative = false
 frames = SubResource( 11 )
-frame = 11
+frame = 12
 playing = true
 centered = false
 __meta__ = {

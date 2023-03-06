@@ -44,7 +44,7 @@ is_activated = false
 
 [node name="AnimatedSprite" parent="." index="0"]
 frames = SubResource( 6 )
-frame = 4
+frame = 1
 playing = true
 
 [node name="CollisionArea2D" parent="." index="1"]
@@ -53,10 +53,12 @@ position = Vector2( 16, 12 )
 [node name="CollisionShape2D" parent="CollisionArea2D" index="0"]
 position = Vector2( 0, 0 )
 shape = SubResource( 7 )
-disabled = true
 __meta__ = {
 "_edit_lock_": true
 }
+
+[node name="DetectionArea2D" parent="." index="2"]
+visible = false
 
 [node name="CollisionShape2D" parent="DetectionArea2D" index="0"]
 disabled = true
