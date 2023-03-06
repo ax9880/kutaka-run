@@ -12,8 +12,8 @@ TOUCH_CONTROLS,Touch controls,Controles táctiles
 RETURN,Go back,Regresar
 YOU_DIED,Oh no! Kutaka ran out of energy to keep running.,¡Oh no! A Kutaka se le agotó la energía para seguir corriendo.
 QUIT,Quit,Salir
-TRY_AGAIN,Try again,Intentar de nuevo
-MAIN_MENU,Main menu,Menú principal
+TRY_AGAIN,Try again,Reintentar
+MAIN_MENU,Main menu,Menú
 LEVEL_FINISHED,Level complete!,¡Nivel completado!
 CONTINUE,Continue,Continuar
 HIGH_SCORE,Hi-score,Mejor puntaje
