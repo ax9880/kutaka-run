@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://scenes/obstacles/tweened_obstacles/TweenedObstacle.tscn" type="PackedScene" id=1]
+[ext_resource path="res://scenes/tileset_v2.png" type="Texture" id=2]
+
+[sub_resource type="AtlasTexture" id=1]
+atlas = ExtResource( 2 )
+region = Rect2( 224, 672, 32, 160 )
+
+[sub_resource type="RectangleShape2D" id=3]
+extents = Vector2( 8, 3 )
+
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 8, 74 )
+
+[node name="WoodenPostUp" instance=ExtResource( 1 )]
+tween_duration_seconds = 0.75
+
+[node name="Sprite" parent="Obstacle" index="0"]
+texture = SubResource( 1 )
+
+[node name="SplashingArea2D" type="Area2D" parent="Obstacle" index="1" groups=["splashing"]]
+position = Vector2( 16, 4 )
+monitoring = false
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Obstacle/SplashingArea2D" index="0"]
+shape = SubResource( 3 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="CollisionArea2D" parent="Obstacle" index="2"]
+monitorable = true
+
+[node name="CollisionShape2D" parent="Obstacle/CollisionArea2D" index="0"]
+position = Vector2( 16, 82 )
+shape = SubResource( 2 )
+
+[node name="StartPosition2D" parent="." index="4"]
+visible = true
+position = Vector2( 0, 160 )
+
+[node name="DetectionArea2D" parent="." index="5"]
+position = Vector2( -40, 88 )
