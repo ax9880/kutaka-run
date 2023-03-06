@@ -108,6 +108,15 @@ func update_high_score(achieved_score: int ) -> void:
 		update_level_data(current_level_data)
 
 
+func update_low_score(achieved_score: int ) -> void:
+	if current_level_data.low_score == LevelData.DEFAULT_LOW_SCORE:
+		current_level_data.low_score = achieved_score
+	elif achieved_score < current_level_data.low_score:
+		current_level_data.low_score = achieved_score
+	
+	update_level_data(current_level_data)
+
+
 func reset_current_player_score() -> void:
 	current_level_data.current_score = 0
 	

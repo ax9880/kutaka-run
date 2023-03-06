@@ -65,7 +65,6 @@ func on_press_ui_select() -> void:
 		is_text_fully_visible = true
 
 
-
 func advance_to_next_story_section() -> void:
 	current_story_section += 1
 	
@@ -93,6 +92,9 @@ func skip_dialogue() -> void:
 	if is_ending:
 		next_scene = "res://scenes/main_menu/MainMenu.tscn"
 		
+		Configs.update_high_score(Configs.current_level_data.current_score)
+		Configs.update_low_score(Configs.current_level_data.current_score)
+		
 		Configs.reset_current_level()
 	else:
 		Configs.update_current_level()
@@ -100,14 +102,12 @@ func skip_dialogue() -> void:
 		next_scene = Configs.get_current_level()
 	
 	if Loader.change_scene(next_scene) == OK:
-		Configs.update_high_score(Configs.current_level_data.current_score)
-		
 		Configs.reset_current_player_score()
 		
 		Configs.save_configs()
 	else:
 		printerr("Failed to load scene!")
-		# TODO: reset current level in configs file
+		Configs.reset_current_level()
 
 
 func _update_count_label() -> void:
