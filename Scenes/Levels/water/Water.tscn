@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene load_steps=7 format=2]
 
 [ext_resource path="res://scenes/levels/water/WaterArea2D.gd" type="Script" id=1]
 [ext_resource path="res://scenes/levels/foreground_tileset.tres" type="TileSet" id=2]
 [ext_resource path="res://scenes/levels/water/WaterShader.gdshader" type="Shader" id=3]
 [ext_resource path="res://scenes/dust/DustPool.tscn" type="PackedScene" id=4]
+[ext_resource path="res://scenes/levels/level_segments/TilemapChunkGenerator.tscn" type="PackedScene" id=5]
 
 [sub_resource type="ShaderMaterial" id=1]
 shader = ExtResource( 3 )
@@ -30,6 +31,8 @@ tile_data = PoolIntArray( 327680, 135, 1, 327681, 135, 2, 327682, 135, 2, 327683
 [node name="DustPool" parent="." instance=ExtResource( 4 )]
 
 [node name="Position2D" type="Position2D" parent="."]
+
+[node name="TilemapChunkGenerator" parent="." instance=ExtResource( 5 )]
 
 [connection signal="area_entered" from="." to="." method="_on_Water_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_Water_area_exited"]

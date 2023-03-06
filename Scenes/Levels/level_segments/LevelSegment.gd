@@ -12,13 +12,18 @@ class Cell:
 	var transpose: bool = false
 	var autotile_coord: Vector2 = Vector2.ZERO 
 
-
 ## Export
+
 export(float) var chunk_size: float = 512
 
 export(float) var activation_distance: float = 640
 
+export var water_path: NodePath
+
 ## Onready
+
+onready var water: Area2D = get_node(water_path)
+
 onready var tilemap : TileMap = $TileMap
 
 ## Var
@@ -57,6 +62,9 @@ func update_chunks(player_position_x: float) -> void:
 			add_child(chunk)
 		elif distance < 0 and distance < -activation_distance and chunk.is_inside_tree():
 			remove_child(chunk)
+	
+	if water != null:
+		water.update_chunks(player_position_x)
 	
 	for i in tile_chunks.keys():
 		var cells: Array = tile_chunks[i]

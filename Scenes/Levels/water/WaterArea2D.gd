@@ -4,6 +4,16 @@ onready var dust_pool := $DustPool
 
 onready var tile_map := $TileMap
 
+onready var tilemap_chunk_generator := $TilemapChunkGenerator
+
+
+func _ready() -> void:
+	tilemap_chunk_generator.partition_tilemap_into_chunks(tile_map)
+
+
+func update_chunks(position_x: float) -> void:
+	tilemap_chunk_generator.update_chunks(tile_map, position_x)
+
 
 func _splash(node: Node) -> void:
 	var node_global_position = node.global_position
