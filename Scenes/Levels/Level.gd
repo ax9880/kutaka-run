@@ -10,6 +10,8 @@ export(float) var time_to_resume_movement_after_pride_time_seconds: float = 0.3
 
 export(bool) var can_show_fps: bool = false
 
+export(float) var offset: float = 0
+
 ## Private members
 
 var score = 0
@@ -62,6 +64,11 @@ func _ready() -> void:
 	
 	active_level_controller = level_controller
 	pride_time_level_controller = pride_time_level.instance() as LevelController
+	
+	if offset > 0:
+		target_position_2d.position.x += offset
+		player.position.x += offset
+		active_level_controller.update_segment_chunks(player.position.x)
 
 
 func _process(_delta: float) -> void:
