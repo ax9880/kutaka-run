@@ -35,7 +35,6 @@ func update_chunks(tilemap: TileMap, position_x: float) -> void:
 			add_cells(tilemap, i)
 		elif distance < 0 and distance < -activation_distance and tile_id != -1:
 			remove_cells(tilemap, i)
-			print("removed cells")
 
 
 func partition_tilemap_into_chunks(tilemap: TileMap) -> void:
