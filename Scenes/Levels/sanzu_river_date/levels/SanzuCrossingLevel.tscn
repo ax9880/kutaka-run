@@ -10,11 +10,8 @@
 [node name="LevelController" parent="." index="1"]
 segments = [ "res://scenes/levels/sanzu_river_date/segments/SanzuCrossing.tscn" ]
 
-[node name="Player" parent="." index="2"]
-max_hp = 300.0
-
 [node name="SlideDustAnimatedSprite" parent="Player" index="4"]
-frame = 2
+frame = 3
 
 [editable path="LevelController"]
 [editable path="Player"]
