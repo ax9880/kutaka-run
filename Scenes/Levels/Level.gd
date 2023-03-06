@@ -79,7 +79,8 @@ func _process(_delta: float) -> void:
 func _physics_process(_delta: float) -> void:
 	update_player_target_position()
 	
-	active_level_controller.update_segment_chunks(player.position.x)
+	if not has_player_finished_level:
+		active_level_controller.update_segment_chunks(player.position.x)
 
 
 func game_over() -> void:
@@ -317,6 +318,15 @@ func _on_ContinueButton_pressed() -> void:
 		printerr("Failed to load scene!")
 		
 		var _error = Loader.change_scene(title_screen)
+
+
+func _on_FinishMenu_BackToMainMenu_pressed() -> void:
+	Configs.update_current_level()
+	Configs.update_score(score)
+	
+	Configs.save_configs()
+	
+	_on_BackToMainMenu_pressed()
 
 
 func _on_Player_speed_boost_power_up_picked_up(speed_multiplier: float) -> void:
