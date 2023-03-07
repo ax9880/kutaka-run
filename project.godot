@@ -105,7 +105,7 @@ _global_script_class_icons={
 [application]
 
 config/name="Kutaka Run"
-run/main_scene="res://scenes/levels/Level.tscn"
+run/main_scene="res://scenes/main_menu/MainMenu.tscn"
 boot_splash/image="res://splash_screen.png"
 boot_splash/use_filter=false
 config/icon="res://icon.png"
@@ -120,6 +120,7 @@ output_latency.web=100
 Utils="*res://scenes/Utils.gd"
 Loader="*res://scenes/Loader.gd"
 Configs="*res://scenes/configs/Configs.tscn"
+Events="*res://scenes/Events.gd"
 
 [display]
 
