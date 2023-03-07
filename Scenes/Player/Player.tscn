@@ -553,7 +553,6 @@ region_rect = Rect2( 0, 0, 32, 48 )
 visible = false
 position = Vector2( -8, 0 )
 frames = SubResource( 32 )
-playing = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2( 0, -4 )

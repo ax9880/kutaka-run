@@ -183,6 +183,8 @@ func _ready() -> void:
 	animation_player.play_run_animation()
 	
 	flicker_animation_player.play("RESET")
+	
+	slide_dust_animated_sprite.playing = true
 
 
 func _physics_process(delta: float) -> void:
