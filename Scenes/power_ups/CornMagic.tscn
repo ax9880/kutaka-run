@@ -11,7 +11,7 @@ extents = Vector2( 48, 128 )
 script = ExtResource( 2 )
 item_to_transform_to = ExtResource( 3 )
 is_chained = true
-time_between_chainings = 0.11
+time_between_chainings = 0.09
 
 [node name="AnimatedSprite" parent="." index="0"]
 animation = "corn"
