@@ -320,16 +320,16 @@ position = Vector2( 672, 136 )
 position = Vector2( 688, 136 )
 
 [node name="CornKernel133" parent="." index="98" instance=ExtResource( 2 )]
-position = Vector2( 704, 136 )
+position = Vector2( 704, 120 )
 
 [node name="CornKernel134" parent="." index="99" instance=ExtResource( 2 )]
-position = Vector2( 720, 136 )
+position = Vector2( 720, 104 )
 
 [node name="CornKernel135" parent="." index="100" instance=ExtResource( 2 )]
-position = Vector2( 768, 136 )
+position = Vector2( 768, 104 )
 
 [node name="CornKernel136" parent="." index="101" instance=ExtResource( 2 )]
-position = Vector2( 784, 136 )
+position = Vector2( 784, 120 )
 
 [node name="CornKernel137" parent="." index="102" instance=ExtResource( 2 )]
 position = Vector2( 800, 136 )
@@ -1034,7 +1034,7 @@ position = Vector2( 6240, 152 )
 position = Vector2( 5768, 80 )
 
 [node name="CornMagic2" parent="." index="332" instance=ExtResource( 4 )]
-position = Vector2( 744, 136 )
+position = Vector2( 744, 96 )
 
 [node name="LevelFinishMarker" parent="." index="333"]
 position = Vector2( 6568, 96 )
