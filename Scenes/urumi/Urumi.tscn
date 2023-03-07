@@ -90,7 +90,7 @@ tracks/0/keys = {
 
 [sub_resource type="SegmentShape2D" id=7]
 a = Vector2( 32, 4 )
-b = Vector2( 48, -4 )
+b = Vector2( 48, -8 )
 
 [sub_resource type="RectangleShape2D" id=3]
 extents = Vector2( 8, 192 )
