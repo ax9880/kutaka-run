@@ -13,6 +13,8 @@ enum STATE {
 
 const DEFAULT_VELOCITY_MULTIPLIER: float = 1.0
 
+## Export
+
 export(float) var max_x_velocity: float = Utils.DEFAULT_PLAYER_VELOCITY_PIXELS_PER_SECOND
 export(float) var min_x_velocity: float = 100
 
@@ -21,16 +23,18 @@ export(float) var kp: float = 25
 export(float) var start_time_seconds: float = 1
 export(float) var stop_time_seconds: float = 1
 
+export(float) var target_position: float = 0
+
+## Var
+
 var player: Player = null
 
 var velocity_multiplier: float = 0
 
 var state = STATE.WAITING
 
+## Onready
 onready var tween := $Tween
-
-onready var target_position: Vector2 = $TargetPosition2D.global_position
-
 
 func _ready() -> void:
 	$Boat/AnimationPlayer.play("blink")
@@ -45,7 +49,7 @@ func _physics_process(delta: float) -> void:
 		STATE.ROWING:
 			_move(delta)
 			
-			if global_position.x > target_position.x:
+			if global_position.x > target_position:
 				_stop()
 		STATE.STOPPING:
 			_move(delta)

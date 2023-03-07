@@ -120,9 +120,6 @@ __meta__ = {
 "_edit_lock_": true
 }
 
-[node name="TargetPosition2D" type="Position2D" parent="."]
-position = Vector2( 112, 0 )
-
 [node name="Tween" type="Tween" parent="."]
 
 [node name="VisibilityNotifier2D" type="VisibilityNotifier2D" parent="."]
