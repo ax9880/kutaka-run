@@ -20,8 +20,8 @@ export(float) var min_x_velocity: float = 100
 
 export(float) var kp: float = 25
 
-export(float) var start_time_seconds: float = 1
-export(float) var stop_time_seconds: float = 1
+export(float) var start_time_seconds: float = 1.0
+export(float) var default_stop_time_seconds: float = 1.0
 
 export(float) var target_position: float = 0
 
@@ -76,6 +76,9 @@ func _start(_player: Player) -> void:
 				Tween.TRANS_SINE, Tween.EASE_IN)
 	
 	tween.start()
+	
+	if Events.connect("player_lost_all_energy", self, "_on_Events_player_lost_all_energy") != OK:
+		printerr("Failed to connect signal")
 
 
 func _move(delta: float) -> void:
@@ -95,8 +98,10 @@ func _get_controller_output(error: float) -> float:
 	return kp * error
 
 
-func _stop() -> void:
+func _stop(stop_time_seconds: float = default_stop_time_seconds) -> void:
 	state = STATE.STOPPING
+	
+	Utils.enable_object($Boat/ExitRampShape)
 	
 	tween.interpolate_property(self, "velocity_multiplier",
 			velocity_multiplier, 0,
@@ -116,14 +121,23 @@ func _on_PlayerDetectionArea2D_area_entered(area: Area2D) -> void:
 		_start(area.get_parent())
 
 
+func _on_Events_player_lost_all_energy() -> void:
+	_stop(default_stop_time_seconds / 1.5)
+	
+	$Boat/AnimationPlayer.play("shocked")
+
+
 func _on_Tween_tween_completed(_object: Object, _key: NodePath) -> void:
 	match(state):
 		STATE.STOPPING:
 			state = STATE.WAITING
 			
-			player = null
+			Events.disconnect("player_lost_all_energy", self, "_on_Events_player_lost_all_energy")
 			
-			$Boat/AnimationPlayer.play("blink")
+			if not player.is_dead():
+				$Boat/AnimationPlayer.play("blink")
+			
+			player = null
 
 
 func _on_VisibilityNotifier2D_screen_entered() -> void:
@@ -136,3 +150,5 @@ func _on_VisibilityNotifier2D_screen_exited() -> void:
 	hide()
 	
 	set_physics_process(false)
+	
+	Utils.disable_object($Boat/ExitRampShape)

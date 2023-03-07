@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=2]
+[gd_scene load_steps=13 format=2]
 
 [ext_resource path="res://scenes/urumi/urumi.png" type="Texture" id=1]
 [ext_resource path="res://scenes/boats/Boat.tscn" type="PackedScene" id=2]
@@ -73,7 +73,24 @@ tracks/1/keys = {
 }
 
 [sub_resource type="Animation" id=5]
-resource_name = "shock"
+resource_name = "shocked"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Boat/UrumiSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ 12 ]
+}
+
+[sub_resource type="SegmentShape2D" id=7]
+a = Vector2( 32, 4 )
+b = Vector2( 48, -4 )
 
 [sub_resource type="RectangleShape2D" id=3]
 extents = Vector2( 8, 192 )
@@ -104,7 +121,10 @@ playback_speed = 1.2
 anims/RESET = SubResource( 1 )
 anims/blink = SubResource( 4 )
 anims/rowing = SubResource( 2 )
-anims/shock = SubResource( 5 )
+anims/shocked = SubResource( 5 )
+
+[node name="ExitRampShape" type="CollisionShape2D" parent="Boat"]
+shape = SubResource( 7 )
 
 [node name="PlayerDetectionArea2D" type="Area2D" parent="."]
 position = Vector2( -96, 0 )

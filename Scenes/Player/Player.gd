@@ -361,7 +361,7 @@ func stop_hp_timer() -> void:
 
 
 func on_obstacle_hit(damage: float) -> void:
-	if is_dead():
+	if is_dead() and is_on_floor():
 		return
 	
 	reduce_hp(damage)
@@ -377,8 +377,6 @@ func on_obstacle_hit(damage: float) -> void:
 		animation_player.play_dead_animation()
 		
 		_disable_obstacle_collisions()
-		
-		hitbox_area_2d.disable_hitbox()
 	else:
 		if current_state == STATE.SLIDE:
 			animation_player.play_slide_hit_animation()
@@ -747,6 +745,8 @@ func _on_ItemPickUpArea_speed_boost_power_up_detached() -> void:
 
 
 func _on_dead_animation_finished() -> void:
+	Events.emit_signal("player_lost_all_energy")
+	
 	if is_on_floor():
 		_raise_dust(Dust.DUST.SLIDE_LANDING)
 	else:
