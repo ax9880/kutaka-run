@@ -16,7 +16,7 @@ func update_chunks(position_x: float) -> void:
 
 
 func _splash(node: Node) -> void:
-	var node_global_position = node.global_position
+	var node_global_position: Vector2 = node.global_position
 	var node_local_position: Vector2 = tilemap.to_local(node.global_position)
 	var cell_coordinates: Vector2 = tilemap.world_to_map(node_local_position)
 	
@@ -47,12 +47,12 @@ func _on_Area2D_body_exited(body: Node) -> void:
 		body.on_exit_water()
 
 
-func _on_Water_area_entered(area: Area2D):
+func _on_Water_area_entered(area: Area2D) -> void:
 	if area.is_in_group("splashing"):
 		_splash(area)
 
 
-func _on_Water_area_exited(area: Area2D):
+func _on_Water_area_exited(area: Area2D) -> void:
 	if area.is_in_group("splashing"):
 		_splash(area)
 
