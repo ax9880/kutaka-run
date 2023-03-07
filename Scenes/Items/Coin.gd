@@ -77,6 +77,8 @@ func get_extents() -> Vector2:
 
 func transform_into(scene: PackedScene) -> void:
 	if can_transform:
+		can_transform = false
+		
 		animated_sprite.play("transform")
 		item_to_transform_to = scene
 		
