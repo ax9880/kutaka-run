@@ -26,7 +26,9 @@ func _ready() -> void:
 
 
 func _fly_away() -> void:
-	disconnect("animation_finished", self, "_on_Seagull_animation_finished")
+	# Apparently this method can be triggered more than once
+	if is_connected("animation_finished", self, "_on_Seagull_animation_finished"):
+		disconnect("animation_finished", self, "_on_Seagull_animation_finished")
 	
 	play("fly")
 	flying_sound.play()
@@ -40,12 +42,13 @@ func _fly_away() -> void:
 		
 	var flight_time_seconds: float = random.randf_range(2.5, 4.5)
 	
-	var _error = tween.interpolate_property(self, "position",
-					position, Vector2(position.x + position_offset, target_y),
-					flight_time_seconds,
-					Tween.TRANS_SINE, Tween.EASE_IN_OUT)
-	
-	_error = tween.start()
+	if not tween.is_active():
+		var _error = tween.interpolate_property(self, "position",
+						position, Vector2(position.x + position_offset, target_y),
+						flight_time_seconds,
+						Tween.TRANS_SINE, Tween.EASE_IN_OUT)
+		
+		_error = tween.start()
 
 
 func _pick_random_idle_animation() -> void:
