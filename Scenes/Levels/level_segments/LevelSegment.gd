@@ -25,14 +25,15 @@ onready var tilemap_chunk_generator = $TilemapChunkGenerator
 # {key: int, value: Node2D}
 var chunks: Dictionary = {}
 
-
 ## Signals
 signal on_player_entered_level_finish_area
 
 
 func _ready():
-	$EditorGuide.hide()
+	if Events.connect("scene_changed", self, "_on_Events_scene_changed") != OK:
+		printerr("Failed to connect scene_changed signal")
 	
+	$EditorGuide.hide()
 	$EditorGuide.queue_free()
 	
 	if $LevelFinishMarker/DetectionArea2D/CollisionShape2D.disabled:
@@ -114,3 +115,8 @@ func get_scene_width() -> float:
 func _on_LevelFinishMarker_on_player_entered_level_finish_area():
 	emit_signal("on_player_entered_level_finish_area")
 
+
+func _on_Events_scene_changed() -> void:
+	for chunk in chunks.values():
+		if not chunk.is_inside_tree():
+			chunk.queue_free()

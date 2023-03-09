@@ -68,6 +68,8 @@ func change_scene(path: String) -> int:
 		
 		return ERR_CANT_CREATE
 	else:
+		Events.emit_signal("scene_changed")
+		
 		set_process(true)
 		
 		current_scene.queue_free()

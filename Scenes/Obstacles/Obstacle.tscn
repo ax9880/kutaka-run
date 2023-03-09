@@ -40,7 +40,6 @@ position = Vector2( 43, 85 )
 scale = Vector2( 5.3, 9.5 )
 script = ExtResource( 3 )
 
-[connection signal="tree_exiting" from="." to="." method="_on_Obstacle_tree_exiting"]
 [connection signal="area_entered" from="Obstacle/CollisionArea2D" to="." method="_on_CollisionArea2D_area_entered"]
 [connection signal="screen_entered" from="VisibilityNotifier2D" to="." method="_on_VisibilityNotifier2D_screen_entered"]
 [connection signal="screen_exited" from="VisibilityNotifier2D" to="." method="_on_VisibilityNotifier2D_screen_exited"]

@@ -17,6 +17,9 @@ var transformed_into_coins := false
 func _ready() -> void:
 	if can_transform_into_coins:
 		remove_child(coins)
+		
+		if Events.connect("scene_changed", self, "_on_Events_scene_changed") != OK:
+			printerr("Failed to connect scene_changed signal")
 	else:
 		coins.queue_free()
 
@@ -34,7 +37,7 @@ func transform_into_coins() -> void:
 	call_deferred("add_child", coins)
 
 
-func _on_Obstacle_tree_exiting() -> void:
+func _on_Events_scene_changed() -> void:
 	if can_transform_into_coins:
 		if transformed_into_coins:
 			if obstacle != null:
