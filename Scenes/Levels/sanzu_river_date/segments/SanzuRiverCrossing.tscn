@@ -1,9 +1,10 @@
-[gd_scene load_steps=34 format=2]
+[gd_scene load_steps=35 format=2]
 
 [ext_resource path="res://scenes/levels/level_segments/LevelSegment.tscn" type="PackedScene" id=1]
 [ext_resource path="res://scenes/levels/water/Water.tscn" type="PackedScene" id=2]
 [ext_resource path="res://scenes/obstacles/static_obstacles/WoodenPostA.tscn" type="PackedScene" id=3]
 [ext_resource path="res://scenes/obstacles/static_obstacles/WoodenPostB.tscn" type="PackedScene" id=4]
+[ext_resource path="res://scenes/fog/Fog.tscn" type="PackedScene" id=5]
 [ext_resource path="res://scenes/obstacles/static_obstacles/WoodenPostC.tscn" type="PackedScene" id=6]
 [ext_resource path="res://scenes/obstacles/static_obstacles/JaggedRockB.tscn" type="PackedScene" id=7]
 [ext_resource path="res://scenes/obstacles/static_obstacles/JaggedRockA.tscn" type="PackedScene" id=8]
@@ -3338,6 +3339,18 @@ position = Vector2( 7520, 48 )
 
 [node name="ELetter2" parent="." index="1093" instance=ExtResource( 34 )]
 position = Vector2( 7584, 136 )
+
+[node name="Fog" parent="." index="1094" instance=ExtResource( 5 )]
+position = Vector2( 1616, 112 )
+
+[node name="Fog2" parent="." index="1095" instance=ExtResource( 5 )]
+position = Vector2( 3240, 112 )
+
+[node name="Fog3" parent="." index="1096" instance=ExtResource( 5 )]
+position = Vector2( 8688, 112 )
+
+[node name="Fog4" parent="." index="1097" instance=ExtResource( 5 )]
+position = Vector2( 13120, 112 )
 
 [editable path="Water"]
 [editable path="LevelFinishMarker"]
