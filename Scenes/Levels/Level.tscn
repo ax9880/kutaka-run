@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=2]
+[gd_scene load_steps=31 format=2]
 
 [ext_resource path="res://scenes/levels/level_controllers/LevelController.tscn" type="PackedScene" id=1]
 [ext_resource path="res://scenes/levels/sanzu_river_date/levels/PrideTimeLevelControllerC.tscn" type="PackedScene" id=2]
@@ -14,6 +14,7 @@
 [ext_resource path="res://sounds/music/Kutaka_Pride_Time.mp3" type="AudioStream" id=12]
 [ext_resource path="res://sounds/music/Kutaka_Main_Stage.mp3" type="AudioStream" id=13]
 [ext_resource path="res://scenes/generated_resources/ui_elements.png" type="Texture" id=14]
+[ext_resource path="res://scenes/ui/TouchScreenButtonWithLabel.tscn" type="PackedScene" id=15]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 200, 8 )
@@ -513,23 +514,19 @@ __meta__ = {
 }
 
 [node name="TouchControls" type="Control" parent="CanvasLayer/UI"]
+modulate = Color( 1, 1, 1, 0.501961 )
 margin_right = 40.0
 margin_bottom = 40.0
 
-[node name="JumpButton" type="Button" parent="CanvasLayer/UI/TouchControls"]
-modulate = Color( 1, 1, 1, 0.501961 )
-margin_left = 8.0
-margin_top = 136.0
-margin_right = 72.0
-margin_bottom = 174.0
-text = "JUMP"
+[node name="JumpButton" parent="CanvasLayer/UI/TouchControls" instance=ExtResource( 15 )]
+position = Vector2( 8, 136 )
+action = "ui_select"
 
-[node name="SlideButton" type="Button" parent="CanvasLayer/UI/TouchControls"]
-modulate = Color( 1, 1, 1, 0.501961 )
-margin_left = 248.0
-margin_top = 136.0
-margin_right = 312.0
-margin_bottom = 174.0
+[node name="SlideButton" parent="CanvasLayer/UI/TouchControls" instance=ExtResource( 15 )]
+position = Vector2( 248, 136 )
+action = "ui_down"
+
+[node name="Label" parent="CanvasLayer/UI/TouchControls/SlideButton" index="0"]
 text = "SLIDE"
 
 [node name="Timer" type="Timer" parent="."]
@@ -565,10 +562,7 @@ anims/default = SubResource( 6 )
 [connection signal="pressed" from="CanvasLayer/UI/FinishMenu/FinishPanel/TryAgain2" to="." method="_on_TryAgain_pressed"]
 [connection signal="pressed" from="CanvasLayer/UI/FinishMenu/FinishPanel/ContinueButton" to="." method="_on_ContinueButton_pressed"]
 [connection signal="pressed" from="CanvasLayer/UI/FinishMenu/FinishPanel/BackToMainMenu" to="." method="_on_FinishMenu_BackToMainMenu_pressed"]
-[connection signal="button_down" from="CanvasLayer/UI/TouchControls/JumpButton" to="." method="_on_JumpButton_button_down"]
-[connection signal="button_up" from="CanvasLayer/UI/TouchControls/JumpButton" to="." method="_on_JumpButton_button_up"]
-[connection signal="button_down" from="CanvasLayer/UI/TouchControls/SlideButton" to="." method="_on_SlideButton_button_down"]
-[connection signal="button_up" from="CanvasLayer/UI/TouchControls/SlideButton" to="." method="_on_SlideButton_button_up"]
 
 [editable path="LevelController"]
 [editable path="Player"]
+[editable path="CanvasLayer/UI/TouchControls/SlideButton"]
