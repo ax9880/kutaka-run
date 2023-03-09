@@ -1,9 +1,11 @@
-[gd_scene load_steps=3 format=2]
+[gd_scene load_steps=4 format=2]
 
 [ext_resource path="res://scenes/backgrounds/MountainBackground.tscn" type="PackedScene" id=1]
 [ext_resource path="res://scenes/levels/Level.tscn" type="PackedScene" id=2]
+[ext_resource path="res://scenes/levels/story_mode/levels/PrideTimeLevelController.tscn" type="PackedScene" id=3]
 
 [node name="StoryModeLevel" instance=ExtResource( 2 )]
+pride_time_level = ExtResource( 3 )
 
 [node name="MountainBackground" parent="." index="0" instance=ExtResource( 1 )]
 
@@ -12,3 +14,4 @@ frame = 3
 
 [editable path="LevelController"]
 [editable path="Player"]
+[editable path="CanvasLayer/UI/TouchControls/SlideButton"]
