@@ -398,6 +398,8 @@ func on_exit_level_bounds() -> void:
 	
 	reduce_hp(fall_damage)
 	
+	item_pick_up_area.stop_all_power_ups()
+	
 	if is_dead():
 		self.current_state = STATE.DEAD
 	else:

@@ -86,13 +86,6 @@ func pick_up_speed_boost_power_up(speed_multiplier: float) -> void:
 	emit_signal("speed_boost_power_up_picked_up", speed_multiplier)
 
 
-func remove_speed_boost_power_up() -> void:
-	var speed_boost_power_up = attached_power_ups.get("SpeedBoost", null)
-	
-	if speed_boost_power_up != null:
-		speed_boost_power_up.stop()
-
-
 func remove_extra_jump_power_up() -> void:
 	var extra_jump_power_up = attached_power_ups.get("ExtraJump", null)
 	
@@ -144,7 +137,9 @@ func on_detach_speed_boost_power_up() -> void:
 
 func stop_all_power_ups() -> void:
 	for power_up_type in attached_power_ups:
-		attached_power_ups[power_up_type].stop()
+		# Set auto-detach to false because stop() calls a method to detach
+		# the power up from this area and it will mess up the loop
+		attached_power_ups[power_up_type].stop(false)
 	
 	attached_power_ups.clear()
 

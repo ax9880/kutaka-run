@@ -9,9 +9,10 @@ func activate(area: Area2D) -> void:
 	call_deferred("_attach_and_start_effect", area)
 
 
-func stop() -> void:
+func stop(var can_auto_detach: bool = true) -> void:
 	# After attaching, parent is an ItemPickUpArea
-	(get_parent() as ItemPickUpArea).detach_power_up(power_up_type)
+	if can_auto_detach:
+		(get_parent() as ItemPickUpArea).detach_power_up(power_up_type)
 	
 	$AttachableSprite.hide()
 	hide()

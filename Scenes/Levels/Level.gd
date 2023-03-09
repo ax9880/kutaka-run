@@ -316,7 +316,7 @@ func _on_ContinueButton_pressed() -> void:
 	else:
 		next_scene = Configs.get_current_level()
 	
-	# This may behave strangely is the next scene is the title screen
+	# This may behave strangely if the next scene is the title screen
 	# But that would only happen if the last scene is a level
 	if Loader.change_scene(next_scene) == OK:
 		Configs.update_score(score)
@@ -343,22 +343,6 @@ func _on_Player_speed_boost_power_up_picked_up(speed_multiplier: float) -> void:
 
 func _on_Player_speed_boost_power_up_ended() -> void:
 	target_position_2d.speed_boost_multiplier = 1.0
-
-
-func _on_SlideButton_button_up() -> void:
-	Input.action_release("ui_down")
-
-
-func _on_SlideButton_button_down() -> void:
-	Input.action_press("ui_down")
-
-
-func _on_JumpButton_button_down() -> void:
-	Input.action_press("ui_select")
-
-
-func _on_JumpButton_button_up() -> void:
-	Input.action_release("ui_select")
 
 
 func _on_Player_raise_dust(dust_type, current_global_position: Vector2) -> void:
