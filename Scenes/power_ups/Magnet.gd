@@ -63,10 +63,10 @@ func start_effect(_item_pick_up_area: ItemPickUpArea) -> void:
 	$Timer.start()
 
 
-func stop() -> void:
+func stop(var can_auto_detach: bool = true) -> void:
 	set_physics_process(false)
 	
-	.stop()
+	.stop(can_auto_detach)
 
 
 func _on_DetectionArea_area_entered(area: Area2D) -> void:
