@@ -128,6 +128,7 @@ window/size/width=320
 window/size/height=180
 window/size/test_width=960
 window/size/test_height=540
+mouse_cursor/custom_image="res://cursor.png"
 window/stretch/mode="viewport"
 window/stretch/aspect="keep"
 
