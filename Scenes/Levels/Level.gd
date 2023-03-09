@@ -54,6 +54,7 @@ func _ready() -> void:
 	$CanvasLayer/UI/HpBar.max_value = player.max_hp
 	
 	$CanvasLayer/UI/DeadMenu.hide()
+	$CanvasLayer/UI/FinishMenu.hide()
 	
 	$CanvasLayer/UI/ColorRect.hide()
 	
@@ -85,7 +86,7 @@ func _process(_delta: float) -> void:
 
 func _physics_process(_delta: float) -> void:
 	update_player_target_position()
-	
+
 	if not has_player_finished_level:
 		active_level_controller.update_segment_chunks(player.position.x)
 
@@ -369,3 +370,7 @@ func _on_Level_tree_exiting() -> void:
 		level_controller.free()
 	else:
 		pride_time_level_controller.free()
+
+
+func _on_QuickRestartButton_pressed() -> void:
+	_reload_scene()
