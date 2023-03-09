@@ -8,6 +8,8 @@ export(float) var speed_multiplier: float = 2
 func start_effect(item_pick_up_area: ItemPickUpArea) -> void:
 	$Timer.start()
 	
+	$SpeedBoostSoundEffect.play()
+	
 	item_pick_up_area.pick_up_speed_boost_power_up(speed_multiplier)
 
 
