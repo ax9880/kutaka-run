@@ -154,7 +154,6 @@ tracks/0/keys = {
 script = ExtResource( 5 )
 pride_time_level = ExtResource( 2 )
 title_screen = "res://scenes/main_menu/MainMenu.tscn"
-can_show_fps = true
 
 [node name="LevelController" parent="." instance=ExtResource( 1 )]
 segments = [ "res://scenes/levels/level_segments/Floor2.tscn" ]
