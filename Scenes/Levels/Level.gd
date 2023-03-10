@@ -253,6 +253,14 @@ func _on_RightBound_body_entered(body: Node) -> void:
 			
 			$CanvasLayer/UI/FinishMenu/FinishPanel/ScoreLabel.text = "%s: %d" % [tr("SCORE"), score]
 			
+			var current_level_data: LevelData = Configs.current_level_data
+			
+			# To prevent error when playing the level scene independently
+			if current_level_data != null:
+				$CanvasLayer/UI/FinishMenu/FinishPanel/RunningTotalScoreLabel.text = "%s: %d" % [tr("RUNNING_TOTAL_SCORE"), score + Configs.current_level_data.current_score]
+			else:
+				$CanvasLayer/UI/FinishMenu/FinishPanel/RunningTotalScoreLabel.hide()
+			
 			$CanvasLayer/UI/FinishMenu/FinishPanel/ContinueButton.grab_focus()
 			
 			$CanvasLayer/UI/FinishMenu.show()
