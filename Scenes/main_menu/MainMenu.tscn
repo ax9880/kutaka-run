@@ -1,8 +1,14 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene load_steps=7 format=2]
 
 [ext_resource path="res://scenes/main_menu/TitleScreen.tscn" type="PackedScene" id=1]
 [ext_resource path="res://sounds/music/Kutaka_Main_Screen.mp3" type="AudioStream" id=2]
 [ext_resource path="res://scenes/main_menu/MainMenu.gd" type="Script" id=3]
+[ext_resource path="res://scenes/backgrounds/mountain_bg.png" type="Texture" id=4]
+[ext_resource path="res://scenes/levels/foreground_tileset.tres" type="TileSet" id=5]
+
+[sub_resource type="AtlasTexture" id=1]
+atlas = ExtResource( 4 )
+region = Rect2( 0, 0, 512, 180 )
 
 [node name="MainMenu" type="Control"]
 anchor_right = 1.0
@@ -16,6 +22,17 @@ color = Color( 0.407843, 0.176471, 0.172549, 1 )
 __meta__ = {
 "_edit_lock_": true
 }
+
+[node name="Sprite" type="Sprite" parent="."]
+position = Vector2( -64, 0 )
+texture = SubResource( 1 )
+centered = false
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = ExtResource( 5 )
+cell_size = Vector2( 32, 16 )
+format = 1
+tile_data = PoolIntArray( 0, 52, 0, 524290, 17, 0, 524292, 18, 0, 524293, 114, 0, 524294, 114, 0, 524295, 19, 0, 524296, 20, 0, 524297, 18, 0, 720895, 103, 1, 655360, 103, 2, 655361, 103, 2, 655362, 103, 2, 655363, 103, 2, 655364, 103, 2, 655365, 103, 2, 655366, 103, 2, 655367, 103, 2, 655368, 103, 2, 655369, 103, 2, 655370, 103, 3, 786431, 103, 131073, 720896, 103, 131074, 720897, 103, 131074, 720898, 103, 131074, 720899, 103, 131074, 720900, 103, 131074, 720901, 103, 131074, 720902, 103, 131074, 720903, 103, 131074, 720904, 103, 131074, 720905, 103, 131074, 720906, 103, 131075 )
 
 [node name="MenuMusic" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 2 )
