@@ -6,11 +6,9 @@
 [node name="MoriyaTempleLevel" instance=ExtResource( 1 )]
 pride_time_level = ExtResource( 2 )
 
-[node name="LevelController" parent="." index="0"]
+[node name="LevelController" parent="." index="1"]
 segments = [ "res://scenes/levels/story_mode/segments/MoriyaTemple.tscn" ]
-
-[node name="SlideDustAnimatedSprite" parent="Player" index="4"]
-frame = 3
 
 [editable path="LevelController"]
 [editable path="Player"]
+[editable path="CanvasLayer/UI/TouchControls/SlideButton"]
