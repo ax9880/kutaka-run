@@ -28,11 +28,9 @@ void fragment() {
 	// offset goes from 0 to A. If A = 5, then floor() will return integer values between [0, A]
 	screen_uv.x = clamp(0.0, screen_uv.x + SCREEN_PIXEL_SIZE.x * floor(offset), 1.0);
 	
-	vec4 screen_color = textureLod(SCREEN_TEXTURE, screen_uv, DEFAULT_SCREEN_TEXTURE_LOD);
-	
 	vec4 current_color = texture(TEXTURE, UV);
 	
-	COLOR = mix(current_color, screen_color, mix_alpha);
-	
+	// mix(current color, screen color, mix alpha)
+	COLOR = mix(current_color, textureLod(SCREEN_TEXTURE, screen_uv, DEFAULT_SCREEN_TEXTURE_LOD), mix_alpha);
 	COLOR.a = current_color.a;
 }
