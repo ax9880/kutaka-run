@@ -17,6 +17,9 @@ region = Rect2( 512, 0, 512, 180 )
 
 [node name="SanzuRiverBackground" instance=ExtResource( 1 )]
 
+[node name="ColorRect" parent="Control" index="0"]
+color = Color( 0.521569, 0.87451, 0.921569, 1 )
+
 [node name="Sprite" type="Sprite" parent="ParallaxLayer" index="0"]
 texture = SubResource( 1 )
 centered = false

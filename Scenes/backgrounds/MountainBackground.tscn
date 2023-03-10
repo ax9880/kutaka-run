@@ -17,6 +17,9 @@ region = Rect2( 512, 0, 512, 180 )
 
 [node name="MountainBackground" instance=ExtResource( 1 )]
 
+[node name="ColorRect" parent="Control" index="0"]
+color = Color( 0.313726, 0.411765, 0.870588, 1 )
+
 [node name="Sprite2" type="Sprite" parent="ParallaxLayer" index="0"]
 texture = SubResource( 1 )
 centered = false

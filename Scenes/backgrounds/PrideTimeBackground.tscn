@@ -13,6 +13,9 @@ region = Rect2( 0, 180, 512, 180 )
 
 [node name="PrideTimeBackground" instance=ExtResource( 2 )]
 
+[node name="ColorRect" parent="Control" index="0"]
+color = Color( 0.447059, 0.678431, 0.933333, 1 )
+
 [node name="Sprite" type="Sprite" parent="ParallaxLayer" index="0"]
 texture = SubResource( 1 )
 centered = false
