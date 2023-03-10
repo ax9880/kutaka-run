@@ -98,7 +98,7 @@ func _get_chunk(chunks_dict: Dictionary, chunk_index: int) -> Node2D:
 	var chunk = chunks_dict.get(chunk_index, null)
 	
 	if chunk == null:
-		var new_chunk = Node2D.new()
+		var new_chunk = YSort.new()
 		
 		chunks_dict[chunk_index] = new_chunk
 		
