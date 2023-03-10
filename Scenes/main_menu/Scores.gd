@@ -37,7 +37,7 @@ func _update_low_score(label: Label, level_group: String) -> void:
 
 
 func _update_label(label: Label, score: int = LevelData.DEFAULT_SCORE) -> void:
-	if score == LevelData.DEFAULT_SCORE:
+	if score <= 0:
 		label.text = NO_SCORE
 	else:
 		label.text = String(score)
