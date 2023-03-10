@@ -119,6 +119,9 @@ func _disable_object() -> void:
 	Utils.disable_object(shape)
 	
 	monitorable = false
+	
+	if tween.is_active():
+		tween.stop(self)
 
 
 func _free() -> void:
