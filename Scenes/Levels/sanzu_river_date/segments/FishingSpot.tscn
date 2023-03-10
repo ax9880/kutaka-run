@@ -2721,89 +2721,90 @@ position = Vector2( 13240, 56 )
 position = Vector2( 13256, 72 )
 
 [node name="MLetter" parent="." index="882" instance=ExtResource( 32 )]
-position = Vector2( 7208, 88 )
+position = Vector2( 7208, 96 )
 
 [node name="Seagull2" parent="." index="883" instance=ExtResource( 6 )]
 position = Vector2( 472, 152 )
-frame = 3
+frame = 7
 
 [node name="Seagull8" parent="." index="884" instance=ExtResource( 6 )]
 position = Vector2( 1456, 95 )
-frame = 2
+frame = 6
 
 [node name="Seagull9" parent="." index="885" instance=ExtResource( 6 )]
 position = Vector2( 6048, 144 )
-frame = 1
+frame = 5
 
 [node name="Seagull10" parent="." index="886" instance=ExtResource( 6 )]
 position = Vector2( 6072, 144 )
-frame = 1
+frame = 5
 
 [node name="Seagull11" parent="." index="887" instance=ExtResource( 6 )]
 position = Vector2( 7384, 96 )
-frame = 1
+frame = 5
 
 [node name="Seagull12" parent="." index="888" instance=ExtResource( 6 )]
 position = Vector2( 7400, 96 )
-frame = 1
+frame = 5
 
 [node name="Seagull13" parent="." index="889" instance=ExtResource( 6 )]
 position = Vector2( 7424, 96 )
-frame = 1
+frame = 5
 
 [node name="Seagull14" parent="." index="890" instance=ExtResource( 6 )]
 position = Vector2( 7520, 96 )
+frame = 4
 
 [node name="Seagull15" parent="." index="891" instance=ExtResource( 6 )]
 position = Vector2( 7544, 96 )
+frame = 4
 
 [node name="Seagull17" parent="." index="892" instance=ExtResource( 6 )]
 position = Vector2( 9360, 96 )
-frame = 8
+frame = 3
 
 [node name="Seagull18" parent="." index="893" instance=ExtResource( 6 )]
 position = Vector2( 13064, 144 )
-frame = 7
+frame = 2
 
 [node name="Seagull19" parent="." index="894" instance=ExtResource( 6 )]
 position = Vector2( 13088, 144 )
-frame = 7
+frame = 2
 
 [node name="Seagull20" parent="." index="895" instance=ExtResource( 6 )]
 position = Vector2( 13112, 144 )
-frame = 6
+frame = 1
 
 [node name="Seagull23" parent="." index="896" instance=ExtResource( 6 )]
 position = Vector2( 13152, 144 )
-frame = 6
+frame = 1
 
 [node name="Seagull21" parent="." index="897" instance=ExtResource( 6 )]
 position = Vector2( 13040, 129 )
-frame = 6
+frame = 1
 
 [node name="Seagull22" parent="." index="898" instance=ExtResource( 6 )]
 position = Vector2( 13072, 129 )
-frame = 5
 
 [node name="Seagull3" parent="." index="899" instance=ExtResource( 6 )]
 position = Vector2( 264, 144 )
-frame = 2
+frame = 6
 
 [node name="Seagull4" parent="." index="900" instance=ExtResource( 6 )]
 position = Vector2( 288, 144 )
-frame = 2
+frame = 6
 
 [node name="Seagull5" parent="." index="901" instance=ExtResource( 6 )]
 position = Vector2( 352, 144 )
-frame = 1
+frame = 5
 
 [node name="Seagull7" parent="." index="902" instance=ExtResource( 6 )]
 position = Vector2( 376, 144 )
-frame = 1
+frame = 5
 
 [node name="Seagull6" parent="." index="903" instance=ExtResource( 6 )]
 position = Vector2( 328, 144 )
-frame = 1
+frame = 5
 
 [node name="Fog" parent="." index="904" instance=ExtResource( 34 )]
 position = Vector2( 1344, 112 )
