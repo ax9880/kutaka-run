@@ -38,7 +38,9 @@ enum STATE {
 # adjustment is applied to the offset variable (which in turn is applied to the target
 # position) so that the player's position remains the same
 # offset_adjustment = stationary error during speed boost - stationary error without speed boost
-const SPEED_BOOST_OFFSET_ADJUSTMENT = 15.595 - 7.797
+# 17 - 6.8
+# 15.595 - 7.797
+const SPEED_BOOST_OFFSET_ADJUSTMENT: float = 0.0
 
 ## Exported parameters
 # Jump speed
@@ -69,7 +71,7 @@ export(float) var target_x: float = 100 setget set_target_x
 export(float) var max_x_velocity: float = Utils.DEFAULT_PLAYER_VELOCITY_PIXELS_PER_SECOND + 50
 
 # Controller proportional gain
-export(float) var kp: float = 25
+export(float) var kp: float = 25.0
 
 # Max HP/energy
 export(float, 0, 300, 1) var max_hp: int = 100
@@ -87,7 +89,7 @@ export(int) var max_flicker_count: int = 5
 export(float) var velocity_multiplier := 1.0
 
 # Player should be around 2.5 tiles from the left edge of the screen
-export(float) var offset: float = 7
+export(float) var offset: float = 0.0
 
 ## Private members
 
@@ -174,6 +176,8 @@ signal raise_dust(dust_type, current_global_position)
 
 ## Functions
 
+var previous_sprite_position := Vector2.ZERO
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	current_hp = max_hp
@@ -188,9 +192,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if position_label.visible:
-		#position_label.text = "(%.2f, %.2f)" % [position.x, position.y]
-		position_label.text = "%.3f" % [target_x - position.x]
+	previous_sprite_position = $Sprite.global_position
 	
 	match(current_state):
 		STATE.IDLE, STATE.JUMP, STATE.DOUBLE_JUMP, STATE.SLIDE:
@@ -253,6 +255,31 @@ func _physics_process(delta: float) -> void:
 			_control_x_position(delta)
 			
 			_move_player()
+	
+	if position_label.visible:
+		#position_label.text = "(%.2f, %.2f)" % [position.x, position.y]
+		position_label.text = "%.3f" % [target_x - position.x]
+	
+	if speed_boost_velocity_multiplier > 1:
+		var subpixel_position = global_position.floor() - global_position
+		#$Sprite.global_position = global_position.round() + Vector2(5, -8)
+		
+		#$Sprite.position = subpixel_position
+		#$Sprite.position.y -= 8
+		
+		#print("Sub pixel position: ", subpixel_position)
+	else:
+		var subpixel_position = global_position.floor() - global_position
+		#$Sprite.global_position = global_position.floor() + Vector2(2, -8)
+		#$Sprite.position = subpixel_position
+		#$Sprite.position.y -= 7
+		#$Sprite.position.x += round(velocity.x * delta)
+	
+	#print("Position: ", $Sprite.global_position - previous_sprite_position)
+	#print("Velocity: ", velocity)
+	
+	#$Sprite.global_position = global_position.floor()
+	#print("Sprite position: ", $Sprite.global_position)
 
 
 func _is_colliding_with_any_shape() -> bool:
@@ -283,7 +310,6 @@ func _control_x_position(delta: float) -> void:
 		velocity_x = Utils.DEFAULT_PLAYER_VELOCITY_PIXELS_PER_SECOND - 32
 	else:
 		var max_velocity = max_x_velocity * speed_boost_velocity_multiplier
-		
 		velocity_x = clamp(_get_controller_output(error, delta), -max_velocity , max_velocity)
 	
 	velocity.x = velocity_x * velocity_multiplier
@@ -522,8 +548,8 @@ func _control_x_position_on_speed_boost_start() -> void:
 	var target_x_without_offset = target_x - offset
 	offset += SPEED_BOOST_OFFSET_ADJUSTMENT
 	
-	# The value -2 is found by trial and error
-	self.target_x = target_x_without_offset - 2
+	# This value is found by trial and error
+	self.target_x = target_x_without_offset - 3
 	
 	# Control's the position so that in the next frame the player moves
 	# using the new velocity
@@ -535,7 +561,7 @@ func _control_x_position_on_speed_boost_end() -> void:
 	offset -= SPEED_BOOST_OFFSET_ADJUSTMENT
 	
 	# +1 because player seems to fall 1 pixel behind when the speed boost ends
-	self.target_x = target_x_without_offset + 1
+	self.target_x = target_x_without_offset + 2
 	
 	_control_x_position(get_physics_process_delta_time())
 

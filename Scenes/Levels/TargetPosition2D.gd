@@ -11,9 +11,14 @@ var saved_position := Vector2.ZERO
 onready var tween := $Tween
 onready var animation_player := $AnimationPlayer
 
+onready var control_position_x: float = position.x
+
 
 func _physics_process(delta: float) -> void:
-	position.x += velocity * delta * velocity_multiplier * speed_boost_multiplier
+	control_position_x = control_position_x + velocity * delta * velocity_multiplier * speed_boost_multiplier
+	
+	position.x = round(control_position_x)
+	#control_position_x = position.x
 
 
 func lower_speed(is_player_dead: bool = false) -> void:
@@ -36,7 +41,7 @@ func stop(stop_time_seconds: float = 0.5) -> void:
 	tween.interpolate_property(self, "velocity_multiplier",
 			velocity_multiplier, 0.0,
 			stop_time_seconds,
-			Tween.TRANS_SINE, Tween.EASE_IN_OUT)
+			Tween.TRANS_LINEAR, Tween.EASE_IN_OUT)
 	
 	tween.start()
 

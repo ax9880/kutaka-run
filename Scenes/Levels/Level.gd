@@ -78,15 +78,17 @@ func _process(_delta: float) -> void:
 	
 	hp_bar.value = player.current_hp
 	
-	camera.position.x = target_position_2d.position.x - camera_offset
-	
 	if Input.is_action_just_pressed("ui_home"):
 		_reload_scene()
 
 
 func _physics_process(_delta: float) -> void:
 	update_player_target_position()
-
+	
+	camera.target_position = target_position_2d.position.x - camera_offset
+	#camera.target_position = player.position.x - camera_offset
+	#camera.position.x = target_position_2d.position.x - camera_offset
+	
 	if not has_player_finished_level:
 		active_level_controller.update_segment_chunks(player.position.x)
 
@@ -204,7 +206,7 @@ func update_player_target_position() -> void:
 	if has_player_finished_level:
 		player.target_x = $TargetPosition2D/PlayerPositionAfterLevelFinish.global_position.x
 	else:
-		player.target_x = target_position_2d.position.x
+		player.target_x = target_position_2d.control_position_x
 
 
 func _reload_scene() -> void:

@@ -9,3 +9,4 @@ segments = [ "res://scenes/levels/sanzu_river_date/segments/FishingSpot.tscn" ]
 
 [editable path="LevelController"]
 [editable path="Player"]
+[editable path="CanvasLayer/UI/TouchControls/SlideButton"]
