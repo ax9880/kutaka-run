@@ -138,12 +138,12 @@ onready var slide_sound := $AnimationPlayer/SlideSound
 onready var flicker_animation_player := $FlickerAnimationPlayer
 onready var velocity_animation_player := $VelocityAnimationPlayer
 
-onready var slide_dust_animated_sprite := $SlideDustAnimatedSprite
+onready var slide_dust_animated_sprite := $Sprite/SlideDustAnimatedSprite
 
 onready var item_pick_up_area := $ItemPickUpArea
 onready var hitbox_area_2d := $HitboxArea2D
 
-onready var position_label := $PositionLabel
+onready var position_label := $Sprite/PositionLabel
 
 onready var tween := $Tween
 
