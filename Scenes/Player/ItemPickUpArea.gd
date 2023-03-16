@@ -8,6 +8,10 @@ const DEFAULT_PRIDE_TIME_WORD: String = "*********"
 
 export(String) var pride_time_word: String = "PRIDETIME"
 
+# Path to the parent of the attachable sprites. This parent should snap to pixels
+# so that the attached sprite does not jitter
+export(NodePath) var attachable_sprites_parent_node_path
+
 ## Private members
 
 var current_pride_time_word: String = DEFAULT_PRIDE_TIME_WORD
@@ -20,6 +24,8 @@ var attached_power_ups := {}
 
 onready var standing_shape_2d: CollisionShape2D = $StandingShape2D
 onready var sliding_shape_2d: CollisionShape2D = $SlidingShape2D
+
+onready var attachable_sprites_parent: Node2D = get_node(attachable_sprites_parent_node_path)
 
 ## Signals
 
@@ -118,17 +124,23 @@ func attach_power_up(power_up: PowerUp, power_up_type: String) -> bool:
 	
 	power_up.get_parent().remove_child(power_up)
 	power_up.position = Vector2.ZERO
-	add_child(power_up)
+	attachable_sprites_parent.add_child(power_up)
 	
 	attached_power_ups[power_up_type] = power_up
 	
 	return true
 
 
-# This method is called by an attachable power up on the parent (this object)
-# in the AttachablePowerUp.stop() method
-func detach_power_up(power_up_type: String) -> void:
-	var _is_present = attached_power_ups.erase(power_up_type)
+# This method is invoked when an AttachablePowerUp emits the "detached" signal
+# in its stop() method
+func detach_power_up(power_up: PowerUp, power_up_type: String) -> void:
+	var is_present: bool = attached_power_ups.erase(power_up_type)
+	
+	if is_present:
+		attachable_sprites_parent.remove_child(power_up)
+		
+		if power_up_type == "SpeedBoost":
+			on_detach_speed_boost_power_up()
 
 
 func on_detach_speed_boost_power_up() -> void:
@@ -149,3 +161,7 @@ func stop_all_power_ups() -> void:
 # can be only monitorable and they don't have to be monitoring
 func _on_ItemPickUpArea_area_entered(area: Area2D) -> void:
 	pick_up_item(area)
+
+
+func _on_AttachablePowerUp_detached(power_up: PowerUp, power_up_type: String) -> void:
+	detach_power_up(power_up, power_up_type)
