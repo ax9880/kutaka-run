@@ -28,13 +28,24 @@ func transform_into_coins() -> void:
 	if !can_transform_into_coins:
 		return
 	
+	if transformed_into_coins:
+		return
+	
 	transformed_into_coins = true
 	
 	obstacle.hide()
 	call_deferred("remove_child", obstacle)
 	
+	call_deferred("_add_coins")
+
+
+func _add_coins() -> void:
+	add_child(coins)
+	
 	coins.show()
-	call_deferred("add_child", coins)
+	
+	for coin in coins:
+		coin.play_appear_animation()
 
 
 func _on_Events_scene_changed() -> void:

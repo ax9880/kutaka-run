@@ -42,7 +42,7 @@ var is_picked_up := false
 func _ready() -> void:
 	_disable_object()
 	
-	play_appear_animation()
+	play_default_animation()
 
 
 func play_default_animation() -> void:
@@ -50,6 +50,8 @@ func play_default_animation() -> void:
 
 
 func play_appear_animation() -> void:
+	_connect_animation_finished_signal()
+	
 	animated_sprite.play("appear")
 
 
@@ -82,8 +84,12 @@ func transform_into(scene: PackedScene) -> void:
 		animated_sprite.play("transform")
 		item_to_transform_to = scene
 		
-		if not animated_sprite.is_connected("animation_finished", self, "_on_AnimatedSprite_animation_finished"):
-			var _error = animated_sprite.connect("animation_finished", self, "_on_AnimatedSprite_animation_finished")
+		_connect_animation_finished_signal()
+
+
+func _connect_animation_finished_signal() -> void:
+	if not animated_sprite.is_connected("animation_finished", self, "_on_AnimatedSprite_animation_finished"):
+		var _error = animated_sprite.connect("animation_finished", self, "_on_AnimatedSprite_animation_finished")
 
 
 # Free the object after the fade out is complete
@@ -105,6 +111,7 @@ func _on_AnimatedSprite_animation_finished():
 		get_parent().add_child(scene)
 		
 		scene.position = position
+		scene.play_appear_animation()
 		
 		animated_sprite.stop()
 		
