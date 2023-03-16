@@ -109,8 +109,37 @@ func show_menu_on_death() -> void:
 	$CanvasLayer/UI/DeadMenu/DeadPanel/TryAgain.grab_focus()
 	
 	$CanvasLayer/UI/DeadMenu.show()
+	_show_menu_background()
 	
 	touch_controls.hide()
+
+
+func show_finish_menu() -> void:
+	$AnimationPlayer.play("fade out music")
+	
+	player.propagate_call("set_physics_process", [false])
+	
+	$CanvasLayer/UI/FinishMenu/FinishPanel/ScoreLabel.text = "%s: %d" % [tr("SCORE"), score]
+	
+	var current_level_data: LevelData = Configs.current_level_data
+	
+	# To prevent error when playing the level scene independently
+	if current_level_data != null:
+		$CanvasLayer/UI/FinishMenu/FinishPanel/RunningTotalScoreLabel.text = "%s: %d" % [tr("RUNNING_TOTAL_SCORE"), score + Configs.current_level_data.current_score]
+	else:
+		$CanvasLayer/UI/FinishMenu/FinishPanel/RunningTotalScoreLabel.hide()
+	
+	$CanvasLayer/UI/FinishMenu/FinishPanel/ContinueButton.grab_focus()
+	
+	$CanvasLayer/UI/FinishMenu.show()
+	
+	_show_menu_background()
+	
+	touch_controls.hide()
+
+
+func _show_menu_background() -> void:
+	$CanvasLayer/UI/ColorRect.show()
 
 
 func _show_touch_controls() -> void:
@@ -249,25 +278,7 @@ func _on_RightBound_body_entered(body: Node) -> void:
 	if body.is_in_group("player"):
 		if not is_pride_time_active:
 			# Show the finish menu
-			$AnimationPlayer.play("fade out music")
-			
-			player.propagate_call("set_physics_process", [false])
-			
-			$CanvasLayer/UI/FinishMenu/FinishPanel/ScoreLabel.text = "%s: %d" % [tr("SCORE"), score]
-			
-			var current_level_data: LevelData = Configs.current_level_data
-			
-			# To prevent error when playing the level scene independently
-			if current_level_data != null:
-				$CanvasLayer/UI/FinishMenu/FinishPanel/RunningTotalScoreLabel.text = "%s: %d" % [tr("RUNNING_TOTAL_SCORE"), score + Configs.current_level_data.current_score]
-			else:
-				$CanvasLayer/UI/FinishMenu/FinishPanel/RunningTotalScoreLabel.hide()
-			
-			$CanvasLayer/UI/FinishMenu/FinishPanel/ContinueButton.grab_focus()
-			
-			$CanvasLayer/UI/FinishMenu.show()
-			
-			touch_controls.hide()
+			show_finish_menu()
 
 
 func _on_body_touched_bounds(body: Node) -> void:
