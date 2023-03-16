@@ -40,7 +40,7 @@ enum STATE {
 # offset_adjustment = stationary error during speed boost - stationary error without speed boost
 # 17 - 6.8
 # 15.595 - 7.797
-const SPEED_BOOST_OFFSET_ADJUSTMENT: float = 0.0
+const SPEED_BOOST_OFFSET_ADJUSTMENT: float = 5.504
 
 ## Exported parameters
 # Jump speed
@@ -80,7 +80,7 @@ export(float, 0, 300, 1) var max_hp: int = 100
 export(float, 0, 10, 1) var hp_loss_rate: float = 2
 
 # Damage when falling or being left behind
-export(float, 0, 40, 1) var fall_damage: float = 5
+export(float, 0, 40, 1) var fall_damage: float = 20
 
 # Number of times that the flicker animation will play. The player is invulnerable
 # to obstacles while this animation is playing
@@ -260,26 +260,8 @@ func _physics_process(delta: float) -> void:
 		#position_label.text = "(%.2f, %.2f)" % [position.x, position.y]
 		position_label.text = "%.3f" % [target_x - position.x]
 	
-	if speed_boost_velocity_multiplier > 1:
-		var subpixel_position = global_position.floor() - global_position
-		#$Sprite.global_position = global_position.round() + Vector2(5, -8)
-		
-		#$Sprite.position = subpixel_position
-		#$Sprite.position.y -= 8
-		
-		#print("Sub pixel position: ", subpixel_position)
-	else:
-		var subpixel_position = global_position.floor() - global_position
-		#$Sprite.global_position = global_position.floor() + Vector2(2, -8)
-		#$Sprite.position = subpixel_position
-		#$Sprite.position.y -= 7
-		#$Sprite.position.x += round(velocity.x * delta)
-	
-	#print("Position: ", $Sprite.global_position - previous_sprite_position)
-	#print("Velocity: ", velocity)
-	
-	#$Sprite.global_position = global_position.floor()
-	#print("Sprite position: ", $Sprite.global_position)
+	var subpixel_position = global_position.floor() - global_position
+	$Sprite.position = subpixel_position - Vector2(0, 7)
 
 
 func _is_colliding_with_any_shape() -> bool:
@@ -309,7 +291,8 @@ func _control_x_position(delta: float) -> void:
 	if in_water:
 		velocity_x = Utils.DEFAULT_PLAYER_VELOCITY_PIXELS_PER_SECOND - 32
 	else:
-		var max_velocity = max_x_velocity * speed_boost_velocity_multiplier
+		var max_velocity: float = max_x_velocity * speed_boost_velocity_multiplier
+		
 		velocity_x = clamp(_get_controller_output(error, delta), -max_velocity , max_velocity)
 	
 	velocity.x = velocity_x * velocity_multiplier
@@ -549,7 +532,7 @@ func _control_x_position_on_speed_boost_start() -> void:
 	offset += SPEED_BOOST_OFFSET_ADJUSTMENT
 	
 	# This value is found by trial and error
-	self.target_x = target_x_without_offset - 3
+	self.target_x = target_x_without_offset - 5.0
 	
 	# Control's the position so that in the next frame the player moves
 	# using the new velocity
@@ -561,9 +544,10 @@ func _control_x_position_on_speed_boost_end() -> void:
 	offset -= SPEED_BOOST_OFFSET_ADJUSTMENT
 	
 	# +1 because player seems to fall 1 pixel behind when the speed boost ends
-	self.target_x = target_x_without_offset + 2
+	self.target_x = target_x_without_offset + 1.0
 	
-	_control_x_position(get_physics_process_delta_time())
+	# After snapping camera to pixels this is no longer needed
+	#_control_x_position(get_physics_process_delta_time())
 
 
 ## State management

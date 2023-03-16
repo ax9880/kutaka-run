@@ -159,11 +159,6 @@ title_screen = "res://scenes/main_menu/MainMenu.tscn"
 [node name="LevelController" parent="." instance=ExtResource( 1 )]
 segments = [ "res://scenes/levels/level_segments/Floor3.tscn" ]
 
-[node name="Player" parent="." instance=ExtResource( 4 )]
-position = Vector2( 75, 96 )
-fall_damage = 20.0
-offset = 12.0
-
 [node name="TargetPosition2D" type="Position2D" parent="."]
 position = Vector2( 75, 0 )
 script = ExtResource( 8 )
@@ -248,6 +243,10 @@ position = Vector2( 381, 0 )
 __meta__ = {
 "_edit_lock_": true
 }
+
+[node name="Player" parent="." instance=ExtResource( 4 )]
+position = Vector2( 75, 96 )
+offset = 12.0
 
 [node name="Camera2D" type="Camera2D" parent="."]
 anchor_mode = 0
@@ -554,6 +553,9 @@ anims/default = SubResource( 6 )
 
 [connection signal="tree_exiting" from="." to="." method="_on_Level_tree_exiting"]
 [connection signal="on_player_finished_level" from="LevelController" to="." method="_on_LevelController_on_player_finished_level"]
+[connection signal="body_entered" from="TargetPosition2D/Bounds/LowerBound" to="." method="_on_LowerBound_body_entered"]
+[connection signal="body_entered" from="TargetPosition2D/Bounds/LeftBound" to="." method="_on_LeftBound_body_entered"]
+[connection signal="body_entered" from="TargetPosition2D/Bounds/RightBound" to="." method="_on_RightBound_body_entered"]
 [connection signal="hit" from="Player" to="." method="_on_Player_hit"]
 [connection signal="item_picked_up" from="Player" to="." method="_on_Player_item_picked_up"]
 [connection signal="lost_all_energy" from="Player" to="." method="_on_Player_lost_all_energy"]
@@ -562,9 +564,6 @@ anims/default = SubResource( 6 )
 [connection signal="speed_boost_power_up_ended" from="Player" to="." method="_on_Player_speed_boost_power_up_ended"]
 [connection signal="speed_boost_power_up_picked_up" from="Player" to="." method="_on_Player_speed_boost_power_up_picked_up"]
 [connection signal="letter_picked_up" from="Player/ItemPickUpArea" to="." method="_on_ItemPickUpArea_letter_picked_up"]
-[connection signal="body_entered" from="TargetPosition2D/Bounds/LowerBound" to="." method="_on_LowerBound_body_entered"]
-[connection signal="body_entered" from="TargetPosition2D/Bounds/LeftBound" to="." method="_on_LeftBound_body_entered"]
-[connection signal="body_entered" from="TargetPosition2D/Bounds/RightBound" to="." method="_on_RightBound_body_entered"]
 [connection signal="pressed" from="CanvasLayer/UI/QuickRestartButton" to="." method="_on_QuickRestartButton_pressed"]
 [connection signal="pressed" from="CanvasLayer/UI/DeadMenu/DeadPanel/TryAgain" to="." method="_on_TryAgain_pressed"]
 [connection signal="pressed" from="CanvasLayer/UI/DeadMenu/DeadPanel/BackToMainMenu" to="." method="_on_BackToMainMenu_pressed"]
