@@ -9,9 +9,6 @@ pride_time_level = ExtResource( 3 )
 
 [node name="MountainBackground" parent="." index="0" instance=ExtResource( 1 )]
 
-[node name="SlideDustAnimatedSprite" parent="Player" index="4"]
-frame = 3
-
 [editable path="LevelController"]
 [editable path="Player"]
 [editable path="CanvasLayer/UI/TouchControls/SlideButton"]

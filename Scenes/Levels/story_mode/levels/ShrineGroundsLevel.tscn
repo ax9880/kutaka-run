@@ -11,3 +11,4 @@ segments = [ "res://scenes/levels/story_mode/segments/ShrineGrounds.tscn" ]
 
 [editable path="LevelController"]
 [editable path="Player"]
+[editable path="CanvasLayer/UI/TouchControls/SlideButton"]

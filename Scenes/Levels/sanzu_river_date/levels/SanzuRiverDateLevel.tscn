@@ -10,8 +10,6 @@
 [node name="LevelController" parent="." index="1"]
 segments = [ "res://scenes/levels/sanzu_river_date/segments/SanzuWaterfront.tscn" ]
 
-[node name="SlideDustAnimatedSprite" parent="Player" index="4"]
-frame = 2
-
 [editable path="LevelController"]
 [editable path="Player"]
+[editable path="CanvasLayer/UI/TouchControls/SlideButton"]
