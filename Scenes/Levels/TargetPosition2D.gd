@@ -51,3 +51,4 @@ func save_position() -> void:
 
 func return_to_saved_position() -> void:
 	position = saved_position
+	control_position_x = position.x
