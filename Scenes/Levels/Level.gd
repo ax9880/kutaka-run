@@ -278,7 +278,6 @@ func _on_LeftBound_body_entered(body: Node) -> void:
 func _on_RightBound_body_entered(body: Node) -> void:
 	if body.is_in_group("player"):
 		if not is_pride_time_active:
-			# Show the finish menu
 			show_finish_menu()
 
 
