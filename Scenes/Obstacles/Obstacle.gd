@@ -44,7 +44,7 @@ func _add_coins() -> void:
 	
 	coins.show()
 	
-	for coin in coins:
+	for coin in coins.get_children():
 		coin.play_appear_animation()
 
 
