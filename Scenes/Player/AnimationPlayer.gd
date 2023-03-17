@@ -1,5 +1,10 @@
 extends AnimationPlayer
 
+const DEFAULT_PLAYBACK_SPEED_MULTIPLIER: float = 1.0
+
+const WATER_PLAYBACK_SPEED_MULTIPLIER: float = 0.75
+const SPEED_BOOST_PLAYBACK_SPEED_MULTIPLIER: float = 1.5
+
 # Possible run animations. "Run" appears more times so that it is more likely
 # to happen
 var run_animations = ["run", "run", "run with blink", "run with bird jump"]
@@ -7,12 +12,16 @@ var run_animations = ["run", "run", "run with blink", "run with bird jump"]
 # Random number generator
 var random: RandomNumberGenerator = RandomNumberGenerator.new()
 
+var water_playback_speed_multiplier: float = DEFAULT_PLAYBACK_SPEED_MULTIPLIER
+var speed_boost_playback_speed_multiplier: float = DEFAULT_PLAYBACK_SPEED_MULTIPLIER
+
 ## On ready
 onready var jump_sound: AudioStreamPlayer = $JumpSound
 
 onready var hit_sound: AudioStreamPlayer = $HitSound
 
 onready var default_playback_speed = playback_speed
+
 
 func _ready():
 	random.randomize()
@@ -129,12 +138,32 @@ func on_slide_landing_animation_finished() -> void:
 	pass
 
 
+func on_water_enter() -> void:
+	water_playback_speed_multiplier = WATER_PLAYBACK_SPEED_MULTIPLIER
+	
+	update_playback_speed()
+
+
+func on_water_exit() -> void:
+	water_playback_speed_multiplier = DEFAULT_PLAYBACK_SPEED_MULTIPLIER
+	
+	update_playback_speed()
+
+
 func on_speed_boost_start() -> void:
-	# Sets the speed for all the animations because, while using play() can set
-	# the speed for specific animations, queue() does not support this feature,
-	# so queued animations will run at normal speed
-	playback_speed *= 1.5
+	speed_boost_playback_speed_multiplier = SPEED_BOOST_PLAYBACK_SPEED_MULTIPLIER
+	
+	update_playback_speed()
 
 
 func on_speed_boost_end() -> void:
-	playback_speed = default_playback_speed
+	speed_boost_playback_speed_multiplier = DEFAULT_PLAYBACK_SPEED_MULTIPLIER
+	
+	update_playback_speed()
+
+
+# Sets the speed for all the animations because, while using play() can set
+# the speed for specific animations, queue() does not support this feature,
+# so queued animations will run at normal speed
+func update_playback_speed() -> void:
+	playback_speed = default_playback_speed * water_playback_speed_multiplier * speed_boost_playback_speed_multiplier

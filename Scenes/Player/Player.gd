@@ -290,7 +290,7 @@ func _control_x_position(delta: float) -> void:
 	var velocity_x := 0.0
 	
 	if in_water:
-		velocity_x = Utils.DEFAULT_PLAYER_VELOCITY_PIXELS_PER_SECOND - 32
+		velocity_x = (Utils.DEFAULT_PLAYER_VELOCITY_PIXELS_PER_SECOND - 32.0) * speed_boost_velocity_multiplier
 	else:
 		var max_velocity: float = max_x_velocity * speed_boost_velocity_multiplier
 		
@@ -437,14 +437,13 @@ func activate_invulnerability() -> void:
 func on_enter_water() -> void:
 	in_water = true
 	
-	# FIXME: This conflicts with speed boost
-	animation_player.playback_speed = 0.75
+	animation_player.on_water_enter()
 
 
 func on_exit_water() -> void:
 	in_water = false
 	
-	animation_player.playback_speed = animation_player.default_playback_speed
+	animation_player.on_water_exit()
 
 
 func on_pride_time_ended() -> void:
@@ -520,7 +519,6 @@ func _disable_physics_collisions() -> void:
 
 
 func _disable_obstacle_collisions() -> void:
-	# TODO: Move layer bits to constants
 	hitbox_area_2d.disable_hitbox()
 
 
