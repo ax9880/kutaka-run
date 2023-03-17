@@ -13,9 +13,8 @@ onready var animation_player := $AnimationPlayer
 
 onready var control_position_x: float = position.x
 
-
 func _physics_process(delta: float) -> void:
-	control_position_x += (velocity * delta * velocity_multiplier * speed_boost_multiplier)
+	control_position_x += delta * (velocity * velocity_multiplier * speed_boost_multiplier)
 	
 	position.x = round(control_position_x)
 
