@@ -18,6 +18,8 @@ var controlled_items := []
 
 var is_queued_to_stop := false
 
+var item_pick_up_area: ItemPickUpArea = null
+
 
 func _ready() -> void:
 	set_physics_process(false)
@@ -41,7 +43,7 @@ func _physics_process(delta: float) -> void:
 			
 			if can_disable_item_collisions:
 				if global_position.distance_squared_to(item.global_position) < distance_to_pick_up_area_squared:
-					get_parent().pick_up_item(item)
+					item_pick_up_area.pick_up_item(item)
 	
 	controlled_items = items_controlled_this_frame
 	
@@ -61,6 +63,8 @@ func start_effect(_item_pick_up_area: ItemPickUpArea) -> void:
 	set_physics_process(true)
 	
 	$Timer.start()
+	
+	item_pick_up_area = _item_pick_up_area
 
 
 func stop(var can_auto_detach: bool = true) -> void:
