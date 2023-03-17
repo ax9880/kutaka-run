@@ -1,5 +1,7 @@
 extends AnimatedSprite
 
+class_name Seagull
+
 export(float) var target_x: float = 180
 export(float) var target_y: float = -320
 

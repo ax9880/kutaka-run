@@ -81,14 +81,13 @@ func _can_partition(node: Node2D) -> bool:
 	if node is Coin:
 		# Don't partition an item that is animated or it will go out of sync
 		# with other items
+		
 		return not node.animated_sprite.frames.get_animation_loop("default")
 	
 	if node is Obstacle and not (node is ActivatedObstacle):
 		return true
 	
-	# Seagull, Boat
-	# FIXME: Not reliable. Add class_name to those objects, or add them to a chunk
-	if node is AnimatedSprite or node is StaticBody2D:
+	if node is Seagull or node is Boat:
 		return true
 	
 	return false

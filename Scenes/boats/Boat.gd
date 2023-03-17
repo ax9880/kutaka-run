@@ -1,5 +1,7 @@
 extends StaticBody2D
 
+class_name Boat
+
 # Offset can be max 2 pixels before it affects the player's movement
 export var max_offset: float = 2
 export var sink_duration_seconds: float = 0.1
