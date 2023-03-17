@@ -25,7 +25,7 @@ export(bool) var can_free := false
 ## Onready
 onready var tween := $Tween
 
-onready var animated_sprite := $AnimatedSprite
+onready var animated_sprite: AnimatedSprite = $AnimatedSprite
 
 onready var shape := $CollisionShape2D
 
@@ -43,6 +43,8 @@ func _ready() -> void:
 	_disable_object()
 	
 	play_default_animation()
+	
+	animated_sprite.frame = 0
 
 
 func play_default_animation() -> void:
@@ -148,9 +150,6 @@ func _on_VisibilityNotifier2D_screen_entered():
 
 func _on_VisibilityNotifier2D_screen_exited():
 	_disable_object()
-	
-	if animated_sprite.animation != "appear":
-		animated_sprite.stop()
 
 
 func disable_shape() -> void:
