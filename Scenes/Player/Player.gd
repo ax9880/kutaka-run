@@ -527,31 +527,8 @@ func _disable_obstacle_collisions() -> void:
 func _enable_obstacle_collisions() -> void:
 	hitbox_area_2d.enable_hitbox()
 
-
-func _control_x_position_on_speed_boost_start() -> void:
-	var target_x_without_offset: float = target_x - offset
-	offset += SPEED_BOOST_OFFSET_ADJUSTMENT
-	
-	# This value is found by trial and error
-	self.target_x = target_x_without_offset - 5.0
-	
-	# Control's the position so that in the next frame the player moves
-	# using the new velocity
-	#_control_x_position(get_physics_process_delta_time())
-
-
-func _control_x_position_on_speed_boost_end() -> void:
-	var target_x_without_offset: float = target_x - offset 
-	offset = default_offset
-	
-	# +1 because player seems to fall 1 pixel behind when the speed boost ends
-	self.target_x = target_x_without_offset + 1.0
-	
-	# After snapping camera to pixels this is no longer needed
-	#_control_x_position(get_physics_process_delta_time())
-
-
 ## State management
+
 
 # Chooses the next state depending on player input and the state of the kinematic body.
 func _pick_next_state() -> void:
@@ -741,7 +718,7 @@ func _on_ItemPickUpArea_speed_boost_power_up_picked_up(speed_multiplier) -> void
 	
 	speed_boost_velocity_multiplier = speed_multiplier
 	
-	_control_x_position_on_speed_boost_start()
+	offset += SPEED_BOOST_OFFSET_ADJUSTMENT
 	
 	animation_player.on_speed_boost_start()
 	
@@ -752,7 +729,7 @@ func _on_ItemPickUpArea_speed_boost_power_up_detached() -> void:
 	
 	speed_boost_velocity_multiplier = 1.0
 	
-	_control_x_position_on_speed_boost_end()
+	offset = default_offset
 	
 	animation_player.on_speed_boost_end()
 
