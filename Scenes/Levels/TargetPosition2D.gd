@@ -2,6 +2,8 @@ extends Position2D
 
 export(float) var velocity_multiplier: float = 1.0
 
+export(bool) var can_round_position: bool = false
+
 var velocity: float = Utils.DEFAULT_PLAYER_VELOCITY * Utils.TILE_SIZE
 
 var speed_boost_multiplier: float = 1.0
@@ -13,10 +15,14 @@ onready var animation_player := $AnimationPlayer
 
 onready var control_position_x: float = position.x
 
+
 func _physics_process(delta: float) -> void:
 	control_position_x += delta * (velocity * velocity_multiplier * speed_boost_multiplier)
 	
-	position.x = round(control_position_x)
+	if can_round_position:
+		position.x = round(control_position_x)
+	else:
+		position.x = control_position_x
 
 
 func lower_speed(is_player_dead: bool = false) -> void:

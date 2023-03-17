@@ -36,6 +36,7 @@ var state = STATE.WAITING
 ## Onready
 onready var tween := $Tween
 
+
 func _ready() -> void:
 	$Boat/AnimationPlayer.play("blink")
 	
