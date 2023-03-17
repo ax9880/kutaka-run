@@ -39,8 +39,7 @@ enum STATE {
 # position) so that the player's position remains the same
 # offset_adjustment = stationary error during speed boost - stationary error without speed boost
 # 17 - 6.8
-# 15.595 - 7.797
-const SPEED_BOOST_OFFSET_ADJUSTMENT: float = 5.504
+const SPEED_BOOST_OFFSET_ADJUSTMENT: float = 15.595 - 7.797
 
 ## Exported parameters
 # Jump speed
@@ -128,6 +127,8 @@ var can_raise_dust_after_falling_to_ground := false
 var is_jumping := false
 
 ## Onready
+
+onready var sprite: Sprite = $Sprite
 
 onready var standing_collision_shape_2d := $CollisionShape2D
 onready var sliding_collision_shape_2d := $SlidingCollisionShape2D
@@ -259,9 +260,6 @@ func _physics_process(delta: float) -> void:
 	if position_label.visible:
 		#position_label.text = "(%.2f, %.2f)" % [position.x, position.y]
 		position_label.text = "%.3f" % [target_x - position.x]
-	
-	var subpixel_position = global_position.floor() - global_position
-	$Sprite.position = subpixel_position - Vector2(0, 7)
 
 
 func _is_colliding_with_any_shape() -> bool:
@@ -532,7 +530,7 @@ func _control_x_position_on_speed_boost_start() -> void:
 	offset += SPEED_BOOST_OFFSET_ADJUSTMENT
 	
 	# This value is found by trial and error
-	self.target_x = target_x_without_offset - 5.0
+	self.target_x = target_x_without_offset - 2.0
 	
 	# Control's the position so that in the next frame the player moves
 	# using the new velocity
@@ -547,7 +545,7 @@ func _control_x_position_on_speed_boost_end() -> void:
 	self.target_x = target_x_without_offset + 1.0
 	
 	# After snapping camera to pixels this is no longer needed
-	#_control_x_position(get_physics_process_delta_time())
+	_control_x_position(get_physics_process_delta_time())
 
 
 ## State management
