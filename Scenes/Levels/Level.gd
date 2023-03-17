@@ -86,8 +86,6 @@ func _physics_process(_delta: float) -> void:
 	update_player_target_position()
 	
 	camera.target_position = target_position_2d.position.x - camera_offset
-	#camera.target_position = player.position.x - camera_offset
-	#camera.position.x = target_position_2d.position.x - camera_offset
 	
 	if not has_player_finished_level:
 		active_level_controller.update_segment_chunks(player.position.x)
