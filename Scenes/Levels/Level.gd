@@ -68,7 +68,10 @@ func _ready() -> void:
 	
 	if offset > 0:
 		target_position_2d.position.x += offset
+		target_position_2d.control_position_x = target_position_2d.position.x
+		
 		player.position.x += offset
+		
 		active_level_controller.update_segment_chunks(player.position.x)
 
 
