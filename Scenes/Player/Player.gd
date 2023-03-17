@@ -155,6 +155,8 @@ onready var landing_sound := $LandingSound
 
 onready var default_max_x_velocity := max_x_velocity
 
+onready var default_offset: float = offset
+
 ## Signals
 
 # Signal emitted when the player picks up an item with a given score
@@ -527,7 +529,7 @@ func _enable_obstacle_collisions() -> void:
 
 
 func _control_x_position_on_speed_boost_start() -> void:
-	var target_x_without_offset = target_x - offset
+	var target_x_without_offset: float = target_x - offset
 	offset += SPEED_BOOST_OFFSET_ADJUSTMENT
 	
 	# This value is found by trial and error
@@ -539,8 +541,8 @@ func _control_x_position_on_speed_boost_start() -> void:
 
 
 func _control_x_position_on_speed_boost_end() -> void:
-	var target_x_without_offset = target_x - offset 
-	offset -= SPEED_BOOST_OFFSET_ADJUSTMENT
+	var target_x_without_offset: float = target_x - offset 
+	offset = default_offset
 	
 	# +1 because player seems to fall 1 pixel behind when the speed boost ends
 	self.target_x = target_x_without_offset + 1.0
