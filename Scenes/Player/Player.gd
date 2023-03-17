@@ -39,7 +39,8 @@ enum STATE {
 # position) so that the player's position remains the same
 # offset_adjustment = stationary error during speed boost - stationary error without speed boost
 # 17 - 6.8
-const SPEED_BOOST_OFFSET_ADJUSTMENT: float = 15.595 - 7.797
+# 15.595 - 7.797
+const SPEED_BOOST_OFFSET_ADJUSTMENT: float = 5.504
 
 ## Exported parameters
 # Jump speed
@@ -88,7 +89,7 @@ export(int) var max_flicker_count: int = 5
 export(float) var velocity_multiplier := 1.0
 
 # Player should be around 2.5 tiles from the left edge of the screen
-export(float) var offset: float = 0.0
+export(float) var offset: float = 7.0
 
 ## Private members
 
@@ -530,11 +531,11 @@ func _control_x_position_on_speed_boost_start() -> void:
 	offset += SPEED_BOOST_OFFSET_ADJUSTMENT
 	
 	# This value is found by trial and error
-	self.target_x = target_x_without_offset - 2.0
+	self.target_x = target_x_without_offset - 5.0
 	
 	# Control's the position so that in the next frame the player moves
 	# using the new velocity
-	_control_x_position(get_physics_process_delta_time())
+	#_control_x_position(get_physics_process_delta_time())
 
 
 func _control_x_position_on_speed_boost_end() -> void:
@@ -545,7 +546,7 @@ func _control_x_position_on_speed_boost_end() -> void:
 	self.target_x = target_x_without_offset + 1.0
 	
 	# After snapping camera to pixels this is no longer needed
-	_control_x_position(get_physics_process_delta_time())
+	#_control_x_position(get_physics_process_delta_time())
 
 
 ## State management
