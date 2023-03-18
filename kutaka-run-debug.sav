@@ -1,0 +1,10 @@
+[]
+
+levels={
+"sanzu_river_date": Object(Reference,"script":Resource( "res://scenes/configs/LevelData.gd"),"level_group":"sanzu_river_date","current_level":1,"current_score":0,"high_score":-1,"low_score":-1)
+
+}
+has_touch_controls=true
+audio_bus_volumes={
+"Music": 0.45
+}

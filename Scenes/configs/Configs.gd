@@ -1,6 +1,5 @@
 extends Node
 
-
 ## Public constants
 const STORY_MODE_LEVEL_GROUP: String = "story_mode"
 const SANZU_RIVER_DATE_LEVEL_GROUP: String = "sanzu_river_date"
@@ -12,6 +11,8 @@ const _DEFAULT_SECTION: String = ""
 
 const _AUDIO_BUS_VOLUMES_KEY: String = "audio_bus_volumes"
 const _TOUCH_CONTROLS_KEY: String = "has_touch_controls"
+
+const _PASSWORD: String = "#iDg*Wn813aZG0XB$1us13B8QEYrA7gkt1^lu9JXHflJLJBy"
 
 ## Exports
 
@@ -54,7 +55,7 @@ var current_level_data: LevelData = null
 
 
 func load_configs_into_globals() -> void:
-	var error = config_file.load(get_configs_file_path())
+	var error = config_file.load(get_config_file_path())
 	
 	if error != OK:
 		return
@@ -130,9 +131,12 @@ func update_level_data(level_data: LevelData) -> void:
 
 
 func save_configs() -> void:
-	# TODO: If debug, save in plaintext, otherwise save with password
-	if config_file.save(get_configs_file_path()) != OK:
-		push_warning("Could not save configs file")
+	if OS.is_debug_build():
+		if config_file.save(get_config_file_path()) != OK:
+			push_warning("Failed to save data")
+	else:
+		if config_file.save_encrypted_pass(get_config_file_path(), _PASSWORD) != OK:
+			push_warning("Failed to save data")
 
 
 func set_volume(audio_bus_name: String, volume: float) -> void:
@@ -147,8 +151,15 @@ func set_touch_controls(is_enabled: bool) -> void:
 	config_file.set_value(_DEFAULT_SECTION, _TOUCH_CONTROLS_KEY, has_touch_controls)
 
 
-func get_configs_file_path() -> String:
+func get_config_file_path() -> String:
 	if OS.get_name() == "HTML5":
-		return "user://configs.cfg"
+		return "user://" + _build_config_file_path()
 	else:
-		return _CONFIGS_FILE_PATH
+		return _build_config_file_path()
+
+
+func _build_config_file_path() -> String:
+	if OS.is_debug_build():
+		return "kutaka-run-debug.sav"
+	else:
+		return "kutaka-run.sav"

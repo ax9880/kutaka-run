@@ -10,8 +10,7 @@ export_presets.cfg
 .mono/
 data_*/
 
-
-Development/
+[dD]evelopment/
 
 *.aseprite
 *.kra
@@ -20,3 +19,7 @@ Development/
 *.pck
 
 web_build/
+
+# Ignore save files except debug save files for convenience
+*.sav
+!*-debug.sav
