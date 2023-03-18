@@ -19,12 +19,12 @@ onready var flying_sound: AudioStreamPlayer = $FlyingSound
 
 
 func _ready() -> void:
-	random.randomize()
-	
-	_pick_random_idle_animation()
+	random.seed = hash(position) + Time.get_ticks_msec()
 	
 	if random.randf() < flip_h_chance:
 		flip_h = true
+		
+	_pick_random_idle_animation()
 
 
 func _fly_away() -> void:
