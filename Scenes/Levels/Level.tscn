@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=2]
+[gd_scene load_steps=31 format=2]
 
 [ext_resource path="res://scenes/levels/level_controllers/LevelController.tscn" type="PackedScene" id=1]
 [ext_resource path="res://scenes/levels/sanzu_river_date/levels/PrideTimeLevelControllerC.tscn" type="PackedScene" id=2]
@@ -15,7 +15,6 @@
 [ext_resource path="res://sounds/music/Kutaka_Main_Stage.mp3" type="AudioStream" id=13]
 [ext_resource path="res://scenes/generated_resources/ui_elements.png" type="Texture" id=14]
 [ext_resource path="res://scenes/ui/TouchScreenButtonWithLabel.tscn" type="PackedScene" id=15]
-[ext_resource path="res://scenes/levels/Camera.gd" type="Script" id=16]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 200, 8 )
@@ -244,20 +243,20 @@ __meta__ = {
 "_edit_lock_": true
 }
 
-[node name="Player" parent="." instance=ExtResource( 4 )]
-position = Vector2( 75, 96 )
-offset = 12.0
-
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="TargetPosition2D"]
+position = Vector2( -75, 0 )
 anchor_mode = 0
 current = true
 process_mode = 0
-script = ExtResource( 16 )
 __meta__ = {
 "_edit_lock_": true
 }
 
-[node name="ScreenShake" parent="Camera2D" instance=ExtResource( 9 )]
+[node name="ScreenShake" parent="TargetPosition2D/Camera2D" instance=ExtResource( 9 )]
+
+[node name="Player" parent="." instance=ExtResource( 4 )]
+position = Vector2( 75, 96 )
+offset = 12.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 layer = 15

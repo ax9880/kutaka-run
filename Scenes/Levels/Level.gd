@@ -36,8 +36,10 @@ onready var score_label := $CanvasLayer/UI/ScoreLabel
 
 onready var hp_bar := $CanvasLayer/UI/HpBar
 
-onready var camera := $Camera2D
-onready var screen_shake := $Camera2D/ScreenShake
+# TODO: Resetting world position to zero might help with blurry items at
+# positions > 10000 or so, or even before 
+onready var camera := $TargetPosition2D/Camera2D
+onready var screen_shake := $TargetPosition2D/Camera2D/ScreenShake
 
 onready var touch_controls: Control = $CanvasLayer/UI/TouchControls
 
@@ -87,8 +89,6 @@ func _process(_delta: float) -> void:
 
 func _physics_process(_delta: float) -> void:
 	update_player_target_position()
-	
-	camera.target_position = target_position_2d.position.x - camera_offset
 	
 	if not has_player_finished_level:
 		active_level_controller.update_segment_chunks(player.position.x)

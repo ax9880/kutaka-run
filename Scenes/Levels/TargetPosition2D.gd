@@ -45,7 +45,7 @@ func stop(stop_time_seconds: float = 0.5) -> void:
 	tween.interpolate_property(self, "velocity_multiplier",
 			velocity_multiplier, 0.0,
 			stop_time_seconds,
-			Tween.TRANS_LINEAR, Tween.EASE_IN_OUT)
+			Tween.TRANS_SINE, Tween.EASE_IN_OUT)
 	
 	tween.start()
 

@@ -40,7 +40,7 @@ enum STATE {
 # offset_adjustment = stationary error during speed boost - stationary error without speed boost
 # 17 - 6.8
 # 15.595 - 7.797
-const SPEED_BOOST_OFFSET_ADJUSTMENT: float = 5.504
+const SPEED_BOOST_OFFSET_ADJUSTMENT: float = 15.595 - 7.797
 
 ## Exported parameters
 # Jump speed
@@ -718,6 +718,13 @@ func _on_ItemPickUpArea_speed_boost_power_up_picked_up(speed_multiplier) -> void
 	
 	offset += SPEED_BOOST_OFFSET_ADJUSTMENT
 	
+	# The value -2 is found by trial and error
+	self.target_x = (target_x - offset) + 4.0
+	
+	# Control's the position so that in the next frame the player moves
+	# using the new velocity
+	_control_x_position(get_physics_process_delta_time())
+	
 	animation_player.on_speed_boost_start()
 	
 
@@ -728,6 +735,11 @@ func _on_ItemPickUpArea_speed_boost_power_up_detached() -> void:
 	speed_boost_velocity_multiplier = 1.0
 	
 	offset = default_offset
+	
+	# +1 because player seems to fall 1 pixel behind when the speed boost ends
+	self.target_x = (target_x - offset) - 5.0
+	
+	_control_x_position(get_physics_process_delta_time())
 	
 	animation_player.on_speed_boost_end()
 
