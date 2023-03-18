@@ -64,12 +64,10 @@ func _on_Area2D_body_entered(body: Node) -> void:
 
 func _on_VisibilityNotifier2D_screen_entered() -> void:
 	show()
+	play()
 	
 	Utils.enable_object($Area2D/CollisionShape2D)
 	$Area2D.monitoring = true
-	
-	if animation != "fly":
-		idle_sound.play()
 
 
 func _on_VisibilityNotifier2D_screen_exited() -> void:
