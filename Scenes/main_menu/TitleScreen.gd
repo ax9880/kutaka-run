@@ -16,6 +16,9 @@ func _ready() -> void:
 	_set_focus()
 	
 	_set_volumes()
+	
+	if OS.get_name() == "HTML5":
+		$QuitButton.hide()
 
 
 func _set_focus() -> void:
