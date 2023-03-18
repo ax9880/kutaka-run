@@ -13,6 +13,7 @@ vframes = 2
 script = ExtResource( 2 )
 
 [node name="VisibilityNotifier2D" type="VisibilityNotifier2D" parent="."]
+visible = false
 position = Vector2( -1.90735e-06, 24 )
 scale = Vector2( 6.4, 4 )
 script = ExtResource( 3 )
