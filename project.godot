@@ -125,7 +125,7 @@ config/windows_native_icon="res://icon.ico"
 
 [audio]
 
-output_latency.web=100
+output_latency.web=75
 
 [autoload]
 
