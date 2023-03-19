@@ -55,7 +55,12 @@ var current_level_data: LevelData = null
 
 
 func load_configs_into_globals() -> void:
-	var error = config_file.load(get_config_file_path())
+	var error = null
+	
+	if OS.is_debug_build():
+		error = config_file.load(get_config_file_path())
+	else:
+		error = config_file.load_encrypted_pass(get_config_file_path(), _PASSWORD)
 	
 	if error != OK:
 		return
@@ -163,3 +168,4 @@ func _build_config_file_path() -> String:
 		return "kutaka-run-debug.sav"
 	else:
 		return "kutaka-run.sav"
+
