@@ -4,6 +4,9 @@
 
 [node name="FishingSpotLevel" instance=ExtResource( 1 )]
 
+[node name="SanzuRiverBackground" parent="." index="0"]
+visible = false
+
 [node name="LevelController" parent="." index="1"]
 segments = [ "res://scenes/levels/sanzu_river_date/segments/FishingSpot.tscn" ]
 

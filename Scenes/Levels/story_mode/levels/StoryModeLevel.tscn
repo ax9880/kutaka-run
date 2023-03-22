@@ -6,6 +6,7 @@
 
 [node name="StoryModeLevel" instance=ExtResource( 2 )]
 pride_time_level = ExtResource( 3 )
+parallax_background_node_path = NodePath("MountainBackground")
 
 [node name="MountainBackground" parent="." index="0" instance=ExtResource( 1 )]
 

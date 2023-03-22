@@ -10,7 +10,11 @@ export(float) var time_to_resume_movement_after_pride_time_seconds: float = 0.3
 
 export(bool) var can_show_fps: bool = false
 
-export(float) var offset: float = 0
+export(float) var level_start_offset: float = 0
+
+export(float) var reset_threshold: float = 1024
+
+export(NodePath) var parallax_background_node_path
 
 ## Private members
 
@@ -21,6 +25,8 @@ var is_pride_time_active = false
 var pride_time_level_controller: LevelController = null
 
 var has_player_finished_level := false
+
+var accumulated_player_offset: float = 0.0
 
 ## Onready
 
@@ -45,6 +51,8 @@ onready var touch_controls: Control = $CanvasLayer/UI/TouchControls
 
 onready var target_position_2d := $TargetPosition2D
 
+onready var parallax_background: ParallaxBackground = get_node(parallax_background_node_path)
+
 # Timestamps of frames rendered in the last second
 var times := []
 
@@ -68,13 +76,13 @@ func _ready() -> void:
 	active_level_controller = level_controller
 	pride_time_level_controller = pride_time_level.instance() as LevelController
 	
-	if offset > 0:
-		target_position_2d.position.x += offset
+	if level_start_offset > 0:
+		target_position_2d.position.x += level_start_offset
 		target_position_2d.control_position_x = target_position_2d.position.x
 		
-		player.position.x += offset
+		player.position.x += level_start_offset
 		
-		active_level_controller.update_segment_chunks(player.position.x)
+		update_chunks()
 
 
 func _process(_delta: float) -> void:
@@ -91,7 +99,11 @@ func _physics_process(_delta: float) -> void:
 	update_player_target_position()
 	
 	if not has_player_finished_level:
-		active_level_controller.update_segment_chunks(player.position.x)
+		update_chunks()
+
+
+func update_chunks() -> void:
+	active_level_controller.update_segment_chunks(player.position.x + accumulated_player_offset)
 
 
 func game_over() -> void:
@@ -221,9 +233,9 @@ func end_pride_time() -> void:
 	
 	player.propagate_call("set_physics_process", [true])
 	
-	level_controller.update_segment_chunks(player.position.x)
-	
 	active_level_controller = level_controller
+	
+	update_chunks()
 	
 	# UI
 	$CanvasLayer/UI/PrideTimeUi.restart()
@@ -237,6 +249,19 @@ func update_player_target_position() -> void:
 	if has_player_finished_level:
 		player.target_x = $TargetPosition2D/PlayerPositionAfterLevelFinish.global_position.x
 	else:
+		if target_position_2d.control_position_x > reset_threshold:
+			var offset: float = target_position_2d.control_position_x 
+			accumulated_player_offset += offset
+			
+			parallax_background.scroll_base_offset.x -= target_position_2d.control_position_x * parallax_background.scroll_base_scale.x
+			
+			active_level_controller.position.x -= offset
+			
+			player.position.x -= offset
+			
+			target_position_2d.control_position_x -= offset
+			target_position_2d.position.x -= offset
+		
 		player.target_x = target_position_2d.control_position_x
 
 

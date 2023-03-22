@@ -4,6 +4,7 @@
 [ext_resource path="res://scenes/backgrounds/SanzuRiverBackground.tscn" type="PackedScene" id=2]
 
 [node name="SanzuRiverLevel" instance=ExtResource( 1 )]
+parallax_background_node_path = NodePath("SanzuRiverBackground")
 
 [node name="SanzuRiverBackground" parent="." index="0" instance=ExtResource( 2 )]
 
