@@ -250,10 +250,10 @@ func update_player_target_position() -> void:
 		player.target_x = $TargetPosition2D/PlayerPositionAfterLevelFinish.global_position.x
 	else:
 		if target_position_2d.control_position_x > reset_threshold:
-			var offset: float = target_position_2d.control_position_x 
+			var offset: float = target_position_2d.control_position_x
 			accumulated_player_offset += offset
 			
-			parallax_background.scroll_base_offset.x -= target_position_2d.control_position_x * parallax_background.scroll_base_scale.x
+			parallax_background.scroll_base_offset.x -= offset * parallax_background.scroll_base_scale.x
 			
 			active_level_controller.position.x -= offset
 			
