@@ -250,19 +250,23 @@ func update_player_target_position() -> void:
 		player.target_x = $TargetPosition2D/PlayerPositionAfterLevelFinish.global_position.x
 	else:
 		if target_position_2d.control_position_x > reset_threshold:
-			var offset: float = target_position_2d.control_position_x
-			accumulated_player_offset += offset
-			
-			parallax_background.scroll_base_offset.x -= offset * parallax_background.scroll_base_scale.x
-			
-			active_level_controller.position.x -= offset
-			
-			player.position.x -= offset
-			
-			target_position_2d.control_position_x -= offset
-			target_position_2d.position.x -= offset
+			_reset_world_to_zero()
 		
 		player.target_x = target_position_2d.control_position_x
+
+
+func _reset_world_to_zero() -> void:
+	var offset: float = target_position_2d.control_position_x
+	accumulated_player_offset += offset
+	
+	parallax_background.scroll_base_offset.x -= offset * parallax_background.scroll_base_scale.x
+	
+	active_level_controller.position.x -= offset
+	
+	player.position.x -= offset
+	
+	target_position_2d.control_position_x -= offset
+	target_position_2d.position.x -= target_position_2d.control_position_x
 
 
 func _reload_scene() -> void:
