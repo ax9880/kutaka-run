@@ -47,13 +47,13 @@ const SPEED_BOOST_OFFSET_ADJUSTMENT: float = 15.595 - 7.797
 # See https://www.youtube.com/watch?v=hG9SzQxaCm8 for how to define jump speed and gravity,
 # given a desired jump height and jump time
 # vo = 2 * h / t_h
-export(float) var jump_speed: float = -268
+export(float) var jump_speed: float = -268 * 3
 
 # Gravity
 # g = -2 * h / t_h^2
 # h -> jump height
 # t_h -> time to jump peak
-export(float) var gravity: float = 813
+export(float) var gravity: float = 813 * 3
 
 # Max number of jumps
 export(int) var max_jumps: int = 2
@@ -62,7 +62,7 @@ export(int) var max_jumps: int = 2
 export(int) var max_jumps_when_checking_for_safe_drop: int = 5
 
 # Terminal velocity (Y direction)
-export(float) var terminal_velocity: float = 1000
+export(float) var terminal_velocity: float = 1000 * 3
 
 # Target X coordinate (for the position control system)
 export(float) var target_x: float = 100 setget set_target_x
@@ -71,7 +71,7 @@ export(float) var target_x: float = 100 setget set_target_x
 export(float) var max_x_velocity: float = Utils.DEFAULT_PLAYER_VELOCITY_PIXELS_PER_SECOND + 50
 
 # Controller proportional gain
-export(float) var kp: float = 25.0
+export(float) var kp: float = 25.0 * 3
 
 # Max HP/energy
 export(float, 0, 300, 1) var max_hp: int = 100
