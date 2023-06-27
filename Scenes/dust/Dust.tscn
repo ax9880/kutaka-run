@@ -178,5 +178,6 @@ script = ExtResource( 2 )
 
 [node name="SplashSound" type="AudioStreamPlayer" parent="."]
 stream = SubResource( 38 )
+bus = "SoundEffects"
 
 [connection signal="animation_finished" from="." to="." method="_on_Dust_animation_finished"]
