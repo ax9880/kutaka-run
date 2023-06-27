@@ -117,7 +117,7 @@ _global_script_class_icons={
 [application]
 
 config/name="Kutaka Run"
-run/main_scene="res://scenes/main_menu/MainMenu.tscn"
+run/main_scene="res://scenes/levels/sanzu_river_date/levels/SanzuRiverWaterfrontLevel.tscn"
 boot_splash/image="res://splash_screen.png"
 boot_splash/use_filter=false
 config/icon="res://icon256.png"
@@ -136,10 +136,11 @@ Events="*res://scenes/Events.gd"
 
 [display]
 
-window/size/width=320
-window/size/height=180
+window/size/width=960
+window/size/height=540
 window/size/test_width=960
 window/size/test_height=540
+window/vsync/vsync_via_compositor=true
 window/stretch/mode="viewport"
 window/stretch/aspect="keep"
 
