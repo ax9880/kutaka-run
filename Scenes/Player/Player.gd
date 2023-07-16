@@ -38,9 +38,11 @@ enum STATE {
 # adjustment is applied to the offset variable (which in turn is applied to the target
 # position) so that the player's position remains the same
 # offset_adjustment = stationary error during speed boost - stationary error without speed boost
+# +/- some trial and error
 # 17 - 6.8
-# 15.595 - 7.797
-const SPEED_BOOST_OFFSET_ADJUSTMENT: float = 15.595 - 7.797
+# Velocity 4.3125: 15.595 - 7.797
+# Velocity 4.375: 11.2 - 5.6
+const SPEED_BOOST_OFFSET_ADJUSTMENT: float = 7.5
 
 ## Exported parameters
 # Jump speed
@@ -718,10 +720,10 @@ func _on_ItemPickUpArea_speed_boost_power_up_picked_up(speed_multiplier) -> void
 	
 	offset += SPEED_BOOST_OFFSET_ADJUSTMENT
 	
-	# The value -2 is found by trial and error
-	self.target_x = (target_x - offset) + 4.0
+	# The value is found by trial and error
+	self.target_x = (target_x - offset) + 4.5
 	
-	# Control's the position so that in the next frame the player moves
+	# Controls the position so that in the next frame the player moves
 	# using the new velocity
 	_control_x_position(get_physics_process_delta_time())
 	
