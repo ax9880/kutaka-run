@@ -409,3 +409,13 @@ func _on_Level_tree_exiting() -> void:
 
 func _on_QuickRestartButton_pressed() -> void:
 	_reload_scene()
+
+
+func _on_TargetPosition2D_target_jumped() -> void:
+	update_player_target_position()
+	print(player.position.x - target_position_2d.position.x)
+	
+	# When i adjust, difference is 6.480469
+	player.position.x -= 2.33333333333333
+	#player._control_x_position(get_physics_process_delta_time())
+	#player._move_player()
