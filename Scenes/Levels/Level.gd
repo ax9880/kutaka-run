@@ -249,7 +249,7 @@ func update_player_target_position() -> void:
 	if has_player_finished_level:
 		player.target_x = $TargetPosition2D/PlayerPositionAfterLevelFinish.global_position.x
 	else:
-		if target_position_2d.control_position_x > reset_threshold:
+		if target_position_2d.control_position_x > reset_threshold and player.current_state == Player.STATE.JUMP:
 			_reset_world_to_zero()
 		
 		player.target_x = target_position_2d.control_position_x
