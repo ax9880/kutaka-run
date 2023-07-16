@@ -15,9 +15,31 @@ onready var animation_player := $AnimationPlayer
 
 onready var control_position_x: float = position.x
 
+onready var previous_camera_position_x: float = position.x
+
+
+func _process(_delta: float) -> void:
+	if position.x > 150 and \
+			is_equal_approx(velocity_multiplier, 1.0) and \
+			is_equal_approx(speed_boost_multiplier, 1.0) and \
+			position.x - previous_camera_position_x > (2.3 * 2):
+		
+		print("Skipped %f " % [position.x - previous_camera_position_x])
+		print("Previous position: %f" % [previous_camera_position_x])
+		print("Camera position: %s" % [position])
+		
+		position.x -= (position.x - previous_camera_position_x) / 2
+	
+	previous_camera_position_x = position.x
+
 
 func _physics_process(delta: float) -> void:
 	control_position_x += delta * (velocity * velocity_multiplier * speed_boost_multiplier)
+	
+	# TODO: If you set velocity to 2.33333333333 pixels per second,
+	# check this threshold so that position goes ##.3333 -> ##.6666 -> ##.00000
+	#if abs(position.x - round(position.x)) < 0.001000:
+	#	position.x = round(position.x)
 	
 	if can_round_position:
 		position.x = round(control_position_x)
