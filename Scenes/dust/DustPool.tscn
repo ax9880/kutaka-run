@@ -5,6 +5,9 @@
 
 [node name="DustPool" type="Node2D"]
 script = ExtResource( 1 )
+__meta__ = {
+"_edit_lock_": true
+}
 dust = ExtResource( 2 )
 
 [node name="SlideLandingDustLeftPosition2D" type="Position2D" parent="."]

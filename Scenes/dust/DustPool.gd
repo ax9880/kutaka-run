@@ -17,6 +17,9 @@ var current_index = 0
 
 
 func _ready() -> void:
+	splash_offset *= Utils.SCALE
+	bubbles_offset *= Utils.SCALE
+	
 	for i in instance_amount:
 		var dust_instance: Dust = dust.instance()
 		
