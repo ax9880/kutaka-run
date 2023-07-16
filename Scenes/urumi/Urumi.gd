@@ -50,7 +50,7 @@ func _physics_process(delta: float) -> void:
 		STATE.ROWING:
 			_move(delta)
 			
-			if global_position.x > target_position:
+			if global_position.x / Utils.SCALE > target_position:
 				_stop()
 		STATE.STOPPING:
 			_move(delta)
@@ -83,7 +83,7 @@ func _start(_player: Player) -> void:
 
 
 func _move(delta: float) -> void:
-	var velocity = _get_velocity(player.target_x, global_position.x)
+	var velocity = _get_velocity(player.target_x, global_position.x / Utils.SCALE)
 	
 	position.x += velocity * delta
 

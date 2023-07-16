@@ -1,10 +1,12 @@
 extends Node
 
+const SCALE: float = 3.0
+
 # Tile size in pixels
 const TILE_SIZE: int = 32
 
 # Velocity in tiles per second. By default it's 4.1
-const DEFAULT_PLAYER_VELOCITY: float = 4.375 * 3
+const DEFAULT_PLAYER_VELOCITY: float = 4.375
 
 # Velocity in pixels per second
 const DEFAULT_PLAYER_VELOCITY_PIXELS_PER_SECOND = TILE_SIZE * DEFAULT_PLAYER_VELOCITY

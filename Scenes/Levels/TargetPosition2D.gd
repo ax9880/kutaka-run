@@ -4,7 +4,7 @@ export(float) var velocity_multiplier: float = 1.0
 
 export(bool) var can_round_position: bool = false
 
-var velocity: float = Utils.DEFAULT_PLAYER_VELOCITY * Utils.TILE_SIZE / 3.0
+var velocity: float = Utils.DEFAULT_PLAYER_VELOCITY * Utils.TILE_SIZE
 
 var previous_velocity_multiplier: float = 1.0
 
