@@ -292,7 +292,7 @@ func _control_x_position(delta: float) -> void:
 	var velocity_x := 0.0
 	
 	if in_water:
-		velocity_x = (Utils.DEFAULT_PLAYER_VELOCITY_PIXELS_PER_SECOND - 32.0) * speed_boost_velocity_multiplier
+		velocity_x = (Utils.DEFAULT_PLAYER_VELOCITY_PIXELS_PER_SECOND - 32.0) * speed_boost_velocity_multiplier * Utils.SCALE
 	else:
 		var max_velocity: float = max_x_velocity * speed_boost_velocity_multiplier
 		
