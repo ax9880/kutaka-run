@@ -22,13 +22,14 @@ func _process(_delta: float) -> void:
 	if position.x > 150 and \
 			is_equal_approx(velocity_multiplier, 1.0) and \
 			is_equal_approx(speed_boost_multiplier, 1.0) and \
-			position.x - previous_camera_position_x > (2.3 * 2):
+			position.x - previous_camera_position_x > (2.3 * 2.0):
 		
 		print("Skipped %f " % [position.x - previous_camera_position_x])
 		print("Previous position: %f" % [previous_camera_position_x])
 		print("Camera position: %s" % [position])
 		
-		position.x -= (position.x - previous_camera_position_x) / 2
+		position.x -= (position.x - previous_camera_position_x) / 2.0
+		control_position_x = position.x
 	
 	previous_camera_position_x = position.x
 
