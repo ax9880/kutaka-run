@@ -37,23 +37,6 @@ func _physics_process(delta: float) -> void:
 	var displacement = delta * (velocity * velocity_multiplier * speed_boost_multiplier)
 	control_position_x += displacement
 	
-	covered_distance += displacement
-	
-	elapsed_time += delta
-	var expected_position = initial_position + elapsed_time * velocity
-	
-	if not is_equal_approx(2.3, displacement):
-		print("bad displacement")
-		
-	#if not is_zero_approx(expected_position - control_position_x):
-	#	print("expected position mismatch")
-	
-	#if not is_zero_approx(control_position_x - covered_distance):
-	#	print("difference!")
-		
-	if not is_equal_approx(delta, 1.0/60.0):
-		print("bad delta!")
-	
 	# TODO: If you set velocity to 2.33333333333 pixels per second,
 	# check this threshold so that position goes ##.3333 -> ##.6666 -> ##.00000
 	#if abs(position.x - round(position.x)) < 0.001000:
