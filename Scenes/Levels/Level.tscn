@@ -555,6 +555,7 @@ anims/default = SubResource( 6 )
 
 [connection signal="tree_exiting" from="." to="." method="_on_Level_tree_exiting"]
 [connection signal="on_player_finished_level" from="LevelController" to="." method="_on_LevelController_on_player_finished_level"]
+[connection signal="target_jumped" from="TargetPosition2D" to="." method="_on_TargetPosition2D_target_jumped"]
 [connection signal="body_entered" from="TargetPosition2D/Bounds/LowerBound" to="." method="_on_LowerBound_body_entered"]
 [connection signal="body_entered" from="TargetPosition2D/Bounds/LeftBound" to="." method="_on_LeftBound_body_entered"]
 [connection signal="body_entered" from="TargetPosition2D/Bounds/RightBound" to="." method="_on_RightBound_body_entered"]

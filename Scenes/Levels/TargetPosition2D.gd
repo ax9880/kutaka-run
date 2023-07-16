@@ -6,7 +6,10 @@ export(bool) var can_round_position: bool = false
 
 var velocity: float = Utils.DEFAULT_PLAYER_VELOCITY * Utils.TILE_SIZE / 3.0
 
+var previous_velocity_multiplier: float = 1.0
+
 var speed_boost_multiplier: float = 1.0
+var previous_speed_boost_multiplier: float = 1.0
 
 var saved_position := Vector2.ZERO
 
@@ -17,20 +20,29 @@ onready var control_position_x: float = position.x
 
 onready var previous_camera_position_x: float = position.x
 
+signal target_jumped()
+
 
 func _process(_delta: float) -> void:
 	if position.x > 150 and \
 			is_equal_approx(velocity_multiplier, 1.0) and \
+			is_equal_approx(previous_velocity_multiplier, 1.0) and \
 			is_equal_approx(speed_boost_multiplier, 1.0) and \
-			position.x - previous_camera_position_x > (2.3 * 2):
+			is_equal_approx(previous_speed_boost_multiplier, 1.0) and \
+			abs(position.x - previous_camera_position_x) > (2.25 * 2.0):
 		
 		print("Skipped %f " % [position.x - previous_camera_position_x])
 		print("Previous position: %f" % [previous_camera_position_x])
 		print("Camera position: %s" % [position])
 		
-		position.x -= (position.x - previous_camera_position_x) / 2
+		position.x -= (position.x - previous_camera_position_x) / 2.0
+		control_position_x = position.x
+		
+		emit_signal("target_jumped")
 	
 	previous_camera_position_x = position.x
+	previous_speed_boost_multiplier = speed_boost_multiplier
+	previous_velocity_multiplier = velocity_multiplier
 
 
 func _physics_process(delta: float) -> void:
