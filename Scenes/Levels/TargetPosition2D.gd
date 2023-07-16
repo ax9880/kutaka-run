@@ -48,10 +48,9 @@ func _process(_delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	control_position_x += delta * (velocity * velocity_multiplier * speed_boost_multiplier)
 	
-	# TODO: If you set velocity to 2.33333333333 pixels per second,
-	# check this threshold so that position goes ##.3333 -> ##.6666 -> ##.00000
-	#if abs(position.x - round(position.x)) < 0.001000:
-	#	position.x = round(position.x)
+	# Removes decimal part so that position goes ##.3333 -> ##.6666 -> ##.00000
+	if abs(control_position_x - round(control_position_x)) < 0.001000:
+		control_position_x = round(control_position_x)
 	
 	if can_round_position:
 		position.x = round(control_position_x)
