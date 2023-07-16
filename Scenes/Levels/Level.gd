@@ -266,7 +266,7 @@ func _reset_world_to_zero() -> void:
 	player.position.x -= offset
 	
 	target_position_2d.control_position_x -= offset
-	target_position_2d.position.x -= target_position_2d.control_position_x
+	target_position_2d.position.x -= offset
 
 
 func _reload_scene() -> void:
