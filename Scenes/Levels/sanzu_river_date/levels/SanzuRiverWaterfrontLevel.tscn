@@ -6,9 +6,6 @@
 [node name="SanzuRiverWaterfrontLevel" instance=ExtResource( 1 )]
 pride_time_level = ExtResource( 2 )
 
-[node name="SanzuRiverBackground" parent="." index="0"]
-visible = false
-
 [node name="LevelController" parent="." index="1"]
 segments = [ "res://scenes/levels/sanzu_river_date/segments/SanzuRiverWaterfront.tscn" ]
 

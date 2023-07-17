@@ -1,7 +1,9 @@
 [gd_scene format=2]
 
 [node name="ParallaxBackground" type="ParallaxBackground"]
-scroll_base_scale = Vector2( 0.244, 1 )
+scale = Vector2( 3, 3 )
+transform = Transform2D( 3, 0, 0, 3, 0, 0 )
+scroll_base_scale = Vector2( 0.081, 1 )
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 layer = -101
