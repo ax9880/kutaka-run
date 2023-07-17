@@ -2,6 +2,9 @@ shader_type canvas_item;
 
 const float TWO_PI = 6.28318530718;
 
+const float SCALE = 3.0;
+const float SCALE_INVERSE = 1.0 / SCALE; 
+
 // Level of depth
 const float DEFAULT_SCREEN_TEXTURE_LOD = 0.0;
 
@@ -23,7 +26,7 @@ void fragment() {
 	// Multiplied by 2 pi so that the uv, which normally goes from [0,0] to [0,1], goes from [0,0] to [0, 2 pi]
 	// The result of sin() is a value between 0 and A
 	// The result must be "normalized" into a number of fixed steps for displacement
-	float offset = amplitude * sin((phase_speed * TIME + screen_uv.y * TWO_PI) / (wavelength_in_pixels * SCREEN_PIXEL_SIZE.y));
+	float offset = SCALE * amplitude * sin(SCALE_INVERSE * (phase_speed * TIME + screen_uv.y * TWO_PI) / (wavelength_in_pixels * SCREEN_PIXEL_SIZE.y));
 	
 	// offset goes from 0 to A. If A = 5, then floor() will return integer values between [0, A]
 	screen_uv.x = clamp(0.0, screen_uv.x + SCREEN_PIXEL_SIZE.x * floor(offset), 1.0);
