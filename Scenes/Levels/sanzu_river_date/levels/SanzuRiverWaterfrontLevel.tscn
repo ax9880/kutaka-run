@@ -9,9 +9,6 @@ pride_time_level = ExtResource( 2 )
 [node name="LevelController" parent="." index="1"]
 segments = [ "res://scenes/levels/sanzu_river_date/segments/SanzuRiverWaterfront.tscn" ]
 
-[node name="Player" parent="." index="3"]
-max_hp = 300.0
-
 [editable path="LevelController"]
 [editable path="Player"]
 [editable path="CanvasLayer/UI/TouchControls/SlideButton"]
