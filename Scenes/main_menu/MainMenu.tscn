@@ -13,6 +13,9 @@ region = Rect2( 0, 0, 512, 180 )
 [node name="MainMenu" type="Control"]
 anchor_right = 1.0
 anchor_bottom = 1.0
+margin_right = -640.0
+margin_bottom = -360.0
+rect_scale = Vector2( 3, 3 )
 script = ExtResource( 3 )
 
 [node name="Background" type="ColorRect" parent="."]
@@ -23,12 +26,14 @@ __meta__ = {
 "_edit_lock_": true
 }
 
-[node name="Sprite" type="Sprite" parent="."]
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Sprite" type="Sprite" parent="Node2D"]
 position = Vector2( -64, 0 )
 texture = SubResource( 1 )
 centered = false
 
-[node name="TileMap" type="TileMap" parent="."]
+[node name="TileMap" type="TileMap" parent="Node2D"]
 tile_set = ExtResource( 5 )
 cell_size = Vector2( 32, 16 )
 format = 1
