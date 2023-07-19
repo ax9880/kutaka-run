@@ -325,14 +325,11 @@ func _move_player(delta: float) -> void:
 	# Shrine Grounds:
 	#  - When sliding and falling down the stairs
 	# It seems to not happen with speed boost
-	if displacement < 0.256 and displacement > 0 and is_zero_approx(velocity.x) and previous_velocity.x > 0:
+	if displacement < 0.256 and displacement > 0 and is_zero_approx(velocity.x) and previous_velocity.x > 400:
 		# TODO: Move this to a constant
 		position.x += 2.33333333333 - (position.x - previous_position_x)
 		
 		print("Unwanted zero displacement detected! Adjusted player position")
-		
-		print("Previous_velocity: %f" % [previous_velocity.x])
-		print("Velocity: %f" % [velocity.x])
 	
 	_sway_boat()
 
