@@ -153,11 +153,17 @@ tracks/0/keys = {
 [node name="Level" type="Node2D"]
 scale = Vector2( 3, 3 )
 script = ExtResource( 5 )
+__meta__ = {
+"_edit_lock_": true
+}
 pride_time_level = ExtResource( 2 )
 title_screen = "res://scenes/main_menu/MainMenu.tscn"
 reset_threshold = 16000.0
 
 [node name="LevelController" parent="." instance=ExtResource( 1 )]
+__meta__ = {
+"_edit_lock_": true
+}
 segments = [ "res://scenes/levels/level_segments/Floor3.tscn" ]
 
 [node name="TargetPosition2D" type="Position2D" parent="."]
