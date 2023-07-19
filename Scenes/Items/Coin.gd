@@ -39,6 +39,8 @@ var item_to_transform_to: PackedScene
 
 var is_picked_up := false
 
+# This flag is used so that the shape is not freed when the item is removed
+# from the tree during level chunking
 var is_shape_removed := false
 
 
