@@ -79,6 +79,8 @@ func _on_DetectionArea_area_entered(area: Area2D) -> void:
 		
 		if can_disable_item_collisions:
 			area.disable_shape()
+			
+			area.remove_shape()
 
 
 func _on_Timer_timeout() -> void:

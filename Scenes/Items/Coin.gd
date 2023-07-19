@@ -2,6 +2,7 @@ extends Area2D
 
 class_name Coin
 
+
 ## Constants
 const PICK_UP_ITEM_METHOD_NAME : String = "pick_up_item"
 
@@ -37,6 +38,8 @@ onready var pick_up_sound: AudioStreamPlayer = $PickUpSound
 var item_to_transform_to: PackedScene
 
 var is_picked_up := false
+
+var is_shape_removed := false
 
 
 func _ready() -> void:
@@ -89,6 +92,12 @@ func transform_into(scene: PackedScene) -> void:
 		_connect_animation_finished_signal()
 
 
+func remove_shape() -> void:
+	call_deferred("remove_child", shape)
+	
+	is_shape_removed = true
+
+
 func _connect_animation_finished_signal() -> void:
 	if not animated_sprite.is_connected("animation_finished", self, "_on_AnimatedSprite_animation_finished"):
 		var _error = animated_sprite.connect("animation_finished", self, "_on_AnimatedSprite_animation_finished")
@@ -138,7 +147,7 @@ func _free() -> void:
 		queue_free()
 
 
-func _on_VisibilityNotifier2D_screen_entered():
+func _on_VisibilityNotifier2D_screen_entered() -> void:
 	Utils.enable_object(shape)
 	
 	monitorable = true
@@ -148,7 +157,7 @@ func _on_VisibilityNotifier2D_screen_entered():
 	animated_sprite.play()
 
 
-func _on_VisibilityNotifier2D_screen_exited():
+func _on_VisibilityNotifier2D_screen_exited() -> void:
 	_disable_object()
 
 
@@ -156,3 +165,8 @@ func disable_shape() -> void:
 	Utils.disable_object(shape)
 	
 	set_deferred("monitorable", false)
+
+
+func _on_Coin_tree_exiting() -> void:
+	if is_shape_removed and is_instance_valid(shape):
+		shape.free()
