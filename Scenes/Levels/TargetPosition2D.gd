@@ -20,11 +20,13 @@ onready var control_position_x: float = position.x
 
 onready var previous_camera_position_x: float = position.x
 
-signal target_jumped()
+signal target_jumped(speed_boost_multiplier)
 
 
 func _process(_delta: float) -> void:
+	# TODO: Join and simplify these two ifs
 	if position.x > 150 and \
+			Engine.get_frames_per_second() > 58 and \
 			is_equal_approx(velocity_multiplier, 1.0) and \
 			is_equal_approx(previous_velocity_multiplier, 1.0) and \
 			is_equal_approx(speed_boost_multiplier, 1.0) and \
@@ -38,7 +40,22 @@ func _process(_delta: float) -> void:
 		position.x -= (position.x - previous_camera_position_x) / 2.0
 		control_position_x = position.x
 		
-		emit_signal("target_jumped")
+		emit_signal("target_jumped", speed_boost_multiplier)
+	
+	if position.x > 150 and \
+			Engine.get_frames_per_second() > 58 and \
+			is_equal_approx(velocity_multiplier, 1.0) and \
+			is_equal_approx(previous_velocity_multiplier, 1.0) and \
+			is_equal_approx(speed_boost_multiplier, 2.0) and \
+			is_equal_approx(previous_speed_boost_multiplier, 2.0) and \
+			abs(position.x - previous_camera_position_x) > (2.25 * 2.0 * 2.0):
+		
+		print("Skipped during speed boost: %f " % [position.x - previous_camera_position_x])
+		
+		position.x -= (position.x - previous_camera_position_x) / 2.0
+		control_position_x = position.x
+		
+		emit_signal("target_jumped", speed_boost_multiplier)
 	
 	previous_camera_position_x = position.x
 	previous_speed_boost_multiplier = speed_boost_multiplier
@@ -53,10 +70,10 @@ func _physics_process(delta: float) -> void:
 	if abs(control_position_x - round(control_position_x)) < 0.001000:
 		control_position_x = round(control_position_x)
 	
+	position.x = control_position_x
+	
 	if can_round_position:
-		position.x = round(control_position_x)
-	else:
-		position.x = control_position_x
+		global_position.x = round(global_position.x)
 
 
 func lower_speed(is_player_dead: bool = false) -> void:
