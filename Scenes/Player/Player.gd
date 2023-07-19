@@ -205,7 +205,7 @@ func _physics_process(delta: float) -> void:
 		STATE.IDLE, STATE.JUMP, STATE.DOUBLE_JUMP, STATE.SLIDE:
 			previous_is_on_floor = is_on_floor()
 			
-			_move_player(delta)
+			_move_player()
 			
 			_apply_gravity(delta)
 			_control_x_position(delta)
@@ -220,12 +220,12 @@ func _physics_process(delta: float) -> void:
 			# Y position is handled by the tween, but we must control for the
 			# X position because it's moving constantly. Don't apply gravity
 			# here
-			_move_player(delta)
+			_move_player()
 			_control_x_position(delta)
 		STATE.CHECK_FOR_SAFE_DROP:
 			# Note: Colliders must remain disabled while in this state
 			if not _is_colliding_with_any_shape():
-				_move_player(delta)
+				_move_player()
 				_control_x_position(delta)
 			
 				# TODO: Set 1 jump because starting from zero it feels like the player
@@ -242,7 +242,7 @@ func _physics_process(delta: float) -> void:
 				# FIXME: Feels hacky because it duplicates the code from above,
 				# will have to revise later
 				
-				_move_player(delta)
+				_move_player()
 				_apply_gravity(delta)
 				_control_x_position(delta)
 				
@@ -255,13 +255,13 @@ func _physics_process(delta: float) -> void:
 			# ground like normal
 			_control_x_position(delta)
 			
-			_move_player(delta)
+			_move_player()
 			
 			_apply_gravity(delta)
 		STATE.PRIDE_TIME:
 			_control_x_position(delta)
 			
-			_move_player(delta)
+			_move_player()
 	
 	if position_label.visible:
 		#position_label.text = "(%.2f, %.2f)" % [position.x, position.y]
@@ -303,7 +303,7 @@ func _control_x_position(delta: float) -> void:
 
 
 # Move and slide player.
-func _move_player(delta: float) -> void:
+func _move_player() -> void:
 	if is_jumping and velocity.y > 0:
 		is_jumping = false
 	
@@ -327,7 +327,7 @@ func _move_player(delta: float) -> void:
 	# It seems to not happen with speed boost
 	if displacement < 0.256 and displacement > 0 and is_zero_approx(velocity.x) and previous_velocity.x > 400:
 		# TODO: Move this to a constant
-		position.x += 2.33333333333 - (position.x - previous_position_x)
+		position.x += Utils.VELOCITY_PIXELS_PER_FRAME - (position.x - previous_position_x)
 		
 		print("Unwanted zero displacement detected! Adjusted player position")
 	
