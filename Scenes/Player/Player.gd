@@ -184,6 +184,7 @@ signal raise_dust(dust_type, current_global_position)
 
 var previous_sprite_position := Vector2.ZERO
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	current_hp = max_hp
@@ -204,7 +205,7 @@ func _physics_process(delta: float) -> void:
 		STATE.IDLE, STATE.JUMP, STATE.DOUBLE_JUMP, STATE.SLIDE:
 			previous_is_on_floor = is_on_floor()
 			
-			_move_player()
+			_move_player(delta)
 			
 			_apply_gravity(delta)
 			_control_x_position(delta)
@@ -219,12 +220,12 @@ func _physics_process(delta: float) -> void:
 			# Y position is handled by the tween, but we must control for the
 			# X position because it's moving constantly. Don't apply gravity
 			# here
-			_move_player()
+			_move_player(delta)
 			_control_x_position(delta)
 		STATE.CHECK_FOR_SAFE_DROP:
 			# Note: Colliders must remain disabled while in this state
 			if not _is_colliding_with_any_shape():
-				_move_player()
+				_move_player(delta)
 				_control_x_position(delta)
 			
 				# TODO: Set 1 jump because starting from zero it feels like the player
@@ -241,7 +242,7 @@ func _physics_process(delta: float) -> void:
 				# FIXME: Feels hacky because it duplicates the code from above,
 				# will have to revise later
 				
-				_move_player()
+				_move_player(delta)
 				_apply_gravity(delta)
 				_control_x_position(delta)
 				
@@ -254,13 +255,13 @@ func _physics_process(delta: float) -> void:
 			# ground like normal
 			_control_x_position(delta)
 			
-			_move_player()
+			_move_player(delta)
 			
 			_apply_gravity(delta)
 		STATE.PRIDE_TIME:
 			_control_x_position(delta)
 			
-			_move_player()
+			_move_player(delta)
 	
 	if position_label.visible:
 		#position_label.text = "(%.2f, %.2f)" % [position.x, position.y]
@@ -302,12 +303,36 @@ func _control_x_position(delta: float) -> void:
 
 
 # Move and slide player.
-func _move_player() -> void:
+func _move_player(delta: float) -> void:
 	if is_jumping and velocity.y > 0:
 		is_jumping = false
 	
-	#velocity = move_and_slide(velocity, Vector2.UP)
+	var previous_position_x: float = position.x
+	var previous_velocity: Vector2 = velocity
+	
 	velocity = move_and_slide_with_snap(velocity, _get_snap_vector(), Vector2.UP)
+	
+	var displacement: float = position.x - previous_position_x
+	
+	# Sometimes the velocity ends up as 0 even though there is nothing blocking
+	# the player and it those cases it will look like the player moves a few pixels
+	# back and then resumes its normal position. When that happens the following
+	# conditions are all true and we can use that to detect that and adjust the
+	# player's position directly
+	# This can be seen in Sanzu River Waterfront level:
+	#  - After jumping the first two rocks, if running
+	#  - Right below the stalactite at position 2752, if sliding
+	# Shrine Grounds:
+	#  - When sliding and falling down the stairs
+	# It seems to not happen with speed boost
+	if displacement < 0.256 and displacement > 0 and is_zero_approx(velocity.x) and previous_velocity.x > 0:
+		# TODO: Move this to a constant
+		position.x += 2.33333333333 - (position.x - previous_position_x)
+		
+		print("Unwanted zero displacement detected! Adjusted player position")
+		
+		print("Previous_velocity: %f" % [previous_velocity.x])
+		print("Velocity: %f" % [velocity.x])
 	
 	_sway_boat()
 
