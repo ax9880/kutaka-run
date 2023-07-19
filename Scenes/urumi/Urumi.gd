@@ -38,6 +38,9 @@ onready var tween := $Tween
 
 
 func _ready() -> void:
+	if Events.connect("target_jumped", self, "_on_Events_target_jumped") != OK:
+		printerr("Failed to connect target_jumped signal")
+	
 	$Boat/AnimationPlayer.play("blink")
 	
 	set_physics_process(false)
@@ -153,3 +156,8 @@ func _on_VisibilityNotifier2D_screen_exited() -> void:
 	set_physics_process(false)
 	
 	Utils.disable_object($Boat/ExitRampShape)
+
+
+func _on_Events_target_jumped(_multiplier: float) -> void:
+	if state == STATE.ROWING:
+		position.x -= Utils.VELOCITY_PIXELS_PER_FRAME

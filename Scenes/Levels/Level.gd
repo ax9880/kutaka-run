@@ -61,6 +61,9 @@ var fps := 0
 
 
 func _ready() -> void:
+	if Events.connect("target_jumped", self, "_on_Events_target_jumped") != OK:
+		printerr("Failed to connect target_jumped signal")
+	
 	$CanvasLayer/UI/HpBar.max_value = player.max_hp
 	
 	$CanvasLayer/UI/DeadMenu.hide()
@@ -413,11 +416,7 @@ func _on_QuickRestartButton_pressed() -> void:
 	_reload_scene()
 
 
-func _on_TargetPosition2D_target_jumped(multiplier: float) -> void:
+func _on_Events_target_jumped(multiplier: float) -> void:
 	update_player_target_position()
-	print(player.position.x - target_position_2d.position.x)
 	
-	# When i adjust, difference is 6.480469
-	player.position.x -= 2.33333333333333 * multiplier
-	#player._control_x_position(get_physics_process_delta_time())
-	#player._move_player()
+	player.position.x -= Utils.VELOCITY_PIXELS_PER_FRAME * multiplier

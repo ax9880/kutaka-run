@@ -20,8 +20,6 @@ onready var control_position_x: float = position.x
 
 onready var previous_camera_position_x: float = position.x
 
-signal target_jumped(speed_boost_multiplier)
-
 
 func _process(_delta: float) -> void:
 	# TODO: Join and simplify these two ifs
@@ -40,7 +38,7 @@ func _process(_delta: float) -> void:
 		position.x -= (position.x - previous_camera_position_x) / 2.0
 		control_position_x = position.x
 		
-		emit_signal("target_jumped", speed_boost_multiplier)
+		Events.emit_signal("target_jumped", speed_boost_multiplier)
 	
 	if position.x > 150 and \
 			Engine.get_frames_per_second() > 58 and \
@@ -55,7 +53,7 @@ func _process(_delta: float) -> void:
 		position.x -= (position.x - previous_camera_position_x) / 2.0
 		control_position_x = position.x
 		
-		emit_signal("target_jumped", speed_boost_multiplier)
+		Events.emit_signal("target_jumped", speed_boost_multiplier)
 	
 	previous_camera_position_x = position.x
 	previous_speed_boost_multiplier = speed_boost_multiplier

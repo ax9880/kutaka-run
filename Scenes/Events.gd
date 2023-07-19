@@ -12,3 +12,8 @@ signal player_lost_all_energy()
 # This is used so that segments can free the chunks that are outside of the tree
 # when reloading the level, or changing the level or current scene.
 signal scene_changed()
+
+# Emitted when it is detected that the rendering has skipped over a physics update
+# and the target position has moved more pixels than it should normally move
+# in a single frame
+signal target_jumped(speed_boost_multiplier)
