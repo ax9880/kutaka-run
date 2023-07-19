@@ -193,7 +193,7 @@ func initialize_pride_time() -> void:
 	target_position_2d.position = Vector2(75, 0) # Original position
 	target_position_2d.control_position_x = target_position_2d.position.x
 	
-	player.position = $TargetPosition2D/PlayerPositionWhenPrideTimeStarts.global_position
+	player.global_position = $TargetPosition2D/PlayerPositionWhenPrideTimeStarts.global_position
 	player.reset_state()
 	
 	update_player_target_position()
@@ -229,7 +229,7 @@ func end_pride_time() -> void:
 	# Player
 	update_player_target_position()
 	
-	player.position = $TargetPosition2D/PlayerPositionAfterPrideTime.global_position
+	player.global_position = $TargetPosition2D/PlayerPositionAfterPrideTime.global_position
 	player.on_pride_time_ended()
 	player.resume(0.2)
 	
