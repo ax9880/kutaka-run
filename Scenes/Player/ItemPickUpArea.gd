@@ -152,6 +152,9 @@ func stop_all_power_ups() -> void:
 		# Set auto-detach to false because stop() calls a method to detach
 		# the power up from this area and it will mess up the loop
 		attached_power_ups[power_up_type].stop(false)
+		
+		if power_up_type == "SpeedBoost":
+			on_detach_speed_boost_power_up()
 	
 	attached_power_ups.clear()
 
