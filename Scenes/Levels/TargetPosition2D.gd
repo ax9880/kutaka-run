@@ -29,13 +29,16 @@ onready var previous_camera_position_x: float = position.x
 
 func _process(_delta: float) -> void:
 	# TODO: Join and simplify these two ifs
+	var displacement: float = position.x - previous_camera_position_x
+	
 	if position.x > 0 and \
 			Engine.get_frames_per_second() > MINIMUM_FRAMES_PER_SECONDS_FOR_SKIP_DETECTION and \
 			is_equal_approx(velocity_multiplier, 1.0) and \
 			is_equal_approx(previous_velocity_multiplier, 1.0) and \
 			is_equal_approx(speed_boost_multiplier, 1.0) and \
 			is_equal_approx(previous_speed_boost_multiplier, 1.0) and \
-			abs(position.x - previous_camera_position_x) > DISPLACEMENT_THRESHOLD:
+			abs(displacement) > DISPLACEMENT_THRESHOLD and \
+			displacement < 10.0:
 		
 		print("Skipped %f " % [position.x - previous_camera_position_x])
 		print("Previous position: %f" % [previous_camera_position_x])
@@ -51,7 +54,7 @@ func _process(_delta: float) -> void:
 			is_equal_approx(previous_velocity_multiplier, 1.0) and \
 			is_equal_approx(speed_boost_multiplier, 2.0) and \
 			is_equal_approx(previous_speed_boost_multiplier, 2.0) and \
-			abs(position.x - previous_camera_position_x) > DISPLACEMENT_THRESHOLD_DURING_SPEED_BOOST:
+			abs(displacement) > DISPLACEMENT_THRESHOLD_DURING_SPEED_BOOST:
 		
 		print("Skipped during speed boost: %f " % [position.x - previous_camera_position_x])
 		
