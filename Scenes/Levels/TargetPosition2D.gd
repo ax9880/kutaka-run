@@ -1,5 +1,11 @@
 extends Position2D
 
+const MINIMUM_FRAMES_PER_SECONDS_FOR_SKIP_DETECTION: int = 58
+
+const DISPLACEMENT_THRESHOLD: float = Utils.VELOCITY_PIXELS_PER_FRAME * 2.0 * 0.96
+
+const DISPLACEMENT_THRESHOLD_DURING_SPEED_BOOST: float = DISPLACEMENT_THRESHOLD * 2.0
+
 export(float) var velocity_multiplier: float = 1.0
 
 export(bool) var can_round_position: bool = false
@@ -23,13 +29,13 @@ onready var previous_camera_position_x: float = position.x
 
 func _process(_delta: float) -> void:
 	# TODO: Join and simplify these two ifs
-	if position.x > 150 and \
-			Engine.get_frames_per_second() > 58 and \
+	if position.x > 0 and \
+			Engine.get_frames_per_second() > MINIMUM_FRAMES_PER_SECONDS_FOR_SKIP_DETECTION and \
 			is_equal_approx(velocity_multiplier, 1.0) and \
 			is_equal_approx(previous_velocity_multiplier, 1.0) and \
 			is_equal_approx(speed_boost_multiplier, 1.0) and \
 			is_equal_approx(previous_speed_boost_multiplier, 1.0) and \
-			abs(position.x - previous_camera_position_x) > (2.25 * 2.0):
+			abs(position.x - previous_camera_position_x) > DISPLACEMENT_THRESHOLD:
 		
 		print("Skipped %f " % [position.x - previous_camera_position_x])
 		print("Previous position: %f" % [previous_camera_position_x])
@@ -39,14 +45,13 @@ func _process(_delta: float) -> void:
 		control_position_x = position.x
 		
 		Events.emit_signal("target_jumped", speed_boost_multiplier)
-	
-	if position.x > 150 and \
-			Engine.get_frames_per_second() > 58 and \
+	elif position.x > 0 and \
+			Engine.get_frames_per_second() > MINIMUM_FRAMES_PER_SECONDS_FOR_SKIP_DETECTION and \
 			is_equal_approx(velocity_multiplier, 1.0) and \
 			is_equal_approx(previous_velocity_multiplier, 1.0) and \
 			is_equal_approx(speed_boost_multiplier, 2.0) and \
 			is_equal_approx(previous_speed_boost_multiplier, 2.0) and \
-			abs(position.x - previous_camera_position_x) > (2.25 * 2.0 * 2.0):
+			abs(position.x - previous_camera_position_x) > DISPLACEMENT_THRESHOLD_DURING_SPEED_BOOST:
 		
 		print("Skipped during speed boost: %f " % [position.x - previous_camera_position_x])
 		
