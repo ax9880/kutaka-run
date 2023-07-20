@@ -117,7 +117,7 @@ _global_script_class_icons={
 [application]
 
 config/name="Kutaka Run"
-run/main_scene="res://scenes/levels/sanzu_river_date/levels/SanzuRiverWaterfrontLevel.tscn"
+run/main_scene="res://scenes/main_menu/MainMenu.tscn"
 boot_splash/image="res://splash_screen.png"
 boot_splash/use_filter=false
 config/icon="res://icon256.png"
