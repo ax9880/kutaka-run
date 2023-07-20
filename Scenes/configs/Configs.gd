@@ -62,11 +62,14 @@ func load_configs_into_globals() -> void:
 	else:
 		error = config_file.load_encrypted_pass(get_config_file_path(), _PASSWORD)
 	
-	if error != OK:
+	if error != OK and error != ERR_FILE_NOT_FOUND:
+		printerr("Unknown error loading config file: %d" % [error])
+		
 		return
 	
 	audio_bus_volumes = config_file.get_value(_DEFAULT_SECTION, _AUDIO_BUS_VOLUMES_KEY, {})
-	has_touch_controls = config_file.get_value(_DEFAULT_SECTION, _TOUCH_CONTROLS_KEY, false)
+	
+	has_touch_controls = config_file.get_value(_DEFAULT_SECTION, _TOUCH_CONTROLS_KEY, OS.get_name() == "HTML5")
 	
 	levels = config_file.get_value(_DEFAULT_SECTION, "levels", {})
 
