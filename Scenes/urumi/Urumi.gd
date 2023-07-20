@@ -115,10 +115,6 @@ func _stop(stop_time_seconds: float = default_stop_time_seconds) -> void:
 	tween.start()
 
 
-# TODO: On player death play "shock" animation
-# Get the signal... good time to implement the signal manager/mediator
-
-
 func _on_PlayerDetectionArea2D_area_entered(area: Area2D) -> void:
 	# Hitbox area or item collision area
 	if area.is_in_group("player"):
