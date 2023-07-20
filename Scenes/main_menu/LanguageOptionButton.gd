@@ -5,11 +5,11 @@ const LANGUAGE_ES_INDEX: int = 1
 
 
 func _ready() -> void:
-	var locale = TranslationServer.get_locale()
+	var locale: String = TranslationServer.get_locale()
 	
-	if locale == "en":
+	if locale.begins_with("en"):
 		select(LANGUAGE_EN_INDEX)
-	elif locale == "es":
+	elif locale.begins_with("es"):
 		select(LANGUAGE_ES_INDEX)
 
 
