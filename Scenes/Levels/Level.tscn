@@ -158,6 +158,7 @@ __meta__ = {
 }
 pride_time_level = ExtResource( 2 )
 title_screen = "res://scenes/main_menu/MainMenu.tscn"
+reset_threshold = 16000.0
 
 [node name="LevelController" parent="." instance=ExtResource( 1 )]
 __meta__ = {
@@ -168,6 +169,7 @@ segments = [ "res://scenes/levels/level_segments/Floor2.tscn" ]
 [node name="TargetPosition2D" type="Position2D" parent="."]
 position = Vector2( 75, 0 )
 script = ExtResource( 8 )
+can_round_position = true
 
 [node name="Bounds" type="Node2D" parent="TargetPosition2D"]
 position = Vector2( -75, 0 )

@@ -20,7 +20,7 @@ export(NodePath) var parallax_background_node_path
 
 var score = 0
 
-var is_pride_time_active = false
+var is_pride_time_active := false
 
 var pride_time_level_controller: LevelController = null
 
@@ -201,8 +201,6 @@ func initialize_pride_time() -> void:
 
 
 func end_pride_time() -> void:
-	is_pride_time_active = false
-	
 	$PrideTimeMusic.stop()
 	
 	player.propagate_call("set_physics_process", [false])
@@ -240,6 +238,8 @@ func end_pride_time() -> void:
 	$LevelMusic.play()
 	
 	animation_player.play("fade out")
+	
+	is_pride_time_active = false
 
 
 func update_player_target_position() -> void:
@@ -247,7 +247,7 @@ func update_player_target_position() -> void:
 		player.target_x = $TargetPosition2D/PlayerPositionAfterLevelFinish.global_position.x
 	else:
 		if target_position_2d.position.x > reset_threshold and player.current_state == Player.STATE.JUMP:
-			call_deferred("_reset_world_to_zero")
+			_reset_world_to_zero()
 		
 		player.target_x = target_position_2d.control_position_x
 
@@ -273,8 +273,7 @@ func _reset_world_to_zero() -> void:
 	
 	target_position_2d.control_position_x -= offset
 	target_position_2d.position.x -= offset
-	
-	target_position_2d.reset()
+	target_position_2d.previous_camera_position_x -= offset
 
 
 func _reload_scene() -> void:
