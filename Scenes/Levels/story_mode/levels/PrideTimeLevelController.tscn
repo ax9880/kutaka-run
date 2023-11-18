@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene load_steps=5 format=2]
 
 [ext_resource path="res://scenes/levels/level_controllers/LevelController.tscn" type="PackedScene" id=1]
 [ext_resource path="res://scenes/backgrounds/PrideTimeBackground.tscn" type="PackedScene" id=2]
+[ext_resource path="res://scenes/levels/story_mode/levels/PrideTimeLevelController.gd" type="Script" id=3]
 
 [sub_resource type="Animation" id=1]
 resource_name = "decrease then increase level speed"
@@ -19,7 +20,8 @@ tracks/0/keys = {
 }
 
 [node name="PrideTimeLevelController" instance=ExtResource( 1 )]
-segments = [ "res://scenes/levels/story_mode/segments/PrideTime.tscn" ]
+script = ExtResource( 3 )
+segments = [  ]
 
 [node name="PrideTimeBackground" parent="." index="0" instance=ExtResource( 2 )]
 

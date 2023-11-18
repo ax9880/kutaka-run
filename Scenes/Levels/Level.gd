@@ -26,8 +26,6 @@ var pride_time_level_controller: LevelController = null
 
 var has_player_finished_level := false
 
-var accumulated_player_offset: float = 0.0
-
 ## Onready
 
 onready var animation_player := $CanvasLayer/UI/ColorRect/AnimationPlayer
@@ -42,8 +40,6 @@ onready var score_label := $CanvasLayer/UI/ScoreLabel
 
 onready var hp_bar := $CanvasLayer/UI/HpBar
 
-# TODO: Resetting world position to zero might help with blurry items at
-# positions > 10000 or so, or even before 
 onready var camera := $TargetPosition2D/Camera2D
 onready var screen_shake := $TargetPosition2D/Camera2D/ScreenShake
 
@@ -86,8 +82,6 @@ func _ready() -> void:
 		player.position.x += level_start_offset
 		
 		update_chunks()
-		
-		#active_level_controller.update_segment_chunks(player.position.x - 512)
 
 
 func _process(_delta: float) -> void:
@@ -108,7 +102,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func update_chunks() -> void:
-	active_level_controller.update_segment_chunks(player.position.x + accumulated_player_offset)
+	active_level_controller.update_segment_chunks(player.position.x)
 
 
 func game_over() -> void:
@@ -120,6 +114,7 @@ func game_over() -> void:
 func show_menu_on_death() -> void:
 	$AnimationPlayer.play("fade out music")
 	
+	# FIXME
 	yield(get_tree().create_timer(1), "timeout")
 	
 	$CanvasLayer/UI/DeadMenu/DeadPanel/ScoreLabel.text = "%s: %d" % [tr("SCORE"), score]
@@ -166,10 +161,6 @@ func _show_touch_controls() -> void:
 
 func _on_Player_picked_up_all_pride_time_letters():
 	call_deferred("initialize_pride_time")
-	
-	# Placed here so that the pride time animation won't be overriden by
-	# the run animation. Although there is probably a better way to do that
-	#player.propagate_call("set_physics_process", [false])
 
 
 func initialize_pride_time() -> void:
@@ -185,9 +176,9 @@ func initialize_pride_time() -> void:
 	animation_player.play("fade in")
 	yield(animation_player, "animation_finished")
 	
-	# Move the level out of the way. There is no easy way to disable collisions
-	# for all the objects in the level or to move the parallax background as well
 	add_child_below_node(level_controller, pride_time_level_controller)
+	
+	# Remove the current level from the tree to disable collisions and remove the parallax background
 	remove_child(level_controller)
 	
 	active_level_controller = pride_time_level_controller
@@ -254,17 +245,26 @@ func update_player_target_position() -> void:
 	if has_player_finished_level:
 		player.target_x = $TargetPosition2D/PlayerPositionAfterLevelFinish.global_position.x
 	else:
-		if target_position_2d.control_position_x > reset_threshold and player.current_state == Player.STATE.JUMP:
-			_reset_world_to_zero()
+		if target_position_2d.position.x > reset_threshold and player.current_state == Player.STATE.JUMP:
+			call_deferred("_reset_world_to_zero")
 		
 		player.target_x = target_position_2d.control_position_x
 
 
 func _reset_world_to_zero() -> void:
-	var offset: float = target_position_2d.control_position_x
-	accumulated_player_offset += offset
+	if has_player_finished_level:
+		return
 	
-	parallax_background.scroll_base_offset.x -= offset * parallax_background.scroll_base_scale.x
+	if not target_position_2d.is_moving_at_default_speed():
+		return
+	
+	# Offset is based on position so that when it is substracted, camera
+	# returns to (0, 0). Vector2 floats have less precision than float variables
+	var offset: float = target_position_2d.position.x
+	active_level_controller.add_offset(offset)
+	
+	if parallax_background != null:
+		parallax_background.scroll_base_offset.x -= offset * parallax_background.scroll_base_scale.x * Utils.SCALE
 	
 	active_level_controller.position.x -= offset
 	
@@ -272,6 +272,8 @@ func _reset_world_to_zero() -> void:
 	
 	target_position_2d.control_position_x -= offset
 	target_position_2d.position.x -= offset
+	
+	target_position_2d.reset()
 
 
 func _reload_scene() -> void:
@@ -352,6 +354,8 @@ func _on_TryAgain_pressed() -> void:
 
 
 func _on_LevelController_on_player_finished_level() -> void:
+	Utils.enable_object($TargetPosition2D/Bounds/RightBound/CollisionShape2D)
+	
 	if player.is_dead():
 		return
 	

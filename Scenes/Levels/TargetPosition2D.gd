@@ -33,10 +33,7 @@ func _process(_delta: float) -> void:
 	
 	if position.x > 0 and \
 			Engine.get_frames_per_second() > MINIMUM_FRAMES_PER_SECONDS_FOR_SKIP_DETECTION and \
-			is_equal_approx(velocity_multiplier, 1.0) and \
-			is_equal_approx(previous_velocity_multiplier, 1.0) and \
-			is_equal_approx(speed_boost_multiplier, 1.0) and \
-			is_equal_approx(previous_speed_boost_multiplier, 1.0) and \
+			is_moving_at_default_speed() and \
 			abs(displacement) > DISPLACEMENT_THRESHOLD and \
 			displacement < 10.0:
 		
@@ -82,6 +79,12 @@ func _physics_process(delta: float) -> void:
 		global_position.x = round(global_position.x)
 
 
+func reset() -> void:
+	previous_camera_position_x = position.x
+	previous_speed_boost_multiplier = speed_boost_multiplier
+	previous_velocity_multiplier = velocity_multiplier
+
+
 func lower_speed(is_player_dead: bool = false) -> void:
 	if not is_player_dead and not tween.is_active():
 		animation_player.play("Decrease then increase velocity")
@@ -114,3 +117,10 @@ func save_position() -> void:
 func return_to_saved_position() -> void:
 	position = saved_position
 	control_position_x = position.x
+
+
+func is_moving_at_default_speed() -> bool:
+	return is_equal_approx(velocity_multiplier, 1.0) and \
+			is_equal_approx(previous_velocity_multiplier, 1.0) and \
+			is_equal_approx(speed_boost_multiplier, 1.0) and \
+			is_equal_approx(previous_speed_boost_multiplier, 1.0)

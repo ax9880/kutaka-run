@@ -44,6 +44,9 @@ var front_segment_width: float = 0
 # Speed boost power up multiplier
 var velocity_boost_multiplier: float = 1
 
+# Player offset accumulated when the world is reset to zero
+var accumulated_player_offset: float = 0.0
+
 # Emitted when the player finishes the level, if any of the segments has an active 
 # level finish marker
 signal on_player_finished_level
@@ -71,7 +74,7 @@ func _ready() -> void:
 
 func update_segment_chunks(player_position_x: float) -> void:
 	for segment in loaded_segments:
-		segment.update_chunks(player_position_x)
+		segment.update_chunks(player_position_x + accumulated_player_offset)
 
 
 func _load_next_level_segment() -> void:
@@ -94,6 +97,10 @@ func _load_next_level_segment() -> void:
 
 func raise_dust(dust_type, current_global_position: Vector2) -> void:
 	dust_pool.raise_dust(dust_type, current_global_position)
+
+
+func add_offset(offset: float) -> void:
+	accumulated_player_offset += offset
 
 
 ## Private methods
