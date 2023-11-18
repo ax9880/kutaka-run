@@ -99,8 +99,8 @@ func raise_dust(dust_type, current_global_position: Vector2) -> void:
 	dust_pool.raise_dust(dust_type, current_global_position)
 
 
-func add_offset(offset: float) -> void:
-	accumulated_player_offset += offset
+func add_offset(accumulated_offset: float) -> void:
+	accumulated_player_offset += accumulated_offset
 
 
 ## Private methods
