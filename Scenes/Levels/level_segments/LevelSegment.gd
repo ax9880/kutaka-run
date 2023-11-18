@@ -84,8 +84,11 @@ func _can_partition(node: Node2D) -> bool:
 		
 		return not node.animated_sprite.frames.get_animation_loop("default")
 	
-	if node is Obstacle and not (node is ActivatedObstacle):
+	if node is Obstacle:
 		return true
+	
+	if node is ActivatedObstacle or node is TweenedObstacle:
+		return false
 	
 	if node is Seagull or node is Boat:
 		return true

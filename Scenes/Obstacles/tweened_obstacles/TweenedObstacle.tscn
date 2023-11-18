@@ -8,7 +8,6 @@ extents = Vector2( 8, 166 )
 
 [node name="TweenedObstacle" instance=ExtResource( 1 )]
 script = ExtResource( 2 )
-can_transform_into_coins = false
 is_tweened = false
 tween_duration_seconds = 1.0
 
