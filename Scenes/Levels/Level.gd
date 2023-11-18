@@ -114,8 +114,9 @@ func game_over() -> void:
 func show_menu_on_death() -> void:
 	$AnimationPlayer.play("fade out music")
 	
-	# FIXME
-	yield(get_tree().create_timer(1), "timeout")
+	$ShowMenuOnDeathTimer.start()
+	
+	yield($ShowMenuOnDeathTimer, "timeout")
 	
 	$CanvasLayer/UI/DeadMenu/DeadPanel/ScoreLabel.text = "%s: %d" % [tr("SCORE"), score]
 	
