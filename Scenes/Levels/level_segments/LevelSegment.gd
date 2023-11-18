@@ -120,5 +120,5 @@ func _on_LevelFinishMarker_on_player_entered_level_finish_area():
 
 func _on_Events_scene_changed() -> void:
 	for chunk in chunks.values():
-		if not chunk.is_inside_tree():
+		if is_instance_valid(chunk) and (not chunk.is_inside_tree()):
 			chunk.queue_free()
