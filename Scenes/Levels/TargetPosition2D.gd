@@ -119,3 +119,12 @@ func is_moving_at_default_speed() -> bool:
 			is_equal_approx(previous_velocity_multiplier, 1.0) and \
 			is_equal_approx(speed_boost_multiplier, 1.0) and \
 			is_equal_approx(previous_speed_boost_multiplier, 1.0)
+
+
+func round_position() -> void:
+	if can_round_position:
+		position.x = round(position.x)
+		control_position_x = position.x
+		
+		# Reset camera position
+		camera.position.x = -75.0
