@@ -21,6 +21,7 @@ var saved_position := Vector2.ZERO
 
 onready var tween := $Tween
 onready var animation_player := $AnimationPlayer
+onready var camera := $Camera2D
 
 onready var control_position_x: float = position.x
 
@@ -63,9 +64,6 @@ func _process(_delta: float) -> void:
 	previous_camera_position_x = position.x
 	previous_speed_boost_multiplier = speed_boost_multiplier
 	previous_velocity_multiplier = velocity_multiplier
-	
-	if can_round_position:
-		$Camera2D.global_position.x = round($Camera2D.global_position.x)
 
 
 func _physics_process(delta: float) -> void:
@@ -77,6 +75,9 @@ func _physics_process(delta: float) -> void:
 		control_position_x = round(control_position_x)
 	
 	position.x = control_position_x
+	
+	if can_round_position:
+		camera.global_position.x = round(camera.global_position.x)
 
 
 func lower_speed(is_player_dead: bool = false) -> void:
