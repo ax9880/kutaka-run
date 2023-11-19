@@ -21,7 +21,7 @@ tracks/0/keys = {
 
 [node name="PrideTimeLevelController" instance=ExtResource( 1 )]
 script = ExtResource( 3 )
-segments = [  ]
+segments = [ "res://scenes/levels/story_mode/segments/PrideTime.tscn" ]
 
 [node name="PrideTimeBackground" parent="." index="0" instance=ExtResource( 2 )]
 
