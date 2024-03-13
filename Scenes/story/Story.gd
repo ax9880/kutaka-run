@@ -16,6 +16,8 @@ var is_text_fully_visible := false
 
 var ratio: float = 4
 
+var can_skip_dialogue: bool = false
+
 ## Onready
 
 onready var label := $Label
@@ -26,9 +28,6 @@ func _ready() -> void:
 	
 	var story_text: String = tr(story_key)
 	story_sections = story_text.split("\n", false)
-	
-	if not Configs.has_touch_controls:
-		$SkipButton.hide()
 	
 	_reset_label()
 
@@ -48,6 +47,10 @@ func _slowly_make_text_visible(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	call_deferred("_evaluate_input", event)
+
+
+func _evaluate_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_select"):
 		on_press_ui_select()
 	elif event.is_action_pressed("ui_cancel"):
@@ -58,6 +61,9 @@ func _input(event: InputEvent) -> void:
 
 
 func on_press_ui_select() -> void:
+	if can_skip_dialogue:
+		return
+	
 	if is_text_fully_visible:
 		advance_to_next_story_section()
 	else:
@@ -86,6 +92,11 @@ func _reset_label() -> void:
 
 
 func skip_dialogue() -> void:
+	if can_skip_dialogue:
+		return
+	
+	can_skip_dialogue = true
+	
 	var next_scene: String = ""
 	
 	# If at the last level, go back to the main menu
