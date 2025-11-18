@@ -24,6 +24,7 @@ script = ExtResource( 3 )
 segments = [ "res://scenes/levels/story_mode/segments/PrideTime.tscn" ]
 
 [node name="PrideTimeBackground" parent="." index="0" instance=ExtResource( 2 )]
+layer = -99
 
 [node name="AnimationPlayer" parent="." index="1"]
 "anims/decrease then increase level speed" = SubResource( 1 )
